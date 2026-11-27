@@ -44,8 +44,20 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
-function json(res, code, body) {
+// The H5 package may be hosted on another origin (a static host, the game platform),
+// so every API answer carries permissive CORS headers; auth is a token header, not a cookie.
+function cors(res, req) {
+  const origin = req && req.headers.origin;
+  res.setHeader('Access-Control-Allow-Origin', origin || '*');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-DT2-Token');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+
+function json(res, code, body, req) {
   const text = JSON.stringify(body);
+  if (req) cors(res, req);
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(text);
 }
@@ -85,7 +97,7 @@ function tokenOf(req) {
 function requireUser(req, res) {
   const user = accounts.verify(tokenOf(req));
   if (!user) {
-    json(res, 401, { error: '未登录或登录已过期' });
+    json(res, 401, { error: '未登录或登录已过期' }, req);
     return null;
   }
   return user;
@@ -144,34 +156,34 @@ const server = http.createServer(async (req, res) => {
 
       if (p === '/api/register' || p === '/api/login') {
         const body = await readJsonBody(req);
-        if (!body) return json(res, 400, { error: '请求格式错误' });
+        if (!body) return json(res, 400, { error: '请求格式错误' }, req);
         const out = p === '/api/register'
           ? accounts.register(body.user, body.pass)
           : accounts.login(body.user, body.pass);
-        if (out.error) return json(res, 400, { error: out.error });
+        if (out.error) return json(res, 400, { error: out.error }, req);
         if (p === '/api/register') {
           const login = accounts.login(body.user, body.pass);
-          if (login.error) return json(res, 400, login);
-          return json(res, 200, { token: login.token, user: login.user });
+          if (login.error) return json(res, 400, login, req);
+          return json(res, 200, { token: login.token, user: login.user }, req);
         }
-        return json(res, 200, out);
+        return json(res, 200, out, req);
       }
 
       if (p === '/api/logout') {
         accounts.logout(tokenOf(req));
-        return json(res, 200, { ok: true });
+        return json(res, 200, { ok: true }, req);
       }
 
       if (p === '/api/debug/log') {
         const body = await readJsonBody(req);
         if (body) console.log('[client] ' + body.cmd + ' -> ' + body.status + ' (' + body.len + ' bytes)');
-        return json(res, 200, { ok: true });
+        return json(res, 200, { ok: true }, req);
       }
 
       if (p === '/api/me') {
         const user = requireUser(req, res);
         if (!user) return;
-        return json(res, 200, { ...accounts.publicUser(user), save: shim.stats(user) });
+        return json(res, 200, { ...accounts.publicUser(user), save: shim.stats(user) }, req);
       }
 
       if (p === '/api/save') {
@@ -179,6 +191,7 @@ const server = http.createServer(async (req, res) => {
         if (!user) return;
         if (req.method === 'GET') {
           const text = shim.readSave(user) || '{}';
+          cors(res, req);
           res.writeHead(200, {
             'Content-Type': 'application/json; charset=utf-8',
             'Content-Disposition': 'attachment; filename="dt2-save-' + user + '.json"',
@@ -188,33 +201,38 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         const raw = (await readBody(req, 32 * 1024 * 1024)).toString('utf8');
-        try { JSON.parse(raw); } catch (e) { return json(res, 400, { error: '存档不是合法 JSON' }); }
+        try { JSON.parse(raw); } catch (e) { return json(res, 400, { error: '存档不是合法 JSON' }, req); }
         shim.writeSave(user, raw);
-        return json(res, 200, { ok: true, save: shim.stats(user) });
+        return json(res, 200, { ok: true, save: shim.stats(user) }, req);
       }
 
       if (p === '/api/reset') {
         const user = requireUser(req, res);
         if (!user) return;
         shim.resetSave(user);
-        return json(res, 200, { ok: true });
+        return json(res, 200, { ok: true }, req);
       }
 
       if (p === '/api/route') {
         const user = requireUser(req, res);
         if (!user) return;
         const body = await readJsonBody(req);
-        if (!body) return json(res, 400, { status: 400, body: '{"httpResult":{"code":400}}' });
+        if (!body) return json(res, 400, { status: 400, body: '{"httpResult":{"code":400}}' }, req);
         const out = shim.route(user, body);
         if (process.env.DT2_VERBOSE) {
           const cmd = body.json && body.json.cmd;
           console.log('[route] ' + user + ' ' + (cmd || body.url) + ' -> ' + out.status);
           if (cmd === 'batchCommand') console.log('        batch: ' + String(body.json.param || '').slice(0, 600));
+          if (/^(getLinkedUsers|createUser|playerAuthenticate|playerSetId|userExists)$/.test(cmd)) {
+            const j = body.json;
+            console.log('        ' + cmd + ' param=' + j.param + ' param2=' + j.param2 + ' data=' + j.data +
+              ' userid=' + j.userid + ' pw=' + (j.pw === null ? 'null' : typeof j.pw));
+          }
         }
-        return json(res, 200, out);
+        return json(res, 200, out, req);
       }
 
-      return json(res, 404, { error: 'unknown api' });
+      return json(res, 404, { error: 'unknown api' }, req);
     }
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -225,7 +243,7 @@ const server = http.createServer(async (req, res) => {
     serveStatic(req, res, p);
   } catch (e) {
     console.error('[http]', e);
-    if (!res.headersSent) json(res, 500, { error: 'internal error' });
+    if (!res.headersSent) json(res, 500, { error: 'internal error' }, req);
     else res.end();
   }
 });

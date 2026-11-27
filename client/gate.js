@@ -92,7 +92,8 @@
       if (!u || !p) { err.textContent = '请填写用户名和密码'; return; }
       go.disabled = true;
       err.textContent = '';
-      fetch('/api/' + (register ? 'register' : 'login'), {
+      var base = (window.DT2_API || '').replace(/\/+$/, '');
+      fetch(base + '/api/' + (register ? 'register' : 'login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user: u, pass: p })
@@ -114,7 +115,8 @@
   function check() {
     var t = token();
     if (!t) { build(); return; }
-    fetch('/api/me', { headers: { 'X-DT2-Token': t } }).then(function (r) {
+    var base = (window.DT2_API || '').replace(/\/+$/, '');
+    fetch(base + '/api/me', { headers: { 'X-DT2-Token': t } }).then(function (r) {
       if (r.ok) return;                   // already signed in: let the game run
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
       build();

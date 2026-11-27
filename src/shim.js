@@ -126,6 +126,38 @@ function bindToNewest(db, forced) {
   db.sessions[forced] = newest;
 }
 
+// The client asks "which user belongs to Facebook id X?" first and creates one when the
+// answer is empty. Doing that here - before the request is routed - keeps the client on the
+// much simpler "linked user -> authenticate" path, which is the one that works.
+function ensureLinked(inst, db, uid, key) {
+  if (!uid) return;
+  key = key || 'FacebookID';
+  db.links = db.links || {};
+  if (db.links[key] && db.links[key][uid]) return;
+
+  const pks = Object.keys(db.users || {});
+  if (!pks.length) {
+    inst.api.route({
+      url: 'https://api.madfingergames.com/api/',
+      host: 'api.madfingergames.com',
+      method: 'POST',
+      query: new URLSearchParams(),
+      text: '',
+      json: { cmd: 'createUser', userid: 'fb' + uid, pw: '', nickname: 'Survivor', data: 'Normal', param: '', param2: 'true' },
+    });
+  }
+  const all = Object.keys(db.users || {});
+  if (!all.length) return;
+  let newest = all[0];
+  for (const pk of all) {
+    if (String(db.users[pk].created || '') >= String(db.users[newest].created || '')) newest = pk;
+  }
+  db.links[key] = db.links[key] || {};
+  db.links[key][uid] = newest;
+  db.links.Facebook = db.links.Facebook || {};
+  db.links.Facebook[uid] = newest;
+}
+
 // The client sends the command it already decrypted: { url, host, method, json }.
 // server.js's route() only needs host/url/method/json, so nothing else has to travel.
 function route(account, payload) {
@@ -136,6 +168,11 @@ function route(account, payload) {
 
   // The game checks location.search for ?skiptutorial when it creates the account.
   if (payload && typeof payload.search === 'string') inst.location.search = payload.search;
+
+  // Pre-link the account so the client never has to create one itself.
+  if (json && typeof json === 'object' && json.cmd === 'getLinkedUsers' && json.data) {
+    ensureLinked(inst, db, String(json.data), json.param);
+  }
 
   // Bind the account to a user before routing as well: the client's first calls after
   // createUser (link / authenticate) already expect a valid session.

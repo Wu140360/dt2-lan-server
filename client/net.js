@@ -184,7 +184,8 @@
         search: location.search || '',
         json: req.json || null
       };
-      return fetch('/api/route', {
+      var base = (window.DT2_API || '').replace(/\/+$/, '');
+      return fetch(base + '/api/route', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-DT2-Token': token },
         body: JSON.stringify(payload)

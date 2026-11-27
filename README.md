@@ -1,97 +1,112 @@
 # dt2-lan-server
 
-把 Dead Trigger 2 离线 WebGL 版的“页面内假服务器”换成真正的本地服务器：账号注册登录、存档落在
-服务器磁盘、游戏请求经 HTTP 转发。
+Dead Trigger 2 的 **H5 游戏包当客户端，这台服务器当后台**：服务器接管客户端的全部云端请求，
+提供账号注册登录和存档管理。
 
 ```
-浏览器 ──(net.js 桥接)──> POST /api/route ──> 服务器里的 game/server.js ──> data/saves/<账号>.json
+H5 包（浏览器）──net.js 桥接──> POST /api/route ──> 服务器里的 game/server.js ──> data/saves/<账号>.json
 ```
 
-> 状态：账号、存档、请求转发链路已通；游戏登录流程在 createUser 之后还有一步没走通（见“已知问题”），
-> 需要继续调。
+游戏本体（任务、藏身处、制作、商店）的逻辑仍然用原离线版 `game/server.js`，只是从“跑在页面里、
+存 localStorage”改成“跑在服务器上、按账号存档”。客户端不需要改游戏逻辑，只加一层转发和登录页。
 
-## 快速开始
+## 1. 起后台
 
 ```bash
-# 需要 Node 18+；游戏目录默认 ../DeadTrigger2Offline/game，也可以用环境变量指定
-DT2_GAME_DIR=/path/to/DeadTrigger2Offline/game node src/server.js 8650
+node src/server.js 8650
+# 游戏目录默认 ../DeadTrigger2Offline/game，可用 DT2_GAME_DIR 指定
+# Windows 双击 start.bat
 ```
 
-打开 `http://127.0.0.1:8650/` → 注册/登录 → 进入游戏。账号管理页：`http://127.0.0.1:8650/account`。
+- 账号页：`http://127.0.0.1:8650/account`（存档下载/导入/重置/退出）
+- 服务器同时也能直接托管游戏（`http://127.0.0.1:8650/`），适合本机一把梭。
 
-Windows 上直接双击 `start.bat`（读取同目录 `game-dir.txt` 或默认路径）。
+## 2. 让 H5 包连到这台服务器
 
-## 它做了什么
+包里的 `config.js` 决定后台地址：
 
-| 层 | 说明 |
+```js
+// client/config.js
+window.DT2_API = 'http://192.168.1.10:8650';   // 后台地址，结尾不要带 /
+```
+
+- **同源部署**（服务器托管游戏 / 平台把包和 API 放同一个域名）：留空 `''` 即可。
+- **跨域部署**（包放在静态托管、GitHub Pages、游戏平台，后台在另一台机器）：填后台地址。
+  服务器已开启 CORS（`Access-Control-Allow-Origin` 回显来源、允许 `X-DT2-Token` 头、处理 OPTIONS）。
+
+把 `client/` 里的四个文件覆盖进包：
+
+```
+game/index.html    多两行：<script src="config.js"> <script src="gate.js">
+game/net.js        把 DT2Offline.route 换成 DT2Server.route（POST /api/route）
+game/gate.js       登录/注册浮层
+game/config.js     后台地址
+```
+
+服务器托管时会自动用 `client/` 覆盖同名文件，**不用手工拷贝**；只有把包放到别处托管时才需要覆盖。
+
+## 3. 客户端请求是怎么被接管的
+
+原来的 `net.js` 用从 RNG 日志里还原的 3DES 密钥把请求解密，然后交给页面里的 `DT2Offline.route`。
+现在只改最后一步：把**已解密的命令**连同 `url/host/method/query` POST 到 `/api/route`，
+带 `X-DT2-Token` 头；服务器把命令交给沙箱里的 `game/server.js`，返回同样的 JSON。
+
+服务器侧 `src/shim.js`：
+
+- `localStorage` → 每账号的内存存储，400ms 防抖写 `data/saves/<账号>.json`（格式与浏览器完全一致）
+- `fetch('data/cloud/*.json')` → 读游戏目录，进程内缓存共享
+- `location.search` → 透传页面查询串，`?skiptutorial` 仍然有效
+- 首次 `getLinkedUsers` 时**预建并绑定账号**，客户端直接走 `playerAuthenticate`，不必自己 createUser
+
+## 4. 账号与存档
+
+| 内容 | 位置 |
 |---|---|
-| 账号 | `data/accounts.json`，密码用 scrypt + 每人随机盐；登录发 32 字节 token，30 天有效 |
-| 会话 | `data/sessions.json`，`X-DT2-Token` 头 |
-| 存档 | 每个账号一个 `data/saves/<账号>.json`，格式与浏览器 localStorage 完全一致，可直接导入导出 |
-| 游戏 API | `POST /api/route` 把客户端已经解密的命令交给服务器上的 `game/server.js`（原离线服务端，逻辑一行没改） |
-| 静态资源 | 游戏本体；`client/` 下的同名文件优先（用于覆盖 `net.js`、加登录页） |
+| 账号（scrypt 哈希 + 盐） | `data/accounts.json` |
+| 会话（32 字节 token，30 天） | `data/sessions.json` |
+| 存档（每账号一个） | `data/saves/<账号>.json` |
 
-`game/server.js` 是在 Node 的 VM 里跑的：`localStorage` 换成每账号的内存存储（400ms 防抖落盘），
-`fetch('data/cloud/*.json')` 换成读磁盘（进程内缓存共享），其余代码原样运行。所以任务、藏身处、
-制作、市场这些逻辑与离线版完全一致。
+存档就是离线版 `localStorage` 的那一份 JSON，可以直接和浏览器里的存档互相导入导出。
 
-## 接口
+## 5. 接口
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST | `/api/register` | `{user, pass}` → `{token, user}` |
 | POST | `/api/login` | `{user, pass}` → `{token, user}` |
-| POST | `/api/logout` | 注销当前 token |
-| GET | `/api/me` | 账号信息 + 存档摘要（金钱/金币/大小） |
-| GET | `/api/save` | 下载存档 JSON |
-| POST | `/api/save` | 上传/覆盖存档（body 为存档 JSON） |
+| POST | `/api/logout` | 注销 |
+| GET | `/api/me` | 账号信息 + 存档摘要 |
+| GET | `/api/save` | 下载存档 |
+| POST | `/api/save` | 上传/覆盖存档 |
 | POST | `/api/reset` | 清空存档 |
-| POST | `/api/route` | 游戏命令转发，`{url, host, method, query, json}` → `{status, body}` |
+| POST | `/api/route` | 游戏命令转发 `{url, host, method, query, search, json}` → `{status, body}` |
 
-## 客户端改动（client/）
+## 6. 实测
 
-- `index.html`：在 `<head>` 里加一行 `<script src="gate.js"></script>`，其余不变。
-- `net.js`：把 `window.DT2Offline.route(req)` 改成 `window.DT2Server.route(req)`，并追加一个
-  桥接对象（把 `url/host/method/query/json` POST 到 `/api/route`，带 token）。
-- `gate.js`：登录/注册浮层；成功后写 token 并刷新页面。
+- 注册 → 登录 → 标题页 → 开始游戏 → 藏身处，全流程走通
+  （`playerAuthenticate` → `playerSetId` → `playerSynchro` → `worldGet` 均 200）
+- 存档落盘：`data/saves/survivor.json` 里能看到 user / sessions / links(DeviceID, FacebookID)
+- 跨域：`OPTIONS /api/route` 返回 204 + 允许头，`POST /api/login` 回显 Origin
 
-服务器启动时会优先返回 `client/` 下的同名文件，所以**不用把文件复制进游戏目录**；想离线单机玩，
-把这三个文件拷进 `game/` 即可退回浏览器内假服务器（此时 `net.js` 需换回原版）。
+## 7. 调试
 
-## 调试
+- `DT2_VERBOSE=1 node src/server.js`：打印每条命令、批量命令内容、账号命令参数
+- 页面加 `?netlog`：客户端把每条请求的结果和 JS 错误回报到 `[client]` 日志
 
-- `DT2_VERBOSE=1` 启动：每条 `/api/route` 都打印 `[route] 用户 命令 -> 状态`，批量命令会打印内容。
-- 游戏地址加 `?netlog`：客户端每条请求都会回报 `[client] 命令 -> 状态 (字节数)`。
-- `data/saves/*.json` 是明文，可直接看存档内容。
+## 8. 已知问题
 
-## 已知问题
-
-1. **登录流程停在 createUser**（阻塞项）。客户端顺序是：
-
-   ```
-   getLinkedUsers → batchCommand(userExists × N 查重) → createUser →（到此为止）
-   ```
-
-   `createUser` 返回 200 且内容与离线版一致（`{"httpResult":...,"data":{"primaryKey":...}}`），
-   但客户端之后不再发 `playerSetId` / `playerAuthenticate`，标题页弹“登录 Facebook 失败”。
-   离线版（页面内假服务器）跑同一段 `game/server.js` 是能进藏身处的，说明差异不在服务器逻辑，
-   而在传输层或客户端状态机。已排除：401（路由前已绑定最新用户）、JS 异常（`?netlog` 上报为空）、
-   响应体格式、`?skiptutorial`、cookie/鉴权头。
-
-   下一步建议：在客户端把 `net.js` 里 `FakeXHR.prototype.send` 的 `req.json` 与 `res.body` 全量
-   落盘（`?netlog` 已能抓 cmd/状态，再补 body 即可），对比离线版同一时刻的调用栈；或者在
-   `createUser` 的响应里补一个 `sid` 试一次（离线版没有，但可以验证客户端是否在等它）。
-2. 尚未实现心跳/超时清理僵尸会话，长期运行需要自行定期清理 `data/sessions.json`。
-3. 只做了 HTTP，没有 TLS；请只在局域网/本机使用。
+- 商店页（`deadtrigger2-fb.ssl.hwcdn.net/iap/...`）仍然 404，和离线版一致，不影响游戏。
+- 没有 TLS，只在局域网/本机使用；跨公网请自己套 nginx/caddy。
+- 会话不主动清理，`data/sessions.json` 会慢慢变大，可定期删除。
 
 ## 目录
 
 ```
-src/server.js    HTTP 服务 + API + 静态资源（含 client 覆盖）
-src/shim.js      VM 加载 game/server.js，账号级实例与存档读写
+src/server.js    HTTP + API + 静态资源（client/ 优先）
+src/shim.js      沙箱加载 game/server.js、账号级实例、存档、预绑定
 src/accounts.js  注册/登录/会话
 src/store.js     JSON 原子读写
-client/          index.html / net.js / gate.js
+client/          index.html / net.js / gate.js / config.js（覆盖进 H5 包）
 public/          account.html 账号页
-data/            运行时生成（accounts/sessions/saves）
+data/            运行时生成
 ```
