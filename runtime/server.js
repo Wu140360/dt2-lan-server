@@ -661,7 +661,9 @@
   function completeProduct(u, p) {
     var it = findItem(u, p.ItemID);
     if (p.upgrade) {
-      if (it) { it.Rank = (it.Rank || 1) + 1; it.Location = 'Library'; it.IsNew = true; }
+      // Sending the blueprint to "Library" made it disappear from the tech screen, which is
+      // why the upgraded item never showed up and the old one could not be upgraded again.
+      if (it) { it.Rank = (it.Rank || 1) + 1; it.Location = p.TargetStorage || 'Scientist'; it.IsNew = true; }
     } else if (it) {
       var cfg = econ.blueprints[p.bp] || {}, counts = cfg.produceCounts || [];
       it.Location = placeAt(u, p.TargetStorage);
@@ -731,11 +733,17 @@
   H.productionUpgrade = function (r) {
     var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId], bp = blueprintItem(u, bpId);
     if (!cfg || !bp) return fail(400, 'unknown blueprint');
+    // One upgrade per item: the click used to enqueue and charge again while the first
+    // timer was still running, which queued the same blueprint twice.
+    var q = queueOf(u, 'Scientist');
+    for (var qi = 0; qi < q.length; qi++) if (q[qi].ItemID === bp.ItemID) return hideoutReply(u);
     var cost = workCost(bpId, bp.Rank || 1, true);
     pay(u, cost.cash, 0);
+    var back = bp.Location;                 // blueprints live in "Scientist" in this build
     bp.Location = 'Scientist';
-    var q = queueOf(u, 'Scientist');
-    q.push({ ItemID: bp.ItemID, TargetStorage: 'Library', start: queueEnd(q), dur: cost.time, cost: cost.cash, bp: bpId, upgrade: true });
+    // Each blueprint has its own timer: starting them all now instead of queueing behind
+    // each other keeps a batch of upgrades from taking hours.
+    q.push({ ItemID: bp.ItemID, TargetStorage: back, start: Date.now(), dur: cost.time, cost: cost.cash, bp: bpId, upgrade: true });
     (u.upgradesStarted = u.upgradesStarted || {})[bpId] = true;
     return hideoutReply(u);
   };
@@ -743,12 +751,24 @@
   // Request fields: worker and item id (param / param2, either order), cancel flag in data.
   H.productionFinish = function (r) {
     var u = needSession(r), cancel = /true/i.test(String(r.data)), q = null, i = -1;
+    // The client sends worker and item in either order - and sometimes only the item, so
+    // look through every queue for that id instead of trusting the worker argument.
     [[r.param2, r.param], [r.param, r.param2]].some(function (pair) {
       var cand = queueOf(u, npcName(pair[1]));
       cand.forEach(function (p, k) { if (p.ItemID === pair[0]) i = k; });
       if (i >= 0) { q = cand; return true; }
       return false;
     });
+    if (i < 0) {
+      var all = queues(u);
+      Object.keys(all).some(function (name) {
+        var cand = all[name];
+        for (var k = 0; k < cand.length; k++) {
+          if (cand[k].ItemID === r.param || cand[k].ItemID === r.param2) { q = cand; i = k; return true; }
+        }
+        return false;
+      });
+    }
     if (i < 0) return hideoutReply(u);
     var p = q[i];
     if (cancel) cancelProduct(u, p);
