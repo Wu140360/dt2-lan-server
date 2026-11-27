@@ -66,9 +66,21 @@ Windows 上直接双击 `start.bat`（读取同目录 `game-dir.txt` 或默认�
 
 ## 已知问题
 
-1. **登录流程停在 createUser**。客户端顺序是 `getLinkedUsers` → `userExists` 批量查重 → `createUser`，
-   之后不再发 `playerAuthenticate`，游戏停在标题页并弹“登录 Facebook 失败”。离线版（页面内假服务器）
-   同样的代码可以走通，怀疑是响应里少了客户端期待的字段或握手顺序，需要抓客户端的后续调用确认。
+1. **登录流程停在 createUser**（阻塞项）。客户端顺序是：
+
+   ```
+   getLinkedUsers → batchCommand(userExists × N 查重) → createUser →（到此为止）
+   ```
+
+   `createUser` 返回 200 且内容与离线版一致（`{"httpResult":...,"data":{"primaryKey":...}}`），
+   但客户端之后不再发 `playerSetId` / `playerAuthenticate`，标题页弹“登录 Facebook 失败”。
+   离线版（页面内假服务器）跑同一段 `game/server.js` 是能进藏身处的，说明差异不在服务器逻辑，
+   而在传输层或客户端状态机。已排除：401（路由前已绑定最新用户）、JS 异常（`?netlog` 上报为空）、
+   响应体格式、`?skiptutorial`、cookie/鉴权头。
+
+   下一步建议：在客户端把 `net.js` 里 `FakeXHR.prototype.send` 的 `req.json` 与 `res.body` 全量
+   落盘（`?netlog` 已能抓 cmd/状态，再补 body 即可），对比离线版同一时刻的调用栈；或者在
+   `createUser` 的响应里补一个 `sid` 试一次（离线版没有，但可以验证客户端是否在等它）。
 2. 尚未实现心跳/超时清理僵尸会话，长期运行需要自行定期清理 `data/sessions.json`。
 3. 只做了 HTTP，没有 TLS；请只在局域网/本机使用。
 

@@ -181,6 +181,7 @@
         host: req.host || '',
         method: req.method || 'POST',
         query: query,
+        search: location.search || '',
         json: req.json || null
       };
       return fetch('/api/route', {

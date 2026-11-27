@@ -84,7 +84,7 @@ function createInstance(account) {
   vm.runInContext(shimCode, sandbox, { filename: 'game/server.js' });
   if (!sandbox.DT2Offline) throw new Error('game/server.js did not expose DT2Offline');
 
-  return { api: sandbox.DT2Offline, flush, store, lastUsed: Date.now() };
+  return { api: sandbox.DT2Offline, flush, store, location: sandbox.location, lastUsed: Date.now() };
 }
 
 const instances = new Map();
@@ -133,6 +133,9 @@ function route(account, payload) {
   const db = inst.api.db();
   const forced = 'lan-' + account;
   const json = payload && payload.json;
+
+  // The game checks location.search for ?skiptutorial when it creates the account.
+  if (payload && typeof payload.search === 'string') inst.location.search = payload.search;
 
   // Bind the account to a user before routing as well: the client's first calls after
   // createUser (link / authenticate) already expect a valid session.
