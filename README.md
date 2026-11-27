@@ -21,6 +21,34 @@ node src/server.js 8650
 - 账号页：`http://127.0.0.1:8650/account`（存档下载/导入/重置/退出）
 - 服务器同时也能直接托管游戏（`http://127.0.0.1:8650/`），适合本机一把梭。
 
+## 1.1 Docker 部署（NAS / 服务器）
+
+目录结构（容器只挂两个卷，镜像本身不到 60 MB）：
+
+```
+dt2-lan-server/
+  Dockerfile  docker-compose.yml  package.json  src/  client/  public/
+  game/       # 游戏本体（只读挂载到 /game）
+  data/       # 账号与存档（挂载到 /app/data，备份这个目录即可）
+```
+
+```bash
+docker compose up -d --build
+docker compose logs -f            # 看 [route] 日志
+```
+
+`docker-compose.yml` 已经把 `game/` 只读挂进容器、`data/` 持久化；`build: .` 用 `.dockerignore`
+排除了 `game/` 和 `data/`，构建上下文很小，重建镜像不会把 1 GB 的游戏重新打包。
+
+飞牛 NAS 上的实际部署（已验证）：
+
+```
+/vol1/docker/dt2-lan-server/     docker compose 项目目录
+  data/saves/nasuser.json        存档落在宿主机，容器重建不丢
+容器：dt2-lan-server，端口 8650，restart: unless-stopped
+访问：http://192.168.3.100:8650/
+```
+
 ## 2. 让 H5 包连到这台服务器
 
 包里的 `config.js` 决定后台地址：

@@ -1,0 +1,7 @@
+game/
+data/
+node_modules/
+*.tar
+*.zip
+.git/
+tools/

@@ -1,0 +1,14 @@
+services:
+  dt2:
+    build: .
+    image: dt2-lan-server:latest
+    container_name: dt2-lan-server
+    restart: unless-stopped
+    ports:
+      - "8650:8650"
+    environment:
+      DT2_GAME_DIR: /game
+      DT2_VERBOSE: "0"
+    volumes:
+      - ./game:/game:ro
+      - ./data:/app/data
