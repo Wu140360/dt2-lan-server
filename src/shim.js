@@ -1,21 +1,23 @@
 'use strict';
-// Loads the game's own offline server (game/server.js) inside a VM, one instance per
-// account. The game talks to us with the same JSON commands it used to answer locally, so
-// quests, missions, crafting and the hideout keep working unchanged - only the storage
-// moved from the browser's localStorage to data/saves/<account>.json.
+// Loads the game's cloud logic (runtime/server.js, taken from the H5 build) inside a VM,
+// one instance per account. The client talks to us with the same JSON commands it used to
+// answer locally, so quests, missions, crafting and the hideout keep working unchanged -
+// only the storage moved from the browser's localStorage to data/saves/<account>.json.
+//
+// runtime/ only needs server.js + data/cloud/*.json, so the backend is independent from the
+// game package: the package is uploaded later and served at /play/<id>/.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { webcrypto } = require('crypto');
 const { DATA, ensure } = require('./store');
 
-const GAME_DIR = process.env.DT2_GAME_DIR || path.join(__dirname, '..', '..', 'DeadTrigger2Offline', 'game');
-const SHIM_FILE = path.join(GAME_DIR, 'server.js');
+const RUNTIME_DIR = process.env.DT2_RUNTIME_DIR || path.join(__dirname, '..', 'runtime');
+const SHIM_FILE = path.join(RUNTIME_DIR, 'server.js');
 const IDLE_MS = 30 * 60 * 1000;
 
 if (!fs.existsSync(SHIM_FILE)) {
-  console.error('[shim] game/server.js not found under ' + GAME_DIR);
-  console.error('[shim] set DT2_GAME_DIR to the folder that contains the game');
+  console.error('[shim] runtime/server.js not found under ' + RUNTIME_DIR);
   process.exit(1);
 }
 const shimCode = fs.readFileSync(SHIM_FILE, 'utf8');
@@ -25,7 +27,7 @@ const STORE_KEY = 'dt2_offline_server_v1';   // key game/server.js uses in local
 const fileCache = new Map();
 function localFetch(url) {
   const clean = String(url).split('?')[0].replace(/^\/+/, '');
-  const full = path.join(GAME_DIR, clean);
+  const full = path.join(RUNTIME_DIR, clean);
   if (fileCache.has(full)) {
     const text = fileCache.get(full);
     return Promise.resolve({ ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) });
@@ -236,4 +238,25 @@ function stats(account) {
   return { exists: true, bytes: Buffer.byteLength(text), ...summary };
 }
 
-module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, GAME_DIR };
+// Admin action: credit gold to the newest user of that account's save.
+function addGold(account, amount) {
+  const inst = instanceFor(account);
+  const db = inst.api.db();
+  const pks = Object.keys(db.users || {});
+  if (!pks.length) return { ok: false, error: '该账号还没有存档（先登录一次游戏）' };
+  let newest = pks[0];
+  for (const pk of pks) {
+    if (String(db.users[pk].created || '') >= String(db.users[newest].created || '')) newest = pk;
+  }
+  const u = db.users[newest];
+  u.user.Data = u.user.Data || {};
+  const add = Math.max(0, Math.floor(Number(amount) || 0));
+  u.user.Data.Gold = (u.user.Data.Gold || 0) + add;
+  // The shim keeps its own debounced save; write the serialised db into its store and flush,
+  // otherwise the on-disk copy would still hold the old balance.
+  inst.store[STORE_KEY] = JSON.stringify(db);
+  inst.flush();
+  return { ok: true, user: u.username, gold: u.user.Data.Gold, money: u.user.Data.Money || 0 };
+}
+
+module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, addGold, RUNTIME_DIR };

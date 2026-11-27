@@ -16,14 +16,15 @@ CONFIG = os.path.join(os.path.dirname(PROJECT), 'config.json')
 OUT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(
     os.path.dirname(PROJECT), 'dt2-client.zip')
 
-SKIP = {'serve.py', 'start.bat', 'start.sh', 'README.txt', 'logserver.py', 'probe.log'}
+SKIP = {'serve.py', 'start.bat', 'start.sh', 'README.txt', 'logserver.py', 'probe.log',
+        'cheats.js'}   # gold now lives in the admin UI, not in the client
 
 
 def main():
     if not os.path.isdir(GAME):
         sys.exit('game folder not found: ' + GAME)
     overlay = {}
-    for name in ('index.html', 'net.js', 'gate.js', 'config.js'):
+    for name in ('index.html', 'net.js', 'gate.js', 'config.js', 'display.js'):
         path = os.path.join(CLIENT, name)
         if not os.path.isfile(path):
             sys.exit('client file missing: ' + path)

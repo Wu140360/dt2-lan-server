@@ -1,78 +1,70 @@
 'use strict';
-// HTTP server: the game (static files) + our account/save API.
+// HTTP server: player API + admin web UI + uploaded game packages.
 //
-//   GET  /                     game (client/index.html overrides the copy in the game dir)
-//   GET  /account              account page: save download/upload/reset, logout
-//   POST /api/register|login   {user, pass} -> {token, user}
-//   POST /api/logout
-//   GET  /api/me               account summary + save stats
-//   GET  /api/save             download the save JSON
-//   POST /api/save             upload/replace the save JSON
-//   POST /api/reset            wipe the save
-//   POST /api/route            {url, host, method, json} -> {status, body}
+//   GET  /                     落地页：已挂载的游戏包列表
+//   GET  /admin                管理后台（仅 admin 角色）
+//   GET  /play/<id>/...        已挂载的游戏包（H5 包里的 game_files/ 作为站点根）
 //
-// Start:  node src/server.js [port]      (env: DT2_GAME_DIR, DT2_PORT, DT2_HOST)
+//   POST /api/register|login|logout     玩家账号
+//   GET  /api/me | /api/save            玩家自己的存档
+//   POST /api/save | /api/reset
+//   POST /api/route                     客户端命令转发
+//
+//   POST /api/admin/login               {user, pass}
+//   GET  /api/admin/overview            玩家列表 + 包列表 + 磁盘
+//   POST /api/admin/gold                {user, amount}
+//   POST /api/admin/player/reset        {user}
+//   GET  /api/admin/player/save?user=
+//   POST /api/admin/packages            原始 zip 包体，头 X-Package-Name
+//   POST /api/admin/packages/mount|unmount  {id}
+//   DELETE /api/admin/packages?id=
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const accounts = require('./accounts');
 const shim = require('./shim');
+const packages = require('./packages');
 
 const PORT = Number(process.argv[2] || process.env.DT2_PORT || 8650);
 const HOST = process.env.DT2_HOST || '0.0.0.0';
 const ROOT = path.join(__dirname, '..');
-const CLIENT = path.join(ROOT, 'client');
 const PUBLIC = path.join(ROOT, 'public');
-const GAME = shim.GAME_DIR;
 
 const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.gif': 'image/gif',
-  '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon',
-  '.data': 'application/octet-stream',
-  '.mem': 'application/octet-stream',
-  '.wasm': 'application/wasm',
-  '.txt': 'text/plain; charset=utf-8',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
+  '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.data': 'application/octet-stream',
+  '.mem': 'application/octet-stream', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.map': 'application/json',
 };
 
-// The H5 package may be hosted on another origin (a static host, the game platform),
-// so every API answer carries permissive CORS headers; auth is a token header, not a cookie.
 function cors(res, req) {
   const origin = req && req.headers.origin;
   res.setHeader('Access-Control-Allow-Origin', origin || '*');
   res.setHeader('Vary', 'Origin');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-DT2-Token');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-DT2-Token, X-Package-Name');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Max-Age', '86400');
 }
 
 function json(res, code, body, req) {
-  const text = JSON.stringify(body);
   if (req) cors(res, req);
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(body));
+}
+
+function html(res, text) {
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(text);
 }
 
 function readBody(req, limit = 8 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
-    let size = 0;
-    const chunks = [];
+    let size = 0; const chunks = [];
     req.on('data', (c) => {
       size += c.length;
-      if (size > limit) {
-        reject(new Error('body too large'));
-        req.destroy();
-        return;
-      }
+      if (size > limit) { reject(new Error('body too large')); req.destroy(); return; }
       chunks.push(c);
     });
     req.on('end', () => resolve(Buffer.concat(chunks)));
@@ -80,7 +72,7 @@ function readBody(req, limit = 8 * 1024 * 1024) {
   });
 }
 
-async function readJsonBody(req) {
+async function readJson(req) {
   const buf = await readBody(req);
   if (!buf.length) return {};
   try { return JSON.parse(buf.toString('utf8')); } catch (e) { return null; }
@@ -89,83 +81,98 @@ async function readJsonBody(req) {
 function tokenOf(req) {
   const h = req.headers['x-dt2-token'];
   if (h) return String(h);
-  const a = req.headers.authorization || '';
-  const m = /^Bearer\s+(.+)$/i.exec(a);
+  const m = /^Bearer\s+(.+)$/i.exec(req.headers.authorization || '');
   return m ? m[1] : '';
 }
 
-function requireUser(req, res) {
+function player(req, res) {
   const user = accounts.verify(tokenOf(req));
-  if (!user) {
-    json(res, 401, { error: '未登录或登录已过期' }, req);
-    return null;
-  }
+  if (!user) { json(res, 401, { error: '未登录或登录已过期' }, req); return null; }
   return user;
 }
 
-// ---------------------------------------------------------------- static files
-
-function pickFile(urlPath) {
-  const rel = decodeURIComponent(String(urlPath || '/').split('?')[0]).replace(/^\/+/, '') || 'index.html';
-  const candidates = [];
-  if (rel === 'account' || rel === 'account/') candidates.push(path.join(PUBLIC, 'account.html'));
-  candidates.push(path.join(CLIENT, rel));   // our patched net.js / gate.js / index.html win
-  if (rel === 'account' || rel === 'account/') candidates.push(path.join(PUBLIC, 'account.html'));
-  candidates.push(path.join(GAME, rel));
-  for (const file of candidates) {
-    try {
-      const st = fs.statSync(file);
-      if (st.isFile()) return file;
-    } catch (e) {}
-  }
-  return null;
+function admin(req, res) {
+  const user = accounts.verifyAdmin(tokenOf(req));
+  if (!user) { json(res, 403, { error: '需要管理员登录' }, req); return null; }
+  return user;
 }
 
-function serveStatic(req, res, urlPath) {
-  const file = pickFile(urlPath);
-  if (!file) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('404 ' + urlPath);
-    return;
-  }
-  const ext = path.extname(file).toLowerCase();
-  const type = MIME[ext] || 'application/octet-stream';
-  const size = fs.statSync(file).size;
+function serveFile(req, res, file, extraHeaders) {
+  let st;
+  try { st = fs.statSync(file); } catch (e) { return false; }
+  if (!st.isFile()) return false;
+  const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
   res.writeHead(200, {
-    'Content-Type': type,
-    'Content-Length': size,
-    'Cache-Control': 'no-cache',
+    'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'no-cache',
+    ...(extraHeaders || {}),
   });
-  if (req.method === 'HEAD') { res.end(); return; }
+  if (req.method === 'HEAD') { res.end(); return true; }
   fs.createReadStream(file).pipe(res);
+  return true;
 }
 
-// ---------------------------------------------------------------- API
+const LANDING = (pkgs) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>Dead Trigger 2 · 本地服务器</title>
+<style>body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 25%,#1b1d1f,#07080a 70%);
+color:#e7e2d3;font:14px/1.7 "Microsoft YaHei",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:40px}
+.card{width:min(560px,100%);background:linear-gradient(180deg,rgba(24,26,28,.98),rgba(10,11,12,.98));
+border:1px solid rgba(214,178,92,.45);border-radius:6px;padding:28px 30px}
+h1{margin:0 0 6px;font-size:20px;letter-spacing:2px;color:#e6c97e}.sub{color:#8d949a;font-size:12px;margin-bottom:20px}
+a.game{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:10px;border-radius:4px;
+border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e9dfc6;text-decoration:none}
+a.game:hover{background:rgba(214,178,92,.16)}.meta{color:#8d949a;font-size:12px}
+.foot{margin-top:18px;font-size:12px;color:#6f767c}.foot a{color:#c8a24a}</style></head><body><div class="card">
+<h1>DEAD TRIGGER 2</h1><div class="sub">本地服务器 · 选择一个已挂载的游戏包进入</div>
+${pkgs.length ? pkgs.map((p) => `<a class="game" href="/play/${p.id}/"><span>${p.name}</span>
+<span class="meta">${new Date(p.uploaded).toLocaleString()}</span></a>`).join('')
+    : '<div class="sub">还没有挂载游戏包，请到管理后台上传。</div>'}
+<div class="foot"><a href="/admin">管理后台</a></div></div></body></html>`;
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://' + (req.headers.host || 'localhost'));
   const p = url.pathname;
 
   try {
+    if (req.method === 'OPTIONS') { cors(res, req); res.writeHead(204); res.end(); return; }
+
+    // ---------------------------------------------------------------- admin UI
+    if (p === '/admin' || p === '/admin/') {
+      return serveFile(req, res, path.join(PUBLIC, 'admin.html')) || json(res, 404, { error: 'admin ui missing' }, req);
+    }
+
+    // ---------------------------------------------------------------- game packages
+    if (p === '/' || p === '/index.html') {
+      return html(res, LANDING(packages.list().filter((x) => x.mounted)));
+    }
+    if (p.startsWith('/play/')) {
+      const [, , id, ...rest] = p.split('/');
+      const file = packages.resolve(id, rest.join('/') || 'index.html');
+      if (!file) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('package not mounted'); return; }
+      if (serveFile(req, res, file)) return;
+      res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('not found');
+      return;
+    }
+
+    // ---------------------------------------------------------------- API
     if (p.startsWith('/api/')) {
-      if (req.method === 'OPTIONS') {
-        res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, X-DT2-Token' });
-        res.end();
-        return;
+      if (p === '/api/register' || p === '/api/login') {
+        const body = await readJson(req);
+        if (!body) return json(res, 400, { error: '请求格式错误' }, req);
+        if (p === '/api/register') {
+          const out = accounts.register(body.user, body.pass);
+          if (out.error) return json(res, 400, out, req);
+          return json(res, 200, accounts.login(body.user, body.pass), req);
+        }
+        const out = accounts.login(body.user, body.pass);
+        if (out.error) return json(res, 400, out, req);
+        return json(res, 200, out, req);
       }
 
-      if (p === '/api/register' || p === '/api/login') {
-        const body = await readJsonBody(req);
+      if (p === '/api/admin/login') {
+        const body = await readJson(req);
         if (!body) return json(res, 400, { error: '请求格式错误' }, req);
-        const out = p === '/api/register'
-          ? accounts.register(body.user, body.pass)
-          : accounts.login(body.user, body.pass);
-        if (out.error) return json(res, 400, { error: out.error }, req);
-        if (p === '/api/register') {
-          const login = accounts.login(body.user, body.pass);
-          if (login.error) return json(res, 400, login, req);
-          return json(res, 200, { token: login.token, user: login.user }, req);
-        }
+        const out = accounts.login(body.user, body.pass, 'admin');
+        if (out.error) return json(res, 401, out, req);
         return json(res, 200, out, req);
       }
 
@@ -174,30 +181,20 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { ok: true }, req);
       }
 
-      if (p === '/api/debug/log') {
-        const body = await readJsonBody(req);
-        if (body) console.log('[client] ' + body.cmd + ' -> ' + body.status + ' (' + body.len + ' bytes)');
-        return json(res, 200, { ok: true }, req);
-      }
-
       if (p === '/api/me') {
-        const user = requireUser(req, res);
-        if (!user) return;
+        const user = player(req, res); if (!user) return;
         return json(res, 200, { ...accounts.publicUser(user), save: shim.stats(user) }, req);
       }
 
       if (p === '/api/save') {
-        const user = requireUser(req, res);
-        if (!user) return;
+        const user = player(req, res); if (!user) return;
         if (req.method === 'GET') {
-          const text = shim.readSave(user) || '{}';
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Content-Disposition', 'attachment; filename="dt2-save-' + user + '.json"');
+          res.setHeader('Cache-Control', 'no-store');
           cors(res, req);
-          res.writeHead(200, {
-            'Content-Type': 'application/json; charset=utf-8',
-            'Content-Disposition': 'attachment; filename="dt2-save-' + user + '.json"',
-            'Cache-Control': 'no-store',
-          });
-          res.end(text);
+          res.writeHead(200);
+          res.end(shim.readSave(user) || '{}');
           return;
         }
         const raw = (await readBody(req, 32 * 1024 * 1024)).toString('utf8');
@@ -207,58 +204,124 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (p === '/api/reset') {
-        const user = requireUser(req, res);
-        if (!user) return;
+        const user = player(req, res); if (!user) return;
         shim.resetSave(user);
         return json(res, 200, { ok: true }, req);
       }
 
       if (p === '/api/route') {
-        const user = requireUser(req, res);
-        if (!user) return;
-        const body = await readJsonBody(req);
+        const user = player(req, res); if (!user) return;
+        const body = await readJson(req);
         if (!body) return json(res, 400, { status: 400, body: '{"httpResult":{"code":400}}' }, req);
         const out = shim.route(user, body);
         if (process.env.DT2_VERBOSE) {
           const cmd = body.json && body.json.cmd;
           console.log('[route] ' + user + ' ' + (cmd || body.url) + ' -> ' + out.status);
-          if (cmd === 'batchCommand') console.log('        batch: ' + String(body.json.param || '').slice(0, 600));
-          if (/^(getLinkedUsers|createUser|playerAuthenticate|playerSetId|userExists)$/.test(cmd)) {
-            const j = body.json;
-            console.log('        ' + cmd + ' param=' + j.param + ' param2=' + j.param2 + ' data=' + j.data +
-              ' userid=' + j.userid + ' pw=' + (j.pw === null ? 'null' : typeof j.pw));
-          }
         }
         return json(res, 200, out, req);
+      }
+
+      // ------------------------------------------------------------ admin API
+      if (p === '/api/admin/overview') {
+        if (!admin(req, res)) return;
+        const list = accounts.listPlayers().map((u) => ({ ...u, save: shim.stats(u.user) }));
+        return json(res, 200, { players: list, packages: packages.list() }, req);
+      }
+
+      if (p === '/api/admin/gold') {
+        if (!admin(req, res)) return;
+        const body = await readJson(req);
+        if (!body || !body.user) return json(res, 400, { error: '缺少账号' }, req);
+        if (!accounts.publicUser(body.user)) return json(res, 404, { error: '账号不存在' }, req);
+        const out = shim.addGold(body.user, body.amount);
+        console.log('[admin] gold +' + body.amount + ' -> ' + body.user + ' => ' + JSON.stringify(out));
+        return json(res, out.ok ? 200 : 400, out, req);
+      }
+
+      if (p === '/api/admin/player/reset') {
+        if (!admin(req, res)) return;
+        const body = await readJson(req);
+        if (!body || !body.user) return json(res, 400, { error: '缺少账号' }, req);
+        shim.resetSave(body.user);
+        return json(res, 200, { ok: true }, req);
+      }
+
+      if (p === '/api/admin/player/save') {
+        if (!admin(req, res)) return;
+        const who = url.searchParams.get('user') || '';
+        const text = shim.readSave(who);
+        if (!text) return json(res, 404, { error: '没有存档' }, req);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(text);
+        return;
+      }
+
+      if (p === '/api/admin/packages' && req.method === 'POST') {
+        if (!admin(req, res)) return;
+        const rawName = decodeURIComponent(req.headers['x-package-name'] || 'package.zip');
+        const id = packages.slug(path.basename(rawName, path.extname(rawName)));
+        const tmp = path.join(packages.DIR, '_tmp');
+        fs.mkdirSync(tmp, { recursive: true });
+        const zipPath = path.join(tmp, id + '.zip');
+        const started = Date.now();
+        await new Promise((resolve, reject) => {
+          const out = fs.createWriteStream(zipPath);
+          let size = 0;
+          req.on('data', (c) => { size += c.length; if (size > 2 * 1024 * 1024 * 1024) req.destroy(new Error('too large')); });
+          req.pipe(out);
+          out.on('finish', resolve);
+          out.on('error', reject);
+          req.on('error', reject);
+        });
+        console.log('[admin] package upload ' + rawName + ' ' + (fs.statSync(zipPath).size / 1048576).toFixed(1) + ' MB');
+        try {
+          const pkg = await packages.install(id, rawName, zipPath);
+          fs.unlink(zipPath, () => {});
+          console.log('[admin] package installed ' + pkg.id + ' in ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
+          return json(res, 200, { ok: true, package: pkg }, req);
+        } catch (e) {
+          fs.unlink(zipPath, () => {});
+          console.error('[admin] package failed', e.message);
+          return json(res, 400, { error: e.message }, req);
+        }
+      }
+
+      if (p === '/api/admin/packages/mount' || p === '/api/admin/packages/unmount') {
+        if (!admin(req, res)) return;
+        const body = await readJson(req);
+        if (!body || !body.id) return json(res, 400, { error: '缺少 id' }, req);
+        const pkg = packages.setMounted(body.id, p.endsWith('mount'));
+        if (!pkg) return json(res, 404, { error: '包不存在' }, req);
+        return json(res, 200, { ok: true, package: pkg }, req);
+      }
+
+      if (p === '/api/admin/packages' && req.method === 'DELETE') {
+        if (!admin(req, res)) return;
+        const id = url.searchParams.get('id') || '';
+        if (!packages.get(id)) return json(res, 404, { error: '包不存在' }, req);
+        packages.remove(id);
+        return json(res, 200, { ok: true }, req);
       }
 
       return json(res, 404, { error: 'unknown api' }, req);
     }
 
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
-      res.writeHead(405, { 'Content-Type': 'text/plain' });
-      res.end('method not allowed');
-      return;
-    }
-    serveStatic(req, res, p);
+    // ---------------------------------------------------------------- misc
+    if (p === '/account') return serveFile(req, res, path.join(PUBLIC, 'account.html'));
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('404');
   } catch (e) {
     console.error('[http]', e);
-    if (!res.headersSent) json(res, 500, { error: 'internal error' }, req);
-    else res.end();
+    if (!res.headersSent) json(res, 500, { error: 'internal error' }, req); else res.end();
   }
 });
 
 server.listen(PORT, HOST, () => {
   console.log('DT2 LAN server');
-  console.log('  game dir : ' + GAME);
+  console.log('  runtime  : ' + shim.RUNTIME_DIR);
   console.log('  listen   : http://' + (HOST === '0.0.0.0' ? '127.0.0.1' : HOST) + ':' + PORT + '/');
-  console.log('  account  : http://127.0.0.1:' + PORT + '/account');
+  console.log('  admin    : http://127.0.0.1:' + PORT + '/admin');
 });
 
-function shutdown() {
-  console.log('\n[server] flushing saves...');
-  try { shim.flushAll(); } catch (e) {}
-  process.exit(0);
-}
-process.on('SIGINT', shutdown);
-process.on('SIGTERM', shutdown);
+process.on('SIGINT', () => { try { shim.flushAll(); } catch (e) {} process.exit(0); });
+process.on('SIGTERM', () => { try { shim.flushAll(); } catch (e) {} process.exit(0); });

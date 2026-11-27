@@ -7,8 +7,8 @@ services:
     ports:
       - "8650:8650"
     environment:
-      DT2_GAME_DIR: /game
-      DT2_VERBOSE: "0"
+      DT2_RUNTIME_DIR: /app/runtime
+      DT2_ADMIN_USER: admin
+      DT2_ADMIN_PASS: admin123
     volumes:
-      - ./game:/game:ro
       - ./data:/app/data

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理后台 · Dead Trigger 2</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #1b1d1f, #07080a 65%);
+    color: #e7e2d3; font: 14px/1.6 "Microsoft YaHei", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 34px 18px 60px; }
+  h1 { margin: 0; font-size: 19px; letter-spacing: 2px; color: #e6c97e; }
+  .sub { color: #8d949a; font-size: 12px; margin-top: 4px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
+  .card { background: linear-gradient(180deg, rgba(24,26,28,.97), rgba(10,11,12,.97));
+    border: 1px solid rgba(214,178,92,.38); border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; color: #d8c69a; letter-spacing: 1px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  th { color: #8d949a; font-weight: 400; font-size: 12px; }
+  tr:last-child td { border-bottom: 0; }
+  .num { font-variant-numeric: tabular-nums; color: #f0e6cd; }
+  button, .btn { padding: 6px 10px; border-radius: 3px; border: 1px solid rgba(214,178,92,.5);
+    background: rgba(214,178,92,.12); color: #e8d9ae; font: 12px/1.2 inherit; cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { background: rgba(214,178,92,.24); }
+  button.danger { border-color: rgba(226,116,107,.55); color: #f0a39c; background: rgba(226,116,107,.1); }
+  button:disabled { opacity: .45; cursor: default; }
+  input[type=text], input[type=password] { width: 100%; padding: 9px 11px; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: #eee; font: 14px/1.4 inherit; outline: none; }
+  input:focus { border-color: #c8a24a; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 180px; }
+  .err { color: #e2746b; min-height: 20px; font-size: 12px; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; }
+  .on { background: rgba(120,190,120,.16); color: #9bd49b; border: 1px solid rgba(120,190,120,.4); }
+  .off { background: rgba(255,255,255,.06); color: #98a0a6; border: 1px solid rgba(255,255,255,.14); }
+  .hide { display: none; }
+  #login .card { max-width: 340px; margin: 12vh auto 0; }
+  .bar { height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#c8a24a,#e8c76a); }
+  .muted { color: #8d949a; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="login">
+  <div class="card">
+    <h1>管理后台</h1>
+    <div class="sub" style="margin-bottom:16px">Dead Trigger 2 本地服务器</div>
+    <input id="u" type="text" placeholder="管理员账号" autocomplete="username">
+    <div style="height:8px"></div>
+    <input id="p" type="password" placeholder="密码" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button id="go" style="width:100%;padding:10px">登录</button>
+  </div>
+</div>
+
+<div class="wrap hide" id="app">
+  <div class="top">
+    <div><h1>管理后台</h1><div class="sub" id="who"></div></div>
+    <div class="row" style="flex:0 0 auto">
+      <a class="btn" href="/" target="_blank">查看落地页</a>
+      <button id="logout">退出</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>游戏包</h2>
+    <div class="row" style="align-items:center;margin-bottom:10px">
+      <input type="file" id="zip" accept=".zip" style="flex:2 1 260px">
+      <button id="upload" style="flex:0 0 auto">上传并挂载</button>
+    </div>
+    <div class="bar hide" id="upBar"><i></i></div>
+    <div class="muted" id="upText"></div>
+    <div class="err" id="pkgErr"></div>
+    <table id="pkgTable">
+      <thead><tr><th>名称</th><th>大小</th><th>上传时间</th><th>状态</th><th>地址</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>玩家</h2>
+    <div class="err" id="playerErr"></div>
+    <table id="playerTable">
+      <thead><tr><th>账号</th><th>注册</th><th>最近登录</th><th>金钱</th><th>金币</th><th>存档</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="muted" style="margin-top:10px">金币只能在这里发放，客户端不再提供加金币入口。</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'dt2_admin_token';
+  var token = localStorage.getItem(KEY) || '';
+  var $ = function (s) { return document.querySelector(s); };
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'X-DT2-Token': token }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().then(function (data) {
+        if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+        return data;
+      });
+    });
+  }
+
+  function fmt(n) { return typeof n === 'number' ? n.toLocaleString() : '-'; }
+  function kb(n) { return n ? (n / 1024).toFixed(1) + ' KB' : '空'; }
+  function when(iso) { return iso ? String(iso).slice(0, 16).replace('T', ' ') : '-'; }
+
+  function showApp() {
+    $('#login').classList.add('hide');
+    $('#app').classList.remove('hide');
+    load();
+  }
+  function showLogin(msg) {
+    $('#app').classList.add('hide');
+    $('#login').classList.remove('hide');
+    if (msg) $('#loginErr').textContent = msg;
+  }
+
+  // ---- login
+  $('#go').onclick = function () {
+    $('#go').disabled = true; $('#loginErr').textContent = '';
+    fetch('/api/admin/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user: $('#u').value.trim(), pass: $('#p').value })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        $('#go').disabled = false;
+        if (!res.ok) { $('#loginErr').textContent = res.d.error || '登录失败'; return; }
+        token = res.d.token;
+        localStorage.setItem(KEY, token);
+        showApp();
+      }).catch(function (e) { $('#go').disabled = false; $('#loginErr').textContent = e.message; });
+  };
+  $('#p').onkeydown = function (e) { if (e.key === 'Enter') $('#go').click(); };
+
+  $('#logout').onclick = function () {
+    api('/api/logout', { method: 'POST' }).catch(function () {});
+    localStorage.removeItem(KEY); token = ''; showLogin('已退出');
+  };
+
+  // ---- data
+  function load() {
+    api('/api/admin/overview').then(function (data) {
+      $('#who').textContent = '服务器 ' + location.host + ' · 玩家 ' + data.players.length + ' · 游戏包 ' + data.packages.length;
+      renderPackages(data.packages);
+      renderPlayers(data.players);
+    }).catch(function (e) {
+      if (/管理员|401|403/.test(e.message)) { localStorage.removeItem(KEY); token = ''; showLogin('登录已过期'); }
+      else $('#playerErr').textContent = e.message;
+    });
+  }
+
+  function renderPackages(list) {
+    var tb = $('#pkgTable tbody');
+    tb.innerHTML = '';
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="6" class="muted">还没有游戏包，上传一个 H5 包（config.json + game_files/）</td></tr>'; return; }
+    list.forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + p.name + '</td>' +
+        '<td class="num">' + (p.bytes / 1048576).toFixed(1) + ' MB</td>' +
+        '<td>' + when(new Date(p.uploaded).toISOString()) + '</td>' +
+        '<td><span class="tag ' + (p.mounted ? 'on">已挂载' : 'off">未挂载') + '</span></td>' +
+        '<td><a class="btn" href="/play/' + p.id + '/" target="_blank">打开</a></td>' +
+        '<td></td>';
+      var ops = tr.lastElementChild;
+      var toggle = document.createElement('button');
+      toggle.textContent = p.mounted ? '卸载' : '挂载';
+      toggle.onclick = function () {
+        api('/api/admin/packages/' + (p.mounted ? 'unmount' : 'mount'), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: p.id })
+        }).then(load).catch(function (e) { $('#pkgErr').textContent = e.message; });
+      };
+      var del = document.createElement('button');
+      del.textContent = '删除'; del.className = 'danger'; del.style.marginLeft = '6px';
+      del.onclick = function () {
+        if (!confirm('删除游戏包 ' + p.name + ' ？')) return;
+        api('/api/admin/packages?id=' + encodeURIComponent(p.id), { method: 'DELETE' })
+          .then(load).catch(function (e) { $('#pkgErr').textContent = e.message; });
+      };
+      ops.appendChild(toggle); ops.appendChild(del);
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderPlayers(list) {
+    var tb = $('#playerTable tbody');
+    tb.innerHTML = '';
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="muted">还没有玩家</td></tr>'; return; }
+    list.forEach(function (u) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + u.user + '</td><td>' + when(u.created) + '</td><td>' + when(u.lastLogin) + '</td>' +
+        '<td class="num">' + fmt(u.save.money) + '</td><td class="num">' + fmt(u.save.gold) + '</td>' +
+        '<td>' + (u.save.exists ? kb(u.save.bytes) : '空') + '</td><td></td>';
+      var ops = tr.lastElementChild;
+      var gold = document.createElement('button');
+      gold.textContent = '+ 金币';
+      gold.onclick = function () {
+        var v = prompt('给 ' + u.user + ' 加多少金币？', '10000');
+        if (!v) return;
+        api('/api/admin/gold', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user: u.user, amount: parseInt(v, 10) })
+        }).then(load).catch(function (e) { $('#playerErr').textContent = e.message; });
+      };
+      var save = document.createElement('a');
+      save.className = 'btn'; save.textContent = '存档'; save.style.marginLeft = '6px';
+      save.href = '/api/admin/player/save?user=' + encodeURIComponent(u.user);
+      var del = document.createElement('button');
+      del.textContent = '重置'; del.className = 'danger'; del.style.marginLeft = '6px';
+      del.onclick = function () {
+        if (!confirm('清空 ' + u.user + ' 的存档？')) return;
+        api('/api/admin/player/reset', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user: u.user })
+        }).then(load).catch(function (e) { $('#playerErr').textContent = e.message; });
+      };
+      ops.appendChild(gold); ops.appendChild(save); ops.appendChild(del);
+      tb.appendChild(tr);
+    });
+  }
+
+  // ---- upload (XHR: fetch cannot report upload progress)
+  $('#upload').onclick = function () {
+    var file = $('#zip').files[0];
+    if (!file) { $('#pkgErr').textContent = '先选一个 .zip'; return; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/admin/packages');
+    xhr.setRequestHeader('X-DT2-Token', token);
+    xhr.setRequestHeader('X-Package-Name', encodeURIComponent(file.name));
+    xhr.setRequestHeader('Content-Type', 'application/zip');
+    $('#upBar').classList.remove('hide'); $('#pkgErr').textContent = '';
+    $('#upload').disabled = true;
+    xhr.upload.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      var pct = e.loaded / e.total * 100;
+      $('#upBar').firstElementChild.style.width = pct.toFixed(1) + '%';
+      $('#upText').textContent = '上传中 ' + (e.loaded / 1048576).toFixed(0) + ' / ' + (e.total / 1048576).toFixed(0) + ' MB';
+    };
+    xhr.onload = function () {
+      $('#upload').disabled = false;
+      var res = {}; try { res = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status === 200) { $('#upText').textContent = '已解包并挂载'; $('#zip').value = ''; load(); }
+      else { $('#pkgErr').textContent = res.error || ('上传失败 HTTP ' + xhr.status); $('#upText').textContent = ''; }
+      setTimeout(function () { $('#upBar').classList.add('hide'); $('#upBar').firstElementChild.style.width = '0'; }, 1200);
+    };
+    xhr.onerror = function () { $('#upload').disabled = false; $('#pkgErr').textContent = '上传中断'; };
+    xhr.send(file);
+  };
+
+  if (token) { showApp(); } else { showLogin(); }
+})();
+</script>
+</body>
+</html>
