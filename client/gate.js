@@ -6,6 +6,19 @@
 (function () {
   'use strict';
 
+
+  // Surface client-side errors on the server log (needs ?netlog) - the game swallows a lot
+  // of failures, and this is the only window we get into its console.
+  function report(kind, text) {
+    if (!/[?&]netlog\b/.test(location.search)) return;
+    try {
+      fetch('/api/debug/log', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cmd: kind + ': ' + String(text).slice(0, 300), status: 0, len: 0 }) }).catch(function () {});
+    } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { report('JS-ERROR', e.message); });
+  window.addEventListener('unhandledrejection', function (e) { report('PROMISE', (e.reason && e.reason.message) || e.reason); });
+
   var TOKEN_KEY = 'dt2_token';
   var box = null;
 

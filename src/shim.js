@@ -115,6 +115,17 @@ function flushAll() {
   }
 }
 
+function bindToNewest(db, forced) {
+  if (db.sessions[forced]) return;
+  const pks = Object.keys(db.users || {});
+  if (!pks.length) return;
+  let newest = pks[0];
+  for (const pk of pks) {
+    if (String(db.users[pk].created || '') >= String(db.users[newest].created || '')) newest = pk;
+  }
+  db.sessions[forced] = newest;
+}
+
 // The client sends the command it already decrypted: { url, host, method, json }.
 // server.js's route() only needs host/url/method/json, so nothing else has to travel.
 function route(account, payload) {
@@ -123,6 +134,9 @@ function route(account, payload) {
   const forced = 'lan-' + account;
   const json = payload && payload.json;
 
+  // Bind the account to a user before routing as well: the client's first calls after
+  // createUser (link / authenticate) already expect a valid session.
+  bindToNewest(db, forced);
   if (json && typeof json === 'object') {
     const original = json.sid;
     if (!db.sessions[forced] && original && db.sessions[original]) db.sessions[forced] = db.sessions[original];
@@ -139,18 +153,8 @@ function route(account, payload) {
   };
   const res = inst.api.route(req) || { status: 404, body: '' };
 
-  // First contact: the game created its own user a moment ago - tie it to this account.
-  // (The account owns the whole save, so the newest user in it is the right one.)
-  if (!db.sessions[forced]) {
-    const pks = Object.keys(db.users);
-    if (pks.length) {
-      let newest = pks[0];
-      for (const pk of pks) {
-        if (String(db.users[pk].created || '') >= String(db.users[newest].created || '')) newest = pk;
-      }
-      db.sessions[forced] = newest;
-    }
-  }
+  // Second chance: createUser may have just added the user.
+  bindToNewest(db, forced);
 
   return { status: res.status || 200, body: res.body == null ? '' : String(res.body) };
 }
