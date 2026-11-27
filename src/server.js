@@ -256,6 +256,31 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
+      if (p === '/api/admin/codes') {
+        if (!admin(req, res)) return;
+        if (req.method === 'GET') return json(res, 200, { codes: shim.readCodes() }, req);
+        if (req.method === 'DELETE') {
+          const code = String(url.searchParams.get('code') || '').toUpperCase();
+          const codes = shim.readCodes();
+          delete codes[code];
+          shim.writeCodes(codes);
+          return json(res, 200, { ok: true }, req);
+        }
+        const body = await readJson(req);
+        if (!body || !body.code) return json(res, 400, { error: '缺少兑换码' }, req);
+        const code = String(body.code).trim().toUpperCase();
+        if (!/^[A-Z0-9_-]{3,24}$/.test(code)) return json(res, 400, { error: '码只能包含字母数字下划线短横线（3-24 位）' }, req);
+        const codes = shim.readCodes();
+        codes[code] = {
+          gold: Math.max(0, parseInt(body.gold, 10) || 0),
+          money: Math.max(0, parseInt(body.money, 10) || 0),
+          once: body.once !== false,
+          items: Array.isArray(body.items) ? body.items.filter((x) => x && x.id) : [],
+        };
+        shim.writeCodes(codes);
+        return json(res, 200, { ok: true, code, def: codes[code] }, req);
+      }
+
       if (p === '/api/admin/packages' && req.method === 'POST') {
         if (!admin(req, res)) return;
         const rawName = decodeURIComponent(req.headers['x-package-name'] || 'package.zip');

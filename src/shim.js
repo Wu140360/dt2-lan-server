@@ -22,6 +22,8 @@ if (!fs.existsSync(SHIM_FILE)) {
 }
 const shimCode = fs.readFileSync(SHIM_FILE, 'utf8');
 const STORE_KEY = 'dt2_offline_server_v1';   // key game/server.js uses in localStorage
+const CODES = path.join(DATA, 'codes.json');
+const ROUTE_LOG = path.join(DATA, 'route.log');
 
 // data/cloud/*.json is read once and shared between accounts (same string instances).
 const fileCache = new Map();
@@ -86,7 +88,7 @@ function createInstance(account) {
   vm.runInContext(shimCode, sandbox, { filename: 'game/server.js' });
   if (!sandbox.DT2Offline) throw new Error('game/server.js did not expose DT2Offline');
 
-  return { api: sandbox.DT2Offline, flush, store, location: sandbox.location, lastUsed: Date.now() };
+  return { api: sandbox.DT2Offline, flush, store, location: sandbox.location, sandbox, lastUsed: Date.now() };
 }
 
 const instances = new Map();
@@ -160,6 +162,37 @@ function ensureLinked(inst, db, uid, key) {
   db.links.Facebook[uid] = newest;
 }
 
+// ---- Redeem codes: data/codes.json, hot-reloaded on change -------------------
+let codesCache = null;
+let codesMtime = 0;
+function readCodes() {
+  try {
+    const st = fs.statSync(CODES);
+    if (st.mtimeMs !== codesMtime) {
+      codesCache = JSON.parse(fs.readFileSync(CODES, 'utf8')) || {};
+      codesMtime = st.mtimeMs;
+    }
+  } catch (e) {
+    if (!codesCache) codesCache = {};
+  }
+  return codesCache;
+}
+function writeCodes(codes) {
+  ensure(path.dirname(CODES));
+  fs.writeFileSync(CODES, JSON.stringify(codes, null, 2));
+  codesCache = codes;
+  codesMtime = 0;
+}
+
+// ---- One line per distinct url+status, so nothing the client asks for stays invisible ----
+const routeSeen = new Set();
+function noteRoute(account, req, res) {
+  const key = (res.status || 0) + ' ' + (req.host || '') + ' ' + String(req.url || '').split('?')[0];
+  if (routeSeen.has(key)) return;
+  routeSeen.add(key);
+  try { fs.appendFileSync(ROUTE_LOG, new Date().toISOString() + ' ' + account + ' ' + key + '\n'); } catch (e) {}
+}
+
 // The client sends the command it already decrypted: { url, host, method, json }.
 // server.js's route() only needs host/url/method/json, so nothing else has to travel.
 function route(account, payload) {
@@ -185,6 +218,8 @@ function route(account, payload) {
     json.sid = forced;
   }
 
+  inst.sandbox.__dt2Codes = readCodes();
+
   const req = {
     url: (payload && payload.url) || '',
     host: (payload && payload.host) || '',
@@ -197,6 +232,8 @@ function route(account, payload) {
 
   // Second chance: createUser may have just added the user.
   bindToNewest(db, forced);
+
+  noteRoute(account, req, res);
 
   return { status: res.status || 200, body: res.body == null ? '' : String(res.body) };
 }
@@ -259,4 +296,4 @@ function addGold(account, amount) {
   return { ok: true, user: u.username, gold: u.user.Data.Gold, money: u.user.Data.Money || 0 };
 }
 
-module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, addGold, RUNTIME_DIR };
+module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, addGold, readCodes, writeCodes, RUNTIME_DIR };

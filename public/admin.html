@@ -80,6 +80,22 @@
   </div>
 
   <div class="card">
+    <h2>兑换码</h2>
+    <div class="row" style="align-items:center;margin-bottom:10px">
+      <input id="cdCode" type="text" placeholder="兑换码，如 WELCOME" style="flex:1 1 150px">
+      <input id="cdGold" type="text" placeholder="金币" style="flex:0 1 90px">
+      <input id="cdMoney" type="text" placeholder="金钱" style="flex:0 1 90px">
+      <button id="cdAdd" style="flex:0 0 auto">添加/更新</button>
+    </div>
+    <div class="muted" style="margin-bottom:8px">物品暂不支持在页面里配，需要的话直接改 <code>data/codes.json</code> 的 items 字段。</div>
+    <div class="err" id="cdErr"></div>
+    <table id="cdTable">
+      <thead><tr><th>兑换码</th><th>金币</th><th>金钱</th><th>一次性</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
     <h2>玩家</h2>
     <div class="err" id="playerErr"></div>
     <table id="playerTable">
@@ -150,6 +166,7 @@
       $('#who').textContent = '服务器 ' + location.host + ' · 玩家 ' + data.players.length + ' · 游戏包 ' + data.packages.length;
       renderPackages(data.packages);
       renderPlayers(data.players);
+      loadCodes();
     }).catch(function (e) {
       if (/管理员|401|403/.test(e.message)) { localStorage.removeItem(KEY); token = ''; showLogin('登录已过期'); }
       else $('#playerErr').textContent = e.message;
@@ -223,6 +240,41 @@
       tb.appendChild(tr);
     });
   }
+
+  function loadCodes() {
+    api('/api/admin/codes').then(function (data) {
+      var tb = $('#cdTable tbody');
+      tb.innerHTML = '';
+      var keys = Object.keys(data.codes || {}).sort();
+      if (!keys.length) { tb.innerHTML = '<tr><td colspan="5" class="muted">还没有兑换码</td></tr>'; return; }
+      keys.forEach(function (code) {
+        var d = data.codes[code];
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + code + '</td><td class="num">' + fmt(d.gold || 0) + '</td>' +
+          '<td class="num">' + fmt(d.money || 0) + '</td><td>' + (d.once === false ? '可重复' : '一次') + '</td><td></td>';
+        var del = document.createElement('button');
+        del.textContent = '删除'; del.className = 'danger';
+        del.onclick = function () {
+          api('/api/admin/codes?code=' + encodeURIComponent(code), { method: 'DELETE' })
+            .then(loadCodes).catch(function (e) { $('#cdErr').textContent = e.message; });
+        };
+        tr.lastElementChild.appendChild(del);
+        tb.appendChild(tr);
+      });
+    }).catch(function (e) { $('#cdErr').textContent = e.message; });
+  }
+
+  $('#cdAdd').onclick = function () {
+    api('/api/admin/codes', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: $('#cdCode').value.trim(),
+        gold: parseInt($('#cdGold').value, 10) || 0,
+        money: parseInt($('#cdMoney').value, 10) || 0
+      })
+    }).then(function () { $('#cdErr').textContent = ''; $('#cdCode').value = ''; loadCodes(); })
+      .catch(function (e) { $('#cdErr').textContent = e.message; });
+  };
 
   // ---- upload (XHR: fetch cannot report upload progress)
   $('#upload').onclick = function () {

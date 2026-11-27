@@ -64,6 +64,25 @@ index.html   net.js   gate.js   config.js   display.js
 `runtime/` 只有 `server.js` + `data/cloud/*.json`（1.6 MB），是游戏云端逻辑的副本；镜像不包含
 任何游戏资源，`game/` 目录也不再需要。真实游戏资源只在客户端的包里。
 
+## 4.1 接管范围
+
+客户端发往官方域名的请求全部由服务器答复，`data/route.log` 会按「状态 主机 URL」去重记录每一条，
+方便发现还没实现的接口。
+
+| 目标 | 处理 |
+|---|---|
+| `api.madfingergames.com` 的命令 | `runtime/server.js` 的 50 多个 handler（成就/任务/藏身处/商店/世界图…） |
+| 未知命令 | 返回 `{httpResult:{code:200},data:{}}` 并记日志，客户端不会报错 |
+| 兑换码类命令（含 code/voucher/redeem/promo） | 查 `data/codes.json`，校验、发奖、防重复 |
+| `deadtrigger2-fb.ssl.hwcdn.net/iap/products/*.html` | 现场生成商品页（名称 + 价格 + SKU），不再 404 |
+| 其他 CDN 资源 | 200 空响应，避免商店/新闻界面卡住 |
+| `graph.facebook.com` | 伪造成 Survivor 用户 |
+| `*.cloud.unity3d.com` | `{}`（Unity 统计/配置） |
+| 其余主机 | 200 空响应（不再有 404） |
+
+**兑换码**在后台「兑换码」卡片里管理：填码、金币、金钱即可。物品奖励需要手改
+`data/codes.json` 的 `items` 字段（`{"id":"Weapon.MP5","count":1}`）。兑换过的码按账号记录，一次性码重复兑换会返回 409。
+
 ## 5. 接口
 
 | 方法 | 路径 | 说明 |
@@ -81,6 +100,7 @@ index.html   net.js   gate.js   config.js   display.js
 | POST | `/api/admin/packages` | 原始 zip 包体 + `X-Package-Name` 头 |
 | POST | `/api/admin/packages/mount` `/unmount` | `{id}` |
 | DELETE | `/api/admin/packages?id=` | 删除 |
+| GET/POST/DELETE | `/api/admin/codes` | 兑换码列表 / 新建更新 / 删除（`?code=`） |
 
 ## 6. Docker
 
