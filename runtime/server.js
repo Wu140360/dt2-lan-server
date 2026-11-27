@@ -730,21 +730,30 @@
     (u.productionStarted = u.productionStarted || {})[bpId] = true;
     return hideoutReply(u);
   };
+  // The client upgrades two different things: a blueprint (tech research, param
+  // "Blueprint.Weapon.X") and the equipment itself (param "Weapon.X" / "Gadget.X").
+  // Both use the same command, so accept either and work out the recipe from the id.
   H.productionUpgrade = function (r) {
-    var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId], bp = blueprintItem(u, bpId);
-    if (!cfg || !bp) return fail(400, 'unknown blueprint');
-    // One upgrade per item: the click used to enqueue and charge again while the first
-    // timer was still running, which queued the same blueprint twice.
-    var q = queueOf(u, 'Scientist');
-    for (var qi = 0; qi < q.length; qi++) if (q[qi].ItemID === bp.ItemID) return hideoutReply(u);
-    var cost = workCost(bpId, bp.Rank || 1, true);
+    var u = needSession(r);
+    var bare = baseId(String(r.param || ''));
+    var cfgId = /^Blueprint\./.test(bare) ? bare : 'Blueprint.' + bare;
+    var cfg = econ && econ.blueprints[cfgId];
+    if (!cfg && econ && econ.blueprints[bare]) { cfgId = bare; cfg = econ.blueprints[bare]; }
+    if (!cfg) return fail(400, 'unknown blueprint');
+
+    var item = findItem(u, bare) || findItem(u, cfgId) || blueprintItem(u, cfgId) || blueprintItem(u, bare);
+    if (!item) return fail(400, 'unknown item');
+    if ((item.Rank || 1) >= 5) return fail(400, 'max rank');
+
+    // Equipment upgrades happen at the station that owns it, blueprint research at Tech.
+    var worker = /^Weapon\./.test(item.ItemID) ? 'Gunsmith' : 'Tech';
+    var q = queueOf(u, worker);
+    for (var qi = 0; qi < q.length; qi++) if (q[qi].ItemID === item.ItemID) return hideoutReply(u);
+
+    var cost = workCost(cfgId, item.Rank || 1, true);
     pay(u, cost.cash, 0);
-    var back = bp.Location;                 // blueprints live in "Scientist" in this build
-    bp.Location = 'Scientist';
-    // Each blueprint has its own timer: starting them all now instead of queueing behind
-    // each other keeps a batch of upgrades from taking hours.
-    q.push({ ItemID: bp.ItemID, TargetStorage: back, start: Date.now(), dur: cost.time, cost: cost.cash, bp: bpId, upgrade: true });
-    (u.upgradesStarted = u.upgradesStarted || {})[bpId] = true;
+    q.push({ ItemID: item.ItemID, TargetStorage: item.Location, start: Date.now(), dur: cost.time, cost: cost.cash, bp: cfgId, upgrade: true });
+    (u.upgradesStarted = u.upgradesStarted || {})[cfgId] = true;
     return hideoutReply(u);
   };
   H.productionUpdate = function (r) { var u = needSession(r); processTimers(u); return hideoutReply(u); };
