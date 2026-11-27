@@ -745,8 +745,10 @@
     if (!item) return fail(400, 'unknown item');
     if ((item.Rank || 1) >= 5) return fail(400, 'max rank');
 
-    // Equipment upgrades happen at the station that owns it, blueprint research at Tech.
-    var worker = /^Weapon\./.test(item.ItemID) ? 'Gunsmith' : 'Tech';
+    // The upgrade belongs to the station that owns the recipe - the same station whose
+    // production screen the player clicked (Gui.Production.<Station>.Selected in the
+    // client's own data): weapons -> Gunsmith, bandage -> Medic, grenade -> Engineer.
+    var worker = npcName(cfg.worker) || 'Tech';
     var q = queueOf(u, worker);
     for (var qi = 0; qi < q.length; qi++) if (q[qi].ItemID === item.ItemID) return hideoutReply(u);
 
