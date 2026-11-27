@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>死亡扳机2 · 账号</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 20%, #1b1d1f, #07080a 70%);
+    color: #e7e2d3; font: 14px/1.6 "Microsoft YaHei", system-ui, sans-serif; display: flex;
+    align-items: flex-start; justify-content: center; padding: 48px 16px; }
+  .card { width: min(720px, 100%); background: linear-gradient(180deg, rgba(24,26,28,.98), rgba(10,11,12,.98));
+    border: 1px solid rgba(214,178,92,.45); border-radius: 6px; padding: 26px 28px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 2px; color: #e6c97e; }
+  .sub { color: #8d949a; font-size: 12px; margin-bottom: 22px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .kv { flex: 1 1 180px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 4px;
+    background: rgba(255,255,255,.03); }
+  .kv b { display: block; font-size: 12px; color: #8d949a; font-weight: 400; margin-bottom: 2px; }
+  .kv span { font-size: 18px; color: #f0e6cd; }
+  button, .btn { display: inline-block; padding: 8px 14px; border: 1px solid rgba(214,178,92,.55); border-radius: 4px;
+    background: rgba(214,178,92,.14); color: #e8d9ae; font: 13px/1.2 inherit; cursor: pointer; text-decoration: none; }
+  button:hover, .btn:hover { background: rgba(214,178,92,.26); }
+  button.danger { border-color: rgba(226,116,107,.6); color: #f0a39c; background: rgba(226,116,107,.12); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .err { color: #e2746b; min-height: 20px; }
+  .note { color: #6f767c; font-size: 12px; margin-top: 16px; }
+  pre { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); border-radius: 4px;
+    padding: 10px 12px; font-size: 12px; max-height: 160px; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>账号与存档</h1>
+  <div class="sub" id="who">加载中…</div>
+  <div class="row">
+    <div class="kv"><b>金钱</b><span id="money">-</span></div>
+    <div class="kv"><b>金币</b><span id="gold">-</span></div>
+    <div class="kv"><b>存档大小</b><span id="size">-</span></div>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="actions">
+    <a class="btn" href="/api/save" id="dl">下载存档</a>
+    <button id="up">导入存档</button>
+    <input type="file" id="file" accept="application/json" style="display:none">
+    <button class="danger" id="reset">重置存档</button>
+    <button id="logout">退出登录</button>
+    <a class="btn" href="/">返回游戏</a>
+  </div>
+  <div class="note">存档保存在服务器的 data/saves/&lt;账号&gt;.json，导出后可以换机器继续玩。</div>
+</div>
+<script>
+(function () {
+  var KEY = 'dt2_token';
+  var token = localStorage.getItem(KEY) || '';
+  var err = document.getElementById('err');
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'X-DT2-Token': token }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      if (r.status === 401) { location.href = '/'; throw new Error('未登录'); }
+      return r.json();
+    });
+  }
+
+  function fmt(n) { return typeof n === 'number' ? n.toLocaleString() : '-'; }
+
+  function load() {
+    api('/api/me').then(function (me) {
+      document.getElementById('who').textContent =
+        '账号 ' + me.user + ' · 注册 ' + (me.created || '').slice(0, 10) +
+        ' · 最近登录 ' + (me.lastLogin || '').slice(0, 16).replace('T', ' ');
+      document.getElementById('money').textContent = fmt(me.save.money);
+      document.getElementById('gold').textContent = fmt(me.save.gold);
+      document.getElementById('size').textContent = me.save.exists ? (me.save.bytes / 1024).toFixed(1) + ' KB' : '空';
+      document.getElementById('dl').href = '/api/save';
+    }).catch(function (e) { err.textContent = e.message; });
+  }
+
+  document.getElementById('up').onclick = function () { document.getElementById('file').click(); };
+  document.getElementById('file').onchange = function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    f.text().then(function (text) {
+      return api('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text });
+    }).then(function () { err.textContent = ''; load(); })
+      .catch(function (e) { err.textContent = '导入失败：' + e.message; });
+  };
+
+  document.getElementById('reset').onclick = function () {
+    if (!confirm('确认清空这个账号的存档？此操作无法撤销，建议先下载备份。')) return;
+    api('/api/reset', { method: 'POST' }).then(function () { load(); })
+      .catch(function (e) { err.textContent = e.message; });
+  };
+
+  document.getElementById('logout').onclick = function () {
+    api('/api/logout', { method: 'POST' }).finally(function () {
+      localStorage.removeItem(KEY);
+      location.href = '/';
+    });
+  };
+
+  load();
+})();
+</script>
+</body>
+</html>

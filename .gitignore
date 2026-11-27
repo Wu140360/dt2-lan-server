@@ -1,0 +1,4 @@
+data/
+node_modules/
+game-dir.txt
+*.log

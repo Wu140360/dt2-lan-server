@@ -1,0 +1,195 @@
+'use strict';
+// Loads the game's own offline server (game/server.js) inside a VM, one instance per
+// account. The game talks to us with the same JSON commands it used to answer locally, so
+// quests, missions, crafting and the hideout keep working unchanged - only the storage
+// moved from the browser's localStorage to data/saves/<account>.json.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { webcrypto } = require('crypto');
+const { DATA, ensure } = require('./store');
+
+const GAME_DIR = process.env.DT2_GAME_DIR || path.join(__dirname, '..', '..', 'DeadTrigger2Offline', 'game');
+const SHIM_FILE = path.join(GAME_DIR, 'server.js');
+const IDLE_MS = 30 * 60 * 1000;
+
+if (!fs.existsSync(SHIM_FILE)) {
+  console.error('[shim] game/server.js not found under ' + GAME_DIR);
+  console.error('[shim] set DT2_GAME_DIR to the folder that contains the game');
+  process.exit(1);
+}
+const shimCode = fs.readFileSync(SHIM_FILE, 'utf8');
+const STORE_KEY = 'dt2_offline_server_v1';   // key game/server.js uses in localStorage
+
+// data/cloud/*.json is read once and shared between accounts (same string instances).
+const fileCache = new Map();
+function localFetch(url) {
+  const clean = String(url).split('?')[0].replace(/^\/+/, '');
+  const full = path.join(GAME_DIR, clean);
+  if (fileCache.has(full)) {
+    const text = fileCache.get(full);
+    return Promise.resolve({ ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) });
+  }
+  try {
+    const text = fs.readFileSync(full, 'utf8');
+    fileCache.set(full, text);
+    return Promise.resolve({ ok: true, status: 200, text: async () => text, json: async () => JSON.parse(text) });
+  } catch (e) {
+    return Promise.reject(e);
+  }
+}
+
+function savePath(account) { return path.join(DATA, 'saves', account + '.json'); }
+
+function createInstance(account) {
+  const file = savePath(account);
+  let store = {};
+  try { store = JSON.parse(fs.readFileSync(file, 'utf8')) || {}; } catch (e) { store = {}; }
+
+  let timer = null;
+  function flush() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    ensure(path.dirname(file));
+    const tmp = file + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(store));
+    fs.renameSync(tmp, file);
+  }
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(flush, 400);
+  }
+
+  const localStorage = {
+    getItem(key) {
+      return Object.prototype.hasOwnProperty.call(store, key) ? store[key] : null;
+    },
+    setItem(key, value) { store[key] = String(value); schedule(); },
+    removeItem(key) { delete store[key]; schedule(); },
+  };
+
+  const sandbox = {
+    console,
+    setTimeout, clearTimeout, setInterval, clearInterval,
+    URL, URLSearchParams, TextEncoder, TextDecoder,
+    crypto: webcrypto,
+    localStorage,
+    location: { search: '' },
+    addEventListener() {}, removeEventListener() {},
+    fetch: localFetch,
+    DT2Net: { log() {} },
+    __RealGetRandomValues: webcrypto.getRandomValues.bind(webcrypto),
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(shimCode, sandbox, { filename: 'game/server.js' });
+  if (!sandbox.DT2Offline) throw new Error('game/server.js did not expose DT2Offline');
+
+  return { api: sandbox.DT2Offline, flush, store, lastUsed: Date.now() };
+}
+
+const instances = new Map();
+function instanceFor(account) {
+  let inst = instances.get(account);
+  if (!inst) {
+    inst = createInstance(account);
+    instances.set(account, inst);
+  }
+  inst.lastUsed = Date.now();
+  return inst;
+}
+
+// Free memory for accounts nobody touched for a while.
+setInterval(() => {
+  const now = Date.now();
+  for (const [account, inst] of instances) {
+    if (now - inst.lastUsed > IDLE_MS) {
+      try { inst.flush(); } catch (e) { console.error('[shim] flush failed', account, e.message); }
+      instances.delete(account);
+    }
+  }
+}, 5 * 60 * 1000).unref();
+
+function flushAll() {
+  for (const [, inst] of instances) {
+    try { inst.flush(); } catch (e) { console.error('[shim] flush failed', e.message); }
+  }
+}
+
+// The client sends the command it already decrypted: { url, host, method, json }.
+// server.js's route() only needs host/url/method/json, so nothing else has to travel.
+function route(account, payload) {
+  const inst = instanceFor(account);
+  const db = inst.api.db();
+  const forced = 'lan-' + account;
+  const json = payload && payload.json;
+
+  if (json && typeof json === 'object') {
+    const original = json.sid;
+    if (!db.sessions[forced] && original && db.sessions[original]) db.sessions[forced] = db.sessions[original];
+    json.sid = forced;
+  }
+
+  const req = {
+    url: (payload && payload.url) || '',
+    host: (payload && payload.host) || '',
+    method: (payload && payload.method) || 'POST',
+    json: json || null,
+    query: new URLSearchParams(payload && payload.query ? payload.query : []),
+    text: '',
+  };
+  const res = inst.api.route(req) || { status: 404, body: '' };
+
+  // First contact: the game created its own user a moment ago - tie it to this account.
+  // (The account owns the whole save, so the newest user in it is the right one.)
+  if (!db.sessions[forced]) {
+    const pks = Object.keys(db.users);
+    if (pks.length) {
+      let newest = pks[0];
+      for (const pk of pks) {
+        if (String(db.users[pk].created || '') >= String(db.users[newest].created || '')) newest = pk;
+      }
+      db.sessions[forced] = newest;
+    }
+  }
+
+  return { status: res.status || 200, body: res.body == null ? '' : String(res.body) };
+}
+
+// Save management -------------------------------------------------------------
+function readSave(account) {
+  try { return fs.readFileSync(savePath(account), 'utf8'); } catch (e) { return null; }
+}
+
+function writeSave(account, text) {
+  const inst = instances.get(account);
+  if (inst) { inst.flush(); instances.delete(account); }
+  ensure(path.dirname(savePath(account)));
+  const tmp = savePath(account) + '.tmp';
+  fs.writeFileSync(tmp, text);
+  fs.renameSync(tmp, savePath(account));
+}
+
+function resetSave(account) {
+  const inst = instances.get(account);
+  if (inst) { inst.flush(); instances.delete(account); }
+  try { fs.unlinkSync(savePath(account)); } catch (e) {}
+}
+
+function stats(account) {
+  const text = readSave(account);
+  if (!text) return { exists: false, bytes: 0 };
+  let summary = {};
+  try {
+    // Saved exactly like the browser did it: { "<localStorage key>": "<db json>" }
+    const wrapped = JSON.parse(text);
+    const inner = wrapped[STORE_KEY] || '{}';
+    const db = JSON.parse(inner);
+    const users = db.users || {};
+    const pk = Object.keys(users)[0];
+    const u = pk ? users[pk] : null;
+    if (u && u.user && u.user.Data) summary = { money: u.user.Data.Money, gold: u.user.Data.Gold };
+  } catch (e) {}
+  return { exists: true, bytes: Buffer.byteLength(text), ...summary };
+}
+
+module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, GAME_DIR };
