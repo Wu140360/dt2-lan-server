@@ -1,0 +1,1460 @@
+
+{
+    "Warfare" : {
+        "Africa.GlobalWarfare01" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare01",
+            "leaderboardsID" : "Africa/GlobalWarfare01",
+            "statsID"        : "Africa/GlobalWarfare01",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 2
+                }
+            ]
+        },
+        "Africa.GlobalWarfare02" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare02",
+            "leaderboardsID" : "Africa/GlobalWarfare02",
+            "statsID"        : "Africa/GlobalWarfare02",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 10
+                }
+            ]
+        },
+        "Africa.GlobalWarfare03" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare03",
+            "leaderboardsID" : "Africa/GlobalWarfare03",
+            "statsID"        : "Africa/GlobalWarfare03",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenAmmo",
+                    "Amount" : 5
+                }
+            ]
+        },
+        "Africa.GlobalWarfare04" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare04",
+            "leaderboardsID" : "Africa/GlobalWarfare04",
+            "statsID"        : "Africa/GlobalWarfare04",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Blueprint",
+                    "ID"    : "Blueprint.Weapon.AK74",
+                    "Type"  : "Complete"
+                }
+            ]
+        },
+        "Africa.GlobalWarfare05" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare05",
+            "leaderboardsID" : "Africa/GlobalWarfare05",
+            "statsID"        : "Africa/GlobalWarfare05",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.BaseHealth-1h",
+                    "Amount" : 1
+                }
+            ]
+        },
+        "Africa.GlobalWarfare06" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare06",
+            "leaderboardsID" : "Africa/GlobalWarfare06",
+            "statsID"        : "Africa/GlobalWarfare06",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                }
+            ]
+        },
+        "Africa.GlobalWarfare07" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare07",
+            "leaderboardsID" : "Africa/GlobalWarfare07",
+            "statsID"        : "Africa/GlobalWarfare07",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Damage-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 5000
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 8
+                }
+            ]
+        },
+        "Africa.GlobalWarfare08" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare08",
+            "leaderboardsID" : "Africa/GlobalWarfare08",
+            "statsID"        : "Africa/GlobalWarfare08",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 18
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 6000
+                }
+            ]
+        },
+        "Africa.GlobalWarfare09" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare09",
+            "leaderboardsID" : "Africa/GlobalWarfare09",
+            "statsID"        : "Africa/GlobalWarfare09",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 5000
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 16
+                }
+            ]
+        },
+        "Africa.GlobalWarfare10" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare10",
+            "leaderboardsID" : "Africa/GlobalWarfare10",
+            "statsID"        : "Africa/GlobalWarfare10",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 7000
+                }
+            ]
+        },
+        "Africa.GlobalWarfare11" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare11",
+            "leaderboardsID" : "Africa/GlobalWarfare11",
+            "statsID"        : "Africa/GlobalWarfare11",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 8000
+                }
+            ]
+        },
+        "Africa.GlobalWarfare12" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare12",
+            "leaderboardsID" : "Africa/GlobalWarfare12",
+            "statsID"        : "Africa/GlobalWarfare12",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 6000
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 10
+                }
+            ]
+        },
+        "Africa.GlobalWarfare13" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare13",
+            "leaderboardsID" : "Africa/GlobalWarfare13",
+            "statsID"        : "Africa/GlobalWarfare13",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 18
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 9000
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.BaseHealth-1h",
+                    "Amount" : 1
+                }
+            ]
+        },
+        "Africa.GlobalWarfare14" : {
+            "status" : "Finished",
+            "location" : "Africa.GlobalWarfare14",
+            "leaderboardsID" : "Africa/GlobalWarfare14",
+            "statsID"        : "Africa/GlobalWarfare14",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 15000
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 22
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 2
+                }
+            ]
+        },
+        "China.GlobalWarfare15"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare15",
+            "leaderboardsID" : "China/GlobalWarfare15",
+            "statsID"        : "China/GlobalWarfare15",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 28
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 16000
+                }
+            ]
+        },
+        "China.GlobalWarfare16"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare16",
+            "leaderboardsID" : "China/GlobalWarfare16",
+            "statsID"        : "China/GlobalWarfare16",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 26
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 18000
+                }
+            ]
+        },
+        "China.GlobalWarfare17"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare17",
+            "leaderboardsID" : "China/GlobalWarfare17",
+            "statsID"        : "China/GlobalWarfare17",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 23000
+                }
+            ]
+        },
+        "China.GlobalWarfare18"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare18",
+            "leaderboardsID" : "China/GlobalWarfare18",
+            "statsID"        : "China/GlobalWarfare18",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 32
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 15000
+                }
+            ]
+        },
+        "China.GlobalWarfare19"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare19",
+            "leaderboardsID" : "China/GlobalWarfare19",
+            "statsID"        : "China/GlobalWarfare19",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 30
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 21000
+                }
+            ]
+        },
+        "China.GlobalWarfare20"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare20",
+            "leaderboardsID" : "China/GlobalWarfare20",
+            "statsID"        : "China/GlobalWarfare20",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 26
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 19000
+                }
+            ]
+        },
+        "China.GlobalWarfare21"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare21",
+            "leaderboardsID" : "China/GlobalWarfare21",
+            "statsID"        : "China/GlobalWarfare21",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 32
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 18000
+                }
+            ]
+        },
+        "China.GlobalWarfare22"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare22",
+            "leaderboardsID" : "China/GlobalWarfare22",
+            "statsID"        : "China/GlobalWarfare22",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenAmmo",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Damage-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 25000
+                }
+            ]
+        },
+        "China.GlobalWarfare23"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare23",
+            "leaderboardsID" : "China/GlobalWarfare23",
+            "statsID"        : "China/GlobalWarfare23",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 30
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 26000
+                }
+            ]
+        },
+        "China.GlobalWarfare24"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare24",
+            "leaderboardsID" : "China/GlobalWarfare24",
+            "statsID"        : "China/GlobalWarfare24",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Damage-1h",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 25000
+                }
+            ]
+        },
+        "China.GlobalWarfare25"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare25",
+            "leaderboardsID" : "China/GlobalWarfare25",
+            "statsID"        : "China/GlobalWarfare25",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 20000
+                }
+            ]
+        },
+        "China.GlobalWarfare26"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare26",
+            "leaderboardsID" : "China/GlobalWarfare26",
+            "statsID"        : "China/GlobalWarfare26",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 18
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 24
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 28000
+                }
+            ]
+        },
+        "China.GlobalWarfare27"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare27",
+            "leaderboardsID" : "China/GlobalWarfare27",
+            "statsID"        : "China/GlobalWarfare27",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.BaseHealth-1h",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 22
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 19000
+                }
+            ]
+        },
+        "China.GlobalWarfare28"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare28",
+            "leaderboardsID" : "China/GlobalWarfare28",
+            "statsID"        : "China/GlobalWarfare28",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 15000
+                }
+            ]
+        },
+        "China.GlobalWarfare29"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare29",
+            "leaderboardsID" : "China/GlobalWarfare29",
+            "statsID"        : "China/GlobalWarfare29",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 24
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 16
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 27000
+                }
+            ]
+        },
+        "China.GlobalWarfare30"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare30",
+            "leaderboardsID" : "China/GlobalWarfare30",
+            "statsID"        : "China/GlobalWarfare30",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenAmmo",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 18000
+                }
+            ]
+        },
+        "China.GlobalWarfare31"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare31",
+            "leaderboardsID" : "China/GlobalWarfare31",
+            "statsID"        : "China/GlobalWarfare31",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 22000
+                }
+            ]
+        },
+        "China.GlobalWarfare32"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare32",
+            "leaderboardsID" : "China/GlobalWarfare32",
+            "statsID"        : "China/GlobalWarfare32",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 28
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 22
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 22000
+                }
+            ]
+        },
+        "China.GlobalWarfare33"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare33",
+            "leaderboardsID" : "China/GlobalWarfare33",
+            "statsID"        : "China/GlobalWarfare33",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 20
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 26000
+                }
+            ]
+        },
+        "China.GlobalWarfare34"  : {
+            "status" : "Finished",
+            "location" : "China.GlobalWarfare34",
+            "leaderboardsID" : "China/GlobalWarfare34",
+            "statsID"        : "China/GlobalWarfare34",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 30
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 30
+                },
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Money",
+                    "Amount" : 35000
+                }
+            ]
+        },
+        "EU.GlobalWarfare35"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare35",
+            "leaderboardsID" : "EU/GlobalWarfare35",
+            "statsID"        : "EU/GlobalWarfare35",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "EU.GlobalWarfare36"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare36",
+            "leaderboardsID" : "EU/GlobalWarfare36",
+            "statsID"        : "EU/GlobalWarfare36",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5500
+                }
+            ]
+        },
+        "EU.GlobalWarfare37"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare37",
+            "leaderboardsID" : "EU/GlobalWarfare37",
+            "statsID"        : "EU/GlobalWarfare37",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5300
+                }
+            ]
+        },
+        "EU.GlobalWarfare38"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare38",
+            "leaderboardsID" : "EU/GlobalWarfare38",
+            "statsID"        : "EU/GlobalWarfare38",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 2000
+                }
+            ]
+        },
+        "EU.GlobalWarfare39"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare39",
+            "leaderboardsID" : "EU/GlobalWarfare39",
+            "statsID"        : "EU/GlobalWarfare39",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4800
+                }
+            ]
+        },
+        "EU.GlobalWarfare40"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare40",
+            "leaderboardsID" : "EU/GlobalWarfare40",
+            "statsID"        : "EU/GlobalWarfare40",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenAmmo",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5000
+                }
+            ]
+        },
+        "EU.GlobalWarfare41"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare41",
+            "leaderboardsID" : "EU/GlobalWarfare41",
+            "statsID"        : "EU/GlobalWarfare41",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 6000
+                }
+            ]
+        },
+        "EU.GlobalWarfare42"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare42",
+            "leaderboardsID" : "EU/GlobalWarfare42",
+            "statsID"        : "EU/GlobalWarfare42",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Damage-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "EU.GlobalWarfare43"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare43",
+            "leaderboardsID" : "EU/GlobalWarfare43",
+            "statsID"        : "EU/GlobalWarfare43",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4800
+                }
+            ]
+        },
+        "EU.GlobalWarfare44"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare44",
+            "leaderboardsID" : "EU/GlobalWarfare44",
+            "statsID"        : "EU/GlobalWarfare44",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 3
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5800
+                }
+            ]
+        },
+        "EU.GlobalWarfare45"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare45",
+            "leaderboardsID" : "EU/GlobalWarfare45",
+            "statsID"        : "EU/GlobalWarfare45",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5600
+                }
+            ]
+        },
+        "EU.GlobalWarfare46"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare46",
+            "leaderboardsID" : "EU/GlobalWarfare46",
+            "statsID"        : "EU/GlobalWarfare46",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5400
+                }
+            ]
+        },
+        "EU.GlobalWarfare47"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare47",
+            "leaderboardsID" : "EU/GlobalWarfare47",
+            "statsID"        : "EU/GlobalWarfare47",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.BaseHealth-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "EU.GlobalWarfare48"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare48",
+            "leaderboardsID" : "EU/GlobalWarfare48",
+            "statsID"        : "EU/GlobalWarfare48",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 2000
+                }
+            ]
+        },
+        "EU.GlobalWarfare49"     : {
+            "status" : "Finished",
+            "location" : "EU.GlobalWarfare49",
+            "leaderboardsID" : "EU/GlobalWarfare49",
+            "statsID"        : "EU/GlobalWarfare49",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 6500
+                }
+            ]
+        },
+        "Warfares.USA.GlobalWarfare50" : {
+            "status" : "Finished",
+            "location" : "Warfares.USA.GlobalWarfare50",
+            "leaderboardsID" : "Warfares/USA/GlobalWarfare50",
+            "statsID"        : "Warfares/USA/GlobalWarfare50",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "Warfares.USA.GlobalWarfare51" : {
+            "status" : "Finished",
+            "location" : "Warfares.USA.GlobalWarfare51",
+            "leaderboardsID" : "Warfares/USA/GlobalWarfare51",
+            "statsID"        : "Warfares/USA/GlobalWarfare51",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5500
+                }
+            ]
+        },
+        "Warfares.USA.GlobalWarfare52" : {
+            "status" : "Finished",
+            "location" : "Warfares.USA.GlobalWarfare52",
+            "leaderboardsID" : "Warfares/USA/GlobalWarfare52",
+            "statsID"        : "Warfares/USA/GlobalWarfare52",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5300
+                }
+            ]
+        },
+        "Warfares.USA.GlobalWarfare53" : {
+            "status" : "Finished",
+            "location" : "Warfares.USA.GlobalWarfare53",
+            "leaderboardsID" : "Warfares/USA/GlobalWarfare53",
+            "statsID"        : "Warfares/USA/GlobalWarfare53",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 2000
+                }
+            ]
+        },
+        "Warfares.Africa.GlobalWarfare54" : {
+            "status" : "Finished",
+            "location" : "Warfares.Africa.GlobalWarfare54",
+            "leaderboardsID" : "Warfares/Africa/GlobalWarfare54",
+            "statsID"        : "Warfares/Africa/GlobalWarfare54",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4800
+                }
+            ]
+        },
+        "Warfares.Africa.GlobalWarfare55" : {
+            "status" : "Finished",
+            "location" : "Warfares.Africa.GlobalWarfare55",
+            "leaderboardsID" : "Warfares/Africa/GlobalWarfare55",
+            "statsID"        : "Warfares/Africa/GlobalWarfare55",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenAmmo",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5000
+                }
+            ]
+        },
+        "Warfares.Africa.GlobalWarfare56" : {
+            "status" : "Finished",
+            "location" : "Warfares.Africa.GlobalWarfare56",
+            "leaderboardsID" : "Warfares/Africa/GlobalWarfare56",
+            "statsID"        : "Warfares/Africa/GlobalWarfare56",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 6000
+                }
+            ]
+        },
+        "Warfares.Africa.GlobalWarfare57" : {
+            "status" : "Finished",
+            "location" : "Warfares.Africa.GlobalWarfare57",
+            "leaderboardsID" : "Warfares/Africa/GlobalWarfare57",
+            "statsID"        : "Warfares/Africa/GlobalWarfare57",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Damage-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "Warfares.China.GlobalWarfare58"  : {
+            "status" : "Finished",
+            "location" : "Warfares.China.GlobalWarfare58",
+            "leaderboardsID" : "Warfares/China/GlobalWarfare58",
+            "statsID"        : "Warfares/China/GlobalWarfare58",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenTurret",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4800
+                }
+            ]
+        },
+        "Warfares.China.GlobalWarfare59"  : {
+            "status" : "Finished",
+            "location" : "Warfares.China.GlobalWarfare59",
+            "leaderboardsID" : "Warfares/China/GlobalWarfare59",
+            "statsID"        : "Warfares/China/GlobalWarfare59",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Turret",
+                    "Amount" : 3
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5800
+                }
+            ]
+        },
+        "Warfares.China.GlobalWarfare60"  : {
+            "status" : "Finished",
+            "location" : "Warfares.China.GlobalWarfare60",
+            "leaderboardsID" : "Warfares/China/GlobalWarfare60",
+            "statsID"        : "Warfares/China/GlobalWarfare60",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 6
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5600
+                }
+            ]
+        },
+        "Warfares.China.GlobalWarfare61"  : {
+            "status" : "Finished",
+            "location" : "Warfares.China.GlobalWarfare61",
+            "leaderboardsID" : "Warfares/China/GlobalWarfare61",
+            "statsID"        : "Warfares/China/GlobalWarfare61",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 8
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 4
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 5400
+                }
+            ]
+        },
+        "Warfares.EU.GlobalWarfare62"     : {
+            "status" : "Finished",
+            "location" : "Warfares.EU.GlobalWarfare62",
+            "leaderboardsID" : "Warfares/EU/GlobalWarfare62",
+            "statsID"        : "Warfares/EU/GlobalWarfare62",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenFlyingGrenade",
+                    "Amount" : 12
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.BaseHealth-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        },
+        "Warfares.EU.GlobalWarfare63"     : {
+            "status" : "Finished",
+            "location" : "Warfares.EU.GlobalWarfare63",
+            "leaderboardsID" : "Warfares/EU/GlobalWarfare63",
+            "statsID"        : "Warfares/EU/GlobalWarfare63",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Mine",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Money-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 2000
+                }
+            ]
+        },
+        "Warfares.EU.GlobalWarfare64"     : {
+            "status" : "Finished",
+            "location" : "Warfares.EU.GlobalWarfare64",
+            "leaderboardsID" : "Warfares/EU/GlobalWarfare64",
+            "statsID"        : "Warfares/EU/GlobalWarfare64",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 2
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 6500
+                }
+            ]
+        },
+        "Warfares.EU.GlobalWarfare65"     : {
+            "status" : "Finished",
+            "location" : "Warfares.EU.GlobalWarfare65",
+            "leaderboardsID" : "Warfares/EU/GlobalWarfare65",
+            "statsID"        : "Warfares/EU/GlobalWarfare65",
+            "rewards"        : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 10
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-1h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.FundByRank",
+                    "ID"    : "Fund.1Money",
+                    "AmountForRankOne" : 4000
+                }
+            ]
+        }
+    }
+}

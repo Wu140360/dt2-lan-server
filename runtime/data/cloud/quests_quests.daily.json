@@ -1,0 +1,754 @@
+
+{
+    "Name" : "Daily",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Goals" : [
+        {
+            "_type" : "Condition.WaitForever",
+            "Blocks" : true
+        }
+    ],
+    "Quests" : [
+        {
+            "Name" : "Challenges",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Engineer",
+                    "Rank"  : 1,
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Daily.WaitUntilTomorrow",
+                    "DayLengthSecs" : "86400",
+                    "Blocks"        : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "Engineer_Kills_Traps",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003004",
+                        "Description"   : "080003004",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "080003004",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 3,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.Kills",
+                            "Type"  : "Traps",
+                            "Count" : 25,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Engineer_KillsWith_FragGrenade",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003001",
+                        "Description"   : "080003001",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "080003001",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Engineer",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWithRankDifference",
+                            "ID"    : "Gadget.Grenadefrag",
+                            "MaxRankDiff" : -1,
+                            "Blocks"      : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithGadget",
+                            "ItemID" : "Gadget.Grenadefrag",
+                            "Count"  : 25,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Engineer_KillsWith_BaitChicken",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003001",
+                        "Description"   : "080003001",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "080003001",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Engineer",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWithRankDifference",
+                            "ID"    : "Gadget.ChickenBaitExploding",
+                            "MaxRankDiff" : -1,
+                            "Blocks"      : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithGadget",
+                            "ItemID" : "Gadget.Grenadefrag",
+                            "Count"  : 15,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Engineer_KillsWith_FlyingChicken",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003001",
+                        "Description"   : "080003001",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "080003001",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Engineer",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWithRankDifference",
+                            "ID"    : "Gadget.ChickenFlyingGrenade",
+                            "MaxRankDiff" : -1,
+                            "Blocks"      : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithGadget",
+                            "ItemID" : "Gadget.Grenadefrag",
+                            "Count"  : 15,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Engineer_DestroyedObjects",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003003",
+                        "Description"   : "080003003",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "080003003",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Engineer",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.DestroyedObjects",
+                            "Count" : 10,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_Kills",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003007",
+                        "Description"   : "080003007",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003007",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.Kills",
+                            "Type"  : "All",
+                            "Count" : 100,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_Kills_Headshot",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003006",
+                        "Description"   : "080003006",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003006",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.Kills",
+                            "Type"  : "Headshots",
+                            "Count" : 30,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 2
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_Melee",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Melee",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Melee",
+                            "Count"      : 25,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_Pistols",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Pistol",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Pistol",
+                            "Count"      : 25,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_SMGs",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Smg",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Smg",
+                            "Count"      : 50,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_AssaultRifles",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "AssaultRifle",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "AssaultRifle",
+                            "Count"      : 75,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_Rifles",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Rifle",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Rifle",
+                            "Count"      : 75,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_Machineguns",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Machinegun",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Machinegun",
+                            "Count"      : 75,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_Shotguns",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Shotgun",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Shotgun",
+                            "Count"      : 75,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Gunsmith_KillsWith_SpecialWeapons",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003002",
+                        "Description"   : "080003002",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "080003002",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Gunsmith",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Storage.ContainsWeaponType",
+                            "WeaponType" : "Special",
+                            "WeaponMaxRankDiff" : -1,
+                            "Blocks"            : false
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.KillsWithWeaponType",
+                            "WeaponType" : "Special",
+                            "Count"      : 75,
+                            "Blocks"     : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Medic_HealedHPs",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003000",
+                        "Description"   : "080003000",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "080003000",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Medic",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.RestoredHPs",
+                            "Count" : 100,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                },
+                {
+                    "Name" : "Smuggler_Pigs",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "080003005",
+                        "Description"   : "080003005",
+                        "Npc"           : "Smuggler",
+                        "NpcSpeech"     : "080003005",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Smuggler",
+                            "Rank"  : 1,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gameplay.PigsFound",
+                            "Count" : 5,
+                            "Blocks" : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name" : "Missions",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Daily.WaitUntilTomorrow",
+                    "DayLengthSecs" : "86400",
+                    "Blocks"        : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "Quest01",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Goals" : [
+                        {
+                            "_type" : "Condition.Mission.DailyMissionFinished",
+                            "ID"    : "Mission.*",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.*",
+                            "Location" : "*",
+                            "EnemyLimit" : 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

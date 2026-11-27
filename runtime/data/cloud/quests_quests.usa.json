@@ -1,0 +1,921 @@
+
+{
+    "Name" : "USA",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Goals" : [
+        {
+            "_type" : "Condition.WaitForever",
+            "Blocks" : true
+        }
+    ],
+    "Quests" : [
+        {
+            "Name" : "Story",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Caption"       : "060101214",
+                "Description"   : "060101215",
+                "Npc"           : "None",
+                "NpcSpeech"     : "",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Goals" : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests" : [
+                {
+                    "Name" : "MeetMedicHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100313",
+                        "Description"   : "060100314",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Goals" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForChildren",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Quests" : [
+                        {
+                            "Name" : "Debriefing",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Description"   : "",
+                                "Npc"           : "Medic",
+                                "NpcSpeech"     : "060100308",
+                                "NpcBehaviour"  : "ShowNextButton"
+                            },
+                            "Goals" : [
+                                {
+                                    "_type" : "Condition.Gui.ViewClosed",
+                                    "ViewName" : "Popup_Mentor",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Rewards" : [
+                                {
+                                    "_type" : "Reward.Blueprint",
+                                    "ID"    : "Blueprint.Gadget.Bandage",
+                                    "Type"  : "Complete"
+                                },
+                                {
+                                    "_type" : "Reward.Fund",
+                                    "ID"    : "Fund.1Money",
+                                    "Amount" : 200
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "OpenProduction",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Description"   : "",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "060100309",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Production.ViewOpen",
+                                    "ID"    : "Hideout.NPC.Medic",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Hideout",
+                                    "ID"    : "Hideout.NPC.Medic"
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "ProduceBandage",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Description"   : "",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "060100311",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                },
+                                {
+                                    "_type" : "Condition.Production.ViewOpen",
+                                    "ID"    : "Hideout.NPC.Medic",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Production.Started",
+                                    "ID"    : "Blueprint.Gadget.Bandage",
+                                    "Blocks" : true
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "CollectBandage",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Description"   : "",
+                                "Npc"           : "Medic",
+                                "NpcSpeech"     : "060100312",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                },
+                                {
+                                    "_type" : "Condition.Storage.Contains",
+                                    "ID"    : "Blueprint.Gadget.Bandage",
+                                    "Location" : "Pallet",
+                                    "Check"    : "Item",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Storage.Contains",
+                                    "ID"    : "Gadget.Bandage",
+                                    "Location" : "Equip",
+                                    "Check"    : "Item",
+                                    "Blocks"   : false
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "OpenWorld",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Description"   : "",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "",
+                                "NpcBehaviour"  : "ShowCloseButton"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Gui",
+                                    "Enable" : "World"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Name" : "StolenToolkitMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100401",
+                        "Description"   : "060100402",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "060100316",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.us_library.STORY.3"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "World",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.us_library.STORY.3",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.us_library.STORY.3",
+                            "Location" : "StoryUS_02",
+                            "EnemyLimit" : 5
+                        }
+                    ]
+                },
+                {
+                    "Name" : "MeetGunsmithHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100421",
+                        "Description"   : "060100422",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Quest.WaitForChildren",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Quests"  : [
+                        {
+                            "Name" : "Debriefing",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Description"   : "",
+                                "Npc"           : "Gunsmith",
+                                "NpcSpeech"     : "060100414",
+                                "NpcBehaviour"  : "ShowNextButton"
+                            },
+                            "Goals" : [
+                                {
+                                    "_type" : "Condition.Gui.ViewClosed",
+                                    "ViewName" : "Popup_Mentor",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Rewards" : [
+                                {
+                                    "_type" : "Reward.Blueprint",
+                                    "ID"    : "Blueprint.Weapon.MP5",
+                                    "Type"  : "Complete"
+                                },
+                                {
+                                    "_type" : "Reward.Fund",
+                                    "ID"    : "Fund.1Money",
+                                    "Amount" : 1000
+                                },
+                                {
+                                    "_type" : "Reward.Fund",
+                                    "ID"    : "Fund.1Gold",
+                                    "Amount" : 10
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "OpenProduction",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Description"   : "",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "060100415",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Production.ViewOpen",
+                                    "ID"    : "Hideout.NPC.Gunsmith",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Hideout",
+                                    "ID"    : "Hideout.NPC.Gunsmith"
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "ProduceWeapon",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Description"   : "",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "060100417",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                },
+                                {
+                                    "_type" : "Condition.Production.ViewOpen",
+                                    "ID"    : "Hideout.NPC.Gunsmith",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Production.Started",
+                                    "ID"    : "Blueprint.Weapon.MP5",
+                                    "Blocks" : true
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "FastenProduction",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Npc"           : "None",
+                                "NpcSpeech"     : "060100425",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                },
+                                {
+                                    "_type" : "Condition.Production.ViewOpen",
+                                    "ID"    : "Hideout.NPC.Gunsmith",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Storage.Contains",
+                                    "ID"    : "Blueprint.Weapon.MP5",
+                                    "Location" : "Pallet",
+                                    "Check"    : "Item",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Gui",
+                                    "Enable" : "SpeedUp"
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "CollectWeapon",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Description"   : "",
+                                "Npc"           : "Gunsmith",
+                                "NpcSpeech"     : "060100418",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Storage.Contains",
+                                    "ID"    : "Weapon.MP5",
+                                    "Location" : "Equip",
+                                    "Check"    : "Item",
+                                    "Blocks"   : false
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "HintEquip",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Npc"           : "Gunsmith",
+                                "NpcSpeech"     : "060100419",
+                                "NpcBehaviour"  : "ShowCloseButton"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.Gui.ViewClosed",
+                                    "ViewName" : "Popup_Mentor",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Gui",
+                                    "Enable" : "Equip"
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "MigrateAccount",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Npc"           : "None",
+                                "NpcBehaviour"  : "ShowCloseButton"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Goals"   : [
+                                {
+                                    "_type" : "Condition.User.AccountExists",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.MigrateAccount"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Name" : "FindEngineerMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100501",
+                        "Description"   : "060100502",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "060100424",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.us_town_street.STORY.4"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "World",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.us_town_street.STORY.4",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.us_town_street.STORY.4",
+                            "Location" : "StoryUS_03",
+                            "EnemyLimit" : 6,
+                            "Environment" : "MEGACITY06"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "MeetEngineerHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100524",
+                        "Description"   : "060100525",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Quest.WaitForChildren",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Quests"  : [
+                        {
+                            "Name" : "Debriefing",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Description"   : "",
+                                "Npc"           : "Engineer",
+                                "NpcSpeech"     : "060100517",
+                                "NpcBehaviour"  : "ShowCloseButton"
+                            },
+                            "Goals" : [
+                                {
+                                    "_type" : "Condition.Gui.ViewClosed",
+                                    "ViewName" : "Popup_Mentor",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Hideout",
+                                    "ID"    : "Hideout.NPC.Engineer"
+                                },
+                                {
+                                    "_type" : "Reward.Gui",
+                                    "Enable" : "Collectible"
+                                }
+                            ],
+                            "Rewards"    : [
+                                {
+                                    "_type" : "Reward.Blueprint",
+                                    "ID"    : "Blueprint.Gadget.Grenadefrag",
+                                    "Type"  : "Complete"
+                                },
+                                {
+                                    "_type" : "Reward.Fund",
+                                    "ID"    : "Fund.1Money",
+                                    "Amount" : 100
+                                }
+                            ]
+                        },
+                        {
+                            "Name" : "EnableDailyChallenges",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Server",
+                                "Npc"           : "None",
+                                "NpcBehaviour"  : "CloseByQuest"
+                            },
+                            "Demands" : [
+                                {
+                                    "_type" : "Condition.Quest.WaitForPrevious",
+                                    "Blocks" : true
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Gui",
+                                    "Enable" : "DailyChallenge"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Name" : "SniperDefendMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100801",
+                        "Description"   : "060100802",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "060100616",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.us_town_street.STORY.6"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "World",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.us_town_street.STORY.6",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.us_town_street.STORY.6",
+                            "Location" : "StoryUS_04",
+                            "EnemyLimit" : 8,
+                            "Environment" : "MEGACITY06"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "MeetSmugglerHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "",
+                        "Description"   : "",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Quest.WaitForChildren",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Quests"  : [
+                        {
+                            "Name" : "Debriefing",
+                            "Desc" : {
+                                "Accessibility" : "Enabled",
+                                "Control"       : "Client",
+                                "Npc"           : "Smuggler",
+                                "NpcSpeech"     : "060100810",
+                                "NpcBehaviour"  : "ShowNextButton"
+                            },
+                            "Goals" : [
+                                {
+                                    "_type" : "Condition.Gui.ViewClosed",
+                                    "ViewName" : "Popup_Mentor",
+                                    "Blocks"   : false
+                                }
+                            ],
+                            "Requisites" : [
+                                {
+                                    "_type" : "Reward.Hideout",
+                                    "ID"    : "Hideout.NPC.Smuggler"
+                                }
+                            ],
+                            "Rewards"    : [
+                                {
+                                    "_type" : "Reward.Item",
+                                    "ID"    : "Booster.Damage-1h",
+                                    "Amount" : 1
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Name" : "FindScientistMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "060100601",
+                        "Description"   : "060100602",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "060100527",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.us_town_street.STORY.5"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "World",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.us_town_street.STORY.5",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.us_town_street.STORY.5",
+                            "Location" : "StoryUS_05",
+                            "EnemyLimit" : 6,
+                            "Environment" : "MEGACITY06",
+                            "BlueprintDropID" : "Blueprint.Weapon.Ithaca"
+                        },
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Blueprints"
+                        }
+                    ]
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Bandage",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Grenadefrag",
+                    "Amount" : 5
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ChickenBaitExploding",
+                    "Amount" : 5
+                }
+            ]
+        },
+        {
+            "Name" : "MeetScientistHIDEOUT",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Caption"       : "060100617",
+                "Description"   : "060100618",
+                "Npc"           : "None",
+                "NpcSpeech"     : "",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Quest.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "Debriefing",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Description"   : "",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "060100612",
+                        "NpcBehaviour"  : "ShowNextButton"
+                    },
+                    "Goals" : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ],
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Money",
+                            "Amount" : 4000
+                        }
+                    ]
+                },
+                {
+                    "Name" : "UpgradeHideout",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "060100613",
+                        "NpcBehaviour"  : "CloseByQuest"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Upgrade.Started",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Hideout",
+                            "ID"    : "Hideout.NPC.Tech"
+                        },
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Upgrades"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "ListenToScientist_WaitForTech",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "060101220",
+                        "NpcBehaviour"  : "ShowNextButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "EnableGenerics",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForOther",
+                            "ID"    : "USA/MeetScientistHIDEOUT/UpgradeHideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "World",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Generic"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "EnableCancellation",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 2,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Cancellation"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

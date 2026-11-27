@@ -1,0 +1,23 @@
+
+{
+    "Name" : "Warfares",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Demands" : [
+        {
+            "_type" : "Condition.Quest.WaitForOther",
+            "ID"    : "USA/Story",
+            "Blocks" : true
+        }
+    ],
+    "Goals"   : [
+        {
+            "_type" : "Condition.Quest.WaitForever",
+            "Blocks" : true
+        }
+    ]
+}

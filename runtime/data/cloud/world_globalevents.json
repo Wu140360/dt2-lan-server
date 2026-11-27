@@ -1,0 +1,4691 @@
+
+{
+    "Arena" : {
+        "Arena01" : {
+            "location" : "Arena",
+            "nameID"   : 72000051,
+            "goals"    : [
+                {
+                    "_type" : "Condition.WaitForever",
+                    "Blocks" : true
+                }
+            ],
+            "rewards"  : {
+                "source" : "Position"
+            },
+            "missions" : [
+            ]
+        },
+        "Arena104" : {
+            "location" : "Tournament01",
+            "nameID"   : 4200501,
+            "demands"  : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-08 08:00:00",
+                    "Blocks" : true
+                }
+            ],
+            "goals"    : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-11 06:59:00",
+                    "Blocks" : true
+                }
+            ],
+            "rewards"  : {
+                "source" : "Position",
+                "groups" : [
+                    {
+                        "limit" : 1,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 500000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 250000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 100000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 1000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 25000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 10000
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions" : [
+            ],
+            "tournament" : true,
+            "tickets"    : {
+                "tickets" : 3,
+                "maxTickets" : 5,
+                "entryFee"   : {
+                    "fund" : "Fund.1Money",
+                    "amount" : 1000
+                },
+                "ticketPrice" : {
+                    "fund" : "Fund.1Gold",
+                    "amount" : 5
+                },
+                "buyTickets"  : 2
+            },
+            "rules"      : 3
+        },
+        "Arena105" : {
+            "location" : "Tournament01",
+            "nameID"   : 4200502,
+            "demands"  : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-15 08:00:00",
+                    "Blocks" : true
+                }
+            ],
+            "goals"    : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-18 06:59:00",
+                    "Blocks" : true
+                }
+            ],
+            "rewards"  : {
+                "source" : "Position",
+                "groups" : [
+                    {
+                        "limit" : 1,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 500000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 250000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 100000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 1000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 25000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Money",
+                                "Amount" : 10000
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions" : [
+            ],
+            "tournament" : true,
+            "tickets"    : {
+                "tickets" : 3,
+                "maxTickets" : 5,
+                "entryFee"   : {
+                    "fund" : "Fund.1Money",
+                    "amount" : 1000
+                },
+                "ticketPrice" : {
+                    "fund" : "Fund.1Gold",
+                    "amount" : 5
+                },
+                "buyTickets"  : 2
+            },
+            "ruleItems"  : [
+                "Weapon.M1Garand",
+                "Weapon.DualGlock"
+            ],
+            "rules"      : 11
+        },
+        "Arena106" : {
+            "location" : "Tournament01",
+            "nameID"   : 4200503,
+            "demands"  : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-22 08:00:00",
+                    "Blocks" : true
+                }
+            ],
+            "goals"    : [
+                {
+                    "_type" : "Condition.Time.WaitUntil",
+                    "Date"  : "2014-08-25 06:59:00",
+                    "Blocks" : true
+                }
+            ],
+            "rewards"  : {
+                "source" : "Position",
+                "groups" : [
+                    {
+                        "limit" : 1,
+                        "items" : [
+                            {
+                                "_type" : "Reward.RealReward",
+                                "ID"    : "RealReward.Surprise",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Gold",
+                                "Amount" : 1000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Gold",
+                                "Amount" : 500
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 1000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Gold",
+                                "Amount" : 100
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 10000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Fund",
+                                "ID"    : "Fund.1Gold",
+                                "Amount" : 50
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions" : [
+            ],
+            "tournament" : true,
+            "tickets"    : {
+                "tickets" : 3,
+                "maxTickets" : 5,
+                "entryFee"   : {
+                    "fund" : "Fund.1Gold",
+                    "amount" : 20
+                },
+                "ticketPrice" : {
+                    "fund" : "Fund.1Gold",
+                    "amount" : 25
+                },
+                "buyTickets"  : 2
+            },
+            "rules"      : 3
+        }
+    },
+    "Warfare" : {
+        "Warfare01" : {
+            "location" : "Missoula",
+            "startTextID" : 60300200,
+            "endTextID"   : 60300202,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare02" : {
+            "location" : "Jilin",
+            "startTextID" : 60300208,
+            "endTextID"   : 60300210,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6400,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 54000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare03" : {
+            "location" : "Sao Paulo",
+            "startTextID" : 60300214,
+            "endTextID"   : 60300216,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1300
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 54000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare04" : {
+            "location" : "Las Vegas",
+            "startTextID" : 60300203,
+            "endTextID"   : 60300205,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare05" : {
+            "location" : "Brest",
+            "startTextID" : 60300217,
+            "endTextID"   : 60300219,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6200,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 320
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4700
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare06" : {
+            "location" : "Bamako",
+            "startTextID" : 60300206,
+            "endTextID"   : 60301207,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare07" : {
+            "location" : "Hamburg",
+            "startTextID" : 60300235,
+            "endTextID"   : 60300237,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 360
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1080
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 53000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2160
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare08" : {
+            "location" : "Albuquerque",
+            "startTextID" : 60300220,
+            "endTextID"   : 60301222,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.BaseHealth-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare09" : {
+            "location" : "Caracas",
+            "startTextID" : 60300244,
+            "endTextID"   : 60300246,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1180
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2360
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 130000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Speed-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare10" : {
+            "location" : "Dar es Salaam",
+            "startTextID" : 60300226,
+            "endTextID"   : 60300228,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 340
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1120
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2240
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare11" : {
+            "location" : "London",
+            "startTextID" : 60300247,
+            "endTextID"   : 60301249,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3900
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare12" : {
+            "location" : "Tampa",
+            "startTextID" : 60300232,
+            "endTextID"   : 60300234,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6100,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 310
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1010
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 51000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2020
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 112000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare13" : {
+            "location" : "Fortaleza",
+            "startTextID" : 60300253,
+            "endTextID"   : 60300255,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 410
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1220
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2450
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 6
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare14" : {
+            "location" : "Ulanbatar",
+            "startTextID" : 60300238,
+            "endTextID"   : 60300240,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4900
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 400
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare15" : {
+            "location" : "Istanbul",
+            "startTextID" : 60300262,
+            "endTextID"   : 60300264,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 6
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare16" : {
+            "location" : "Calgary",
+            "startTextID" : 60300223,
+            "endTextID"   : 60300225,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 380
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 250
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 500
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare17" : {
+            "location" : "Lusaka",
+            "startTextID" : 60300229,
+            "endTextID"   : 60300231,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 6
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare18" : {
+            "location" : "Minsk",
+            "startTextID" : 60300250,
+            "endTextID"   : 60300252,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6200,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 330
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 51500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare19" : {
+            "location" : "New York",
+            "startTextID" : 60300211,
+            "endTextID"   : 60300213,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 400
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare20" : {
+            "location" : "Stockholm",
+            "startTextID" : 60300259,
+            "endTextID"   : 60300261,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 340
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 53000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare21" : {
+            "location" : "Kumul",
+            "startTextID" : 60300256,
+            "endTextID"   : 60300258,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 310
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1020
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 50
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2040
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.BaseHealth-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare22" : {
+            "location" : "Lima",
+            "startTextID" : 60300283,
+            "endTextID"   : 60300285,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 130000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Money-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare23" : {
+            "location" : "Beira",
+            "startTextID" : 60300265,
+            "endTextID"   : 60300267,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 410
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2450
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare24" : {
+            "location" : "Cartagena",
+            "startTextID" : 60300286,
+            "endTextID"   : 60300288,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 150
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 250
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 500
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare25" : {
+            "location" : "Wadi Halfa",
+            "startTextID" : 60300268,
+            "endTextID"   : 60300270,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare26" : {
+            "location" : "Seoul",
+            "startTextID" : 60300274,
+            "endTextID"   : 60300276,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4500
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare27" : {
+            "location" : "Temuco",
+            "startTextID" : 60300277,
+            "endTextID"   : 60300279,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 950
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 100000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare28" : {
+            "location" : "Beijing",
+            "startTextID" : 60300280,
+            "endTextID"   : 60300282,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6600,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1180
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare29" : {
+            "location" : "Marrakesh",
+            "startTextID" : 60300271,
+            "endTextID"   : 60300273,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1150
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2300
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare30" : {
+            "location" : "Hong Kong",
+            "startTextID" : 60300241,
+            "endTextID"   : 60300243,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 340
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare31" : {
+            "location" : "Charlotte",
+            "startTextID" : 60300289,
+            "endTextID"   : 60300290,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6300,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 320
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            },
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare32" : {
+            "location" : "Dakar",
+            "startTextID" : 60300291,
+            "endTextID"   : 60300292,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 280
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 900
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 7
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 3
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare33" : {
+            "location" : "Bangkok",
+            "startTextID" : 60300293,
+            "endTextID"   : 60300294,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 24000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1500
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 60000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 6000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 500
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare34" : {
+            "location" : "Yellowknife",
+            "startTextID" : 60300295,
+            "endTextID"   : 60300296,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 280
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 900
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 7
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare35" : {
+            "location" : "Lima",
+            "startTextID" : 60300297,
+            "endTextID"   : 60300298,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 5
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 112000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare36" : {
+            "location" : "Oulu",
+            "startTextID" : 60300299,
+            "endTextID"   : 60300300,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 325
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18880,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 51000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare37" : {
+            "location" : "Los Mochis",
+            "startTextID" : 60300301,
+            "endTextID"   : 60300302,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 300
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4500
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare38" : {
+            "location" : "Paramaribo",
+            "startTextID" : 60300303,
+            "endTextID"   : 60300304,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 24000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 75
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 60000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 150
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 300
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Speed-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare39" : {
+            "location" : "Lubango",
+            "startTextID" : 60300305,
+            "endTextID"   : 60300306,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 53000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 115000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare40" : {
+            "location" : "Yangon",
+            "startTextID" : 60300307,
+            "endTextID"   : 60300308,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 500
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 24000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 60000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 500
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare41" : {
+            "location" : "Labrador",
+            "startTextID" : 60300309,
+            "endTextID"   : 60300310,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1050
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2100
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare42" : {
+            "location" : "Iquitos",
+            "startTextID" : 60300311,
+            "endTextID"   : 60300312,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6200,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 525
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 23000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 62000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 200
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 125000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 5600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 10
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare43" : {
+            "location" : "Sabha",
+            "startTextID" : 60300313,
+            "endTextID"   : 60300314,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5250,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 375
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-1h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare44" : {
+            "location" : "Vancouver",
+            "startTextID" : 60300315,
+            "endTextID"   : 60300316,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 55000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 5
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenTurret",
+                                "Amount" : 7
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare45" : {
+            "location" : "Edinburgh",
+            "startTextID" : 60300317,
+            "endTextID"   : 60300318,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 52000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 12
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenFlyingGrenade",
+                                "Amount" : 6
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare46" : {
+            "location" : "Athens",
+            "startTextID" : 60300319,
+            "endTextID"   : 60300320,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 20000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1150
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 50000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2300
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 105000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 6
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare47" : {
+            "location" : "Tripoli",
+            "startTextID" : 60300321,
+            "endTextID"   : 60300322,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 4800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 325
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 18500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 900
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 48000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 4
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 102000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3600
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 8
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare48" : {
+            "location" : "Clarenville",
+            "startTextID" : 60300323,
+            "endTextID"   : 60300324,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5200,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 350
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Bandage",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 43000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 150
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 108000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Autoheal",
+                                "Amount" : 300
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Turret",
+                                "Amount" : 5
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare49" : {
+            "location" : "Asuncion",
+            "startTextID" : 60300325,
+            "endTextID"   : 60300326,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 5800,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 400
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 19500,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1200
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 54000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 2400
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 2
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 110000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 4800
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Grenadefrag",
+                                "Amount" : 9
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ChickenBaitExploding",
+                                "Amount" : 4
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        },
+        "Warfare50" : {
+            "location" : "Kashgar",
+            "startTextID" : 60300327,
+            "endTextID"   : 60300328,
+            "demands"     : [
+                {
+                    "_type" : "Condition.World.WaitForPrevious",
+                    "Blocks" : true
+                }
+            ],
+            "goals"       : [
+                {
+                    "_type" : "Condition.GlobalWarfare.Ceased",
+                    "Blocks" : false
+                }
+            ],
+            "rewards"     : {
+                "groups" : [
+                    {
+                        "limit" : 6000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 500
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 24000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 1500
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 3
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 58000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 3000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.Mine",
+                                "Amount" : 6
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 1
+                            }
+                        ]
+                    },
+                    {
+                        "limit" : 120000,
+                        "items" : [
+                            {
+                                "_type" : "Reward.FundByRank",
+                                "ID"    : "Fund.1Money",
+                                "AmountForRankOne" : 6000
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Gadget.ReviveKit",
+                                "Amount" : 2
+                            },
+                            {
+                                "_type" : "Reward.Item",
+                                "ID"    : "Booster.Damage-24h",
+                                "Amount" : 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            "missions"    : [
+            ]
+        }
+    }
+}

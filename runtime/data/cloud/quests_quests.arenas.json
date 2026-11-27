@@ -1,0 +1,16 @@
+
+{
+    "Name" : "Arenas",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Goals" : [
+        {
+            "_type" : "Condition.Quest.WaitForever",
+            "Blocks" : true
+        }
+    ]
+}

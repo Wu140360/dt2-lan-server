@@ -1,0 +1,67 @@
+
+{
+    "Name" : "ExtraFreeGold",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Goals" : [
+        {
+            "_type" : "Condition.WaitForever",
+            "Blocks" : true
+        }
+    ],
+    "Quests" : [
+        {
+            "Name" : "YoutubeSubscriber",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Client",
+                "Caption"       : "05350120",
+                "Npc"           : "None",
+                "NpcSpeech"     : "",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Goals" : [
+                {
+                    "_type" : "Condition.User.IsYoutubeSubscriber",
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Gold",
+                    "Amount" : 10
+                }
+            ]
+        },
+        {
+            "Name" : "EmailSubscriber",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Client",
+                "Caption"       : "05350121",
+                "Npc"           : "None",
+                "NpcSpeech"     : "",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Goals" : [
+                {
+                    "_type" : "Condition.User.HasVerifiedEmail",
+                    "WaitingTime" : 10,
+                    "Blocks"      : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.Fund",
+                    "ID"    : "Fund.1Gold",
+                    "Amount" : 10
+                }
+            ]
+        }
+    ]
+}

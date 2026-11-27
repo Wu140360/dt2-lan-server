@@ -1,0 +1,610 @@
+
+{
+    "Name" : "SouthAmerica",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Demands" : [
+        {
+            "_type" : "Condition.Gui.LocationUnlocked",
+            "Location" : "SouthAmerica",
+            "Blocks"   : true
+        }
+    ],
+    "Goals"   : [
+        {
+            "_type" : "Condition.WaitForever",
+            "Blocks" : true
+        }
+    ],
+    "Quests"  : [
+        {
+            "Name" : "Story",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Caption"       : "060500190",
+                "Description"   : "060500198",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Quest.WaitForOther",
+                    "ID"    : "EU/Story",
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Quest.WaitForOther",
+                    "ID"    : "China/Story",
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Quest.WaitForOther",
+                    "ID"    : "Africa/Story",
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "01_AirplaneMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103101",
+                        "Description"   : "070103102",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "070103100",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.DAILY_Airplane.STORY.1"
+                    },
+                    "Goals" : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.DAILY_Airplane.STORY.1",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.DAILY_Airplane.STORY.1",
+                            "Location" : "StorySAm_01",
+                            "EnemyLimit" : 0
+                        }
+                    ]
+                },
+                {
+                    "Name" : "01_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "070103120",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "02_JungleMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103201",
+                        "Description"   : "070103202",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "070103200",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.jungle.STORY.2"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.jungle.STORY.2",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.jungle.STORY.2",
+                            "Location" : "StorySAm_02",
+                            "EnemyLimit" : 0,
+                            "Environment" : "JUNGLE01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "02_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103220",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "03_JungleMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103301",
+                        "Description"   : "070103302",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "070103300",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.jungle.STORY.3"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.jungle.STORY.3",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.jungle.STORY.3",
+                            "Location" : "StorySAm_03",
+                            "EnemyLimit" : 0,
+                            "Environment" : "JUNGLE01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "03_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103320",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "04_NuclearMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103401",
+                        "Description"   : "070103402",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "070103400",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.gen_nuclear_int.STORY.4"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.gen_nuclear_int.STORY.4",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.gen_nuclear_int.STORY.4",
+                            "Location" : "StorySAm_04",
+                            "EnemyLimit" : 0,
+                            "Environment" : "MEGACITY01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "04_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103420",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "05_NuclearMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103501",
+                        "Description"   : "070103502",
+                        "Npc"           : "Gunsmith",
+                        "NpcSpeech"     : "070103500",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.gen_nuclear_int.STORY.5"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.gen_nuclear_int.STORY.5",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.gen_nuclear_int.STORY.5",
+                            "Location" : "StorySAm_05",
+                            "EnemyLimit" : 0,
+                            "Environment" : "MEGACITY01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "05_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103520",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "06_SlumMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103601",
+                        "Description"   : "070103602",
+                        "Npc"           : "Medic",
+                        "NpcSpeech"     : "070103600",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.Africa_slum_final.STORY.6"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.Africa_slum_final.STORY.6",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.Africa_slum_final.STORY.6",
+                            "Location" : "StorySAm_06",
+                            "EnemyLimit" : 0,
+                            "Environment" : "CITY06_NIGHT"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "06_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "070103620",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "07_DamMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103701",
+                        "Description"   : "070103702",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103700",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.dam.STORY.7"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.dam.STORY.7",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.dam.STORY.7",
+                            "Location" : "StorySAm_07",
+                            "EnemyLimit" : 0,
+                            "Environment" : "JUNGLE01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "07_EndHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "Engineer",
+                        "NpcSpeech"     : "070103720",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                },
+                {
+                    "Name" : "08_DamMISSIONS",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Caption"       : "070103801",
+                        "Description"   : "070103802",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "070103800",
+                        "NpcBehaviour"  : "ShowCloseButton",
+                        "NpCShowWhenMissionIsSelected" : "Mission.dam.STORY.8"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Time.WaitFor",
+                            "Seconds" : 1200,
+                            "Blocks"  : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Mission.Accomplished",
+                            "ID"    : "Mission.dam.STORY.8",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Mission",
+                            "ID"    : "Mission.dam.STORY.8",
+                            "Location" : "StorySAm_08",
+                            "EnemyLimit" : 0,
+                            "Environment" : "JUNGLE01"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "EndCampaignHIDEOUT",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Client",
+                        "Npc"           : "Scientist",
+                        "NpcSpeech"     : "070103820",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Quest.WaitForPrevious",
+                            "Blocks" : true
+                        },
+                        {
+                            "_type" : "Condition.Gui.SceneryActive",
+                            "Type"  : "Hideout",
+                            "Blocks" : true
+                        }
+                    ],
+                    "Goals"   : [
+                        {
+                            "_type" : "Condition.Gui.ViewClosed",
+                            "ViewName" : "Popup_Mentor",
+                            "Blocks"   : false
+                        }
+                    ]
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.ReviveKit",
+                    "Amount" : 3
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Booster.Speed-24h",
+                    "Amount" : 1
+                },
+                {
+                    "_type" : "Reward.Item",
+                    "ID"    : "Gadget.Autoheal",
+                    "Amount" : 1000
+                }
+            ]
+        }
+    ]
+}

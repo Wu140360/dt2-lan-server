@@ -1,0 +1,478 @@
+
+{
+    "Name" : "Locations",
+    "Desc" : {
+        "Accessibility" : "Enabled",
+        "Control"       : "Server",
+        "Npc"           : "None",
+        "NpcBehaviour"  : "ShowCloseButton"
+    },
+    "Demands" : [
+        {
+            "_type" : "Condition.Quest.WaitForOther",
+            "ID"    : "USA/Story",
+            "Blocks" : true
+        }
+    ],
+    "Goals"   : [
+        {
+            "_type" : "Condition.WaitForever",
+            "Blocks" : true
+        }
+    ],
+    "Quests"  : [
+        {
+            "Name" : "Africa",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 1,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 2,
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "AddWarfare",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 2,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Warfare"
+                        }
+                    ]
+                },
+                {
+                    "Name" : "AddDailyMission",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 2,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "DailyMission"
+                        }
+                    ]
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Africa",
+                    "Method" : "PlayUnlockTech2"
+                }
+            ]
+        },
+        {
+            "Name" : "China",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 2,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 3,
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "AddArena",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 3,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Arena"
+                        }
+                    ]
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "China",
+                    "Method" : "PlayUnlockTech3"
+                },
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "ArenaIsland"
+                }
+            ]
+        },
+        {
+            "Name" : "Europe",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 3,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 4,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Europe",
+                    "Method" : "PlayUnlockTech4"
+                }
+            ]
+        },
+        {
+            "Name" : "SouthAmerica",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 4,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 5,
+                    "Blocks" : true
+                },
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "AddTournament",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Demands" : [
+                        {
+                            "_type" : "Condition.Upgrade.HasRank",
+                            "ID"    : "Hideout.NPC.Tech",
+                            "Rank"  : 5,
+                            "Blocks" : true
+                        }
+                    ],
+                    "Requisites" : [
+                        {
+                            "_type" : "Reward.Gui",
+                            "Enable" : "Tournament"
+                        }
+                    ]
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "SouthAmerica",
+                    "Method" : "PlayUnlockTech5"
+                },
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "TournamentIsland"
+                }
+            ]
+        },
+        {
+            "Name" : "Russia",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 5,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 6,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Russia",
+                    "Method" : "PlayUnlockTech6"
+                }
+            ]
+        },
+        {
+            "Name" : "Arctic",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 6,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 7,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Arctic",
+                    "Method" : "PlayUnlockTech7"
+                }
+            ]
+        },
+        {
+            "Name" : "Australia",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 7,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 8,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Australia",
+                    "Method" : "PlayUnlockTech8"
+                }
+            ]
+        },
+        {
+            "Name" : "MiddleEast",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 8,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 9,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "MiddleEast",
+                    "Method" : "PlayUnlockTech9"
+                }
+            ]
+        },
+        {
+            "Name" : "Siberia",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 9,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 10,
+                    "Blocks" : true
+                }
+            ],
+            "Rewards" : [
+                {
+                    "_type" : "Reward.UnlockLocation",
+                    "ID"    : "Siberia",
+                    "Method" : "PlayUnlockTech10"
+                }
+            ]
+        },
+        {
+            "Name" : "Decorations",
+            "Desc" : {
+                "Accessibility" : "Enabled",
+                "Control"       : "Server",
+                "Npc"           : "None",
+                "NpcBehaviour"  : "ShowCloseButton"
+            },
+            "Demands" : [
+                {
+                    "_type" : "Condition.Upgrade.HasRank",
+                    "ID"    : "Hideout.NPC.Tech",
+                    "Rank"  : 1,
+                    "Blocks" : true
+                }
+            ],
+            "Goals"   : [
+                {
+                    "_type" : "Condition.Quest.WaitForChildren",
+                    "Blocks" : true
+                }
+            ],
+            "Quests"  : [
+                {
+                    "Name" : "AddSlotMachine",
+                    "Desc" : {
+                        "Accessibility" : "Enabled",
+                        "Control"       : "Server",
+                        "Npc"           : "None",
+                        "NpcSpeech"     : "",
+                        "NpcBehaviour"  : "ShowCloseButton"
+                    },
+                    "Rewards" : [
+                        {
+                            "_type" : "Reward.Blueprint",
+                            "ID"    : "Blueprint.Decoration.SlotMachine",
+                            "Type"  : "Complete"
+                        },
+                        {
+                            "_type" : "Reward.Fund",
+                            "ID"    : "Fund.1Gold",
+                            "Amount" : 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
