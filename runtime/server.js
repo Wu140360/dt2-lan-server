@@ -102,22 +102,42 @@
   // The gunsmith lists every weapon of the game: ones you have not found yet show up with
   // "0 of N parts". That only works if the save carries an entry for each blueprint, which
   // is what this does once per user.
-  function seedCatalogue(u) {
-    if (u.catalogued || !econ) return;
-    var items = storageItems(u), have = {};
+  // The gunsmith lists a blueprint as soon as the station that owns it is high enough;
+  // until then the weapon must not exist in the save at all (that is what "locked" means).
+  // Running this on every session also picks up the blueprints a station upgrade unlocked,
+  // and drops the ones that are still above the current rank.
+  function stationRank(u, worker) {
+    var st = ((u.user.Hideout || {})[npcName(worker)] || {}).RankInfo || {};
+    return st.Rank || 1;
+  }
+  function syncCatalogue(u) {
+    if (!econ) return 0;
+    var items = storageItems(u), have = {}, added = 0;
+    items.forEach(function (it) { have[baseId(it.ItemID)] = true; });
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      if (!/^Blueprint\./.test(it.ItemID)) continue;
+      var c = econ.blueprints[baseId(it.ItemID)];
+      if (!c || (it.Count || 0) > 0) continue;         // owned / found parts stay
+      if ((c.minRank || 1) > stationRank(u, c.worker)) items.splice(i, 1);   // still locked
+    }
+    have = {};
     items.forEach(function (it) { have[baseId(it.ItemID)] = true; });
     Object.keys(econ.blueprints).forEach(function (bp) {
       if (have[bp]) return;
-      items.push({ ItemID: bp, Count: 0, Rank: 1, Location: 'Library', IsNew: false });
+      var c = econ.blueprints[bp];
+      if ((c.minRank || 1) > stationRank(u, c.worker)) return;
+      items.push({ ItemID: bp, Count: 0, Rank: 1, Location: 'Library', IsNew: true });
+      added++;
     });
-    u.catalogued = true;
-    save();
+    if (added) console.log('[catalogue] ' + u.username + ' unlocked ' + added);
+    return added;
   }
 
   function needSession(r) {
     var u = userBySession(r);
     if (!u) throw fail(401, 'invalid session');
-    seedCatalogue(u);
+    syncCatalogue(u);
     lastUser = u;
     return u;
   }
@@ -738,7 +758,7 @@
         UpgradeStart: up ? fmtDate(up.start) : ZERO_DATE, UpgradeDuration: fmtSpan(up ? up.dur : 0) } };
     });
     Object.keys(queues(u)).forEach(function (npc) {
-      out[npc] = out[npc] || { RankInfo: { Rank: 0, UpgradeStart: ZERO_DATE, UpgradeDuration: fmtSpan(0) } };
+      if (!out[npc]) return;   // stray queue names (item ids, numbers) never reach the client
       out[npc].Queue = queueOf(u, npc).map(function (p) {
         return { ItemID: p.ItemID, TargetStorage: p.TargetStorage, StartTime: fmtDate(p.start), Duration: fmtSpan(p.dur) };
       });
@@ -746,6 +766,7 @@
     return out;
   }
   function hideoutReply(u) {
+    syncCatalogue(u);
     var changes = evaluateQuests(u);
     save();
     return ok({ User: profileDelta(u, changes) });
@@ -798,7 +819,7 @@
     // The client sends worker and item in either order - and sometimes only the item, so
     // look through every queue for that id instead of trusting the worker argument.
     [[r.param2, r.param], [r.param, r.param2]].some(function (pair) {
-      var cand = queueOf(u, npcName(pair[1]));
+      var cand = (u.queues || {})[npcName(pair[1])] || [];
       cand.forEach(function (p, k) { if (p.ItemID === pair[0]) i = k; });
       if (i >= 0) { q = cand; return true; }
       return false;
