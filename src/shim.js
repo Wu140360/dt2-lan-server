@@ -96,6 +96,7 @@ function createInstance(account) {
     DT2Net: { log() {} },
     __RealGetRandomValues: webcrypto.getRandomValues.bind(webcrypto),
     __dt2Econ: economy(),
+    __dt2TzOffset: process.env.DT2_TZ_OFFSET || '8',
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);

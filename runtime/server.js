@@ -708,6 +708,25 @@
     return storageItems(u).filter(function (it) { return baseId(it.ItemID) === bpId; })[0];
   }
   // Cash and seconds for building (or upgrading to the next rank) a blueprint at `rank`.
+  // Storage.Booster.Save() writes "EndTime" with the literal format yyyy-MM-dd HH:mm:ss
+  // (recovered from libil2cpp: literal 0x4245f48). Local time, no timezone suffix.
+  var TZ_OFFSET = (function () {
+    var v = parseFloat(window.__dt2TzOffset);
+    return isNaN(v) ? 8 : v;          // player's timezone, hours east of UTC
+  })();
+  function fmtEndTime(ms) {
+    var d = new Date(ms + TZ_OFFSET * 3600 * 1000);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' +
+      p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds());
+  }
+  function boosterSeconds(itemId) {
+    if (/-Permanent$/.test(itemId)) return 10 * 365 * 86400;
+    var m = /-(\d+)([hd])$/.exec(itemId);
+    if (!m) return 3600;
+    return m[2] === 'd' ? parseInt(m[1], 10) * 86400 : parseInt(m[1], 10) * 3600;
+  }
+
   function maxRank() {
     var keys = econ && econ.ranks ? Object.keys(econ.ranks) : [];
     var max = 1;
@@ -914,39 +933,36 @@
     if (!cfg) return fail(400, 'unknown blueprint');
     var smuggler = ((u.user.Hideout || {}).Smuggler || {}).RankInfo || {};
     var price = Math.round(cfg.price * (1 - Math.min(Math.max(rankCfg(smuggler.Rank || 1).discount, 0), 1)));
-    pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
-    // Smuggler goods (boosters) are finished items: buying one hands over the item itself,
-    // which is what puts the timer next to the money counter. The blueprint entry is kept
-    // "complete" so the shop keeps listing it.
+    // Boosters are a timed buff, not an item, and the field the HUD reads is still unknown.
+    // Answer with a clear error instead of taking the gold and doing nothing.
     if (/^Blueprint\.Booster\./.test(bpId)) {
+      // Boosters are Storage.Booster items: same item fields plus EndTime. The HUD reads
+      // IsActive (EndTime vs now) from the equipped slot, so the buy hands over the item
+      // already running.
       var itemId = bpId.replace(/^Blueprint\./, '');
-      // Boosters are consumed from an equipment slot, so put the purchase straight into a
-      // free booster slot: that is what makes the timer show up next to the money counter.
+      var secs = boosterSeconds(itemId);
+      var nowMs = Date.now(), endMs = nowMs + secs * 1000;
+      var same = findItem(u, itemId);
       var slot = null;
       for (var bi = 0; bi < 3 && !slot; bi++) {
-        var used = storageItems(u).some(function (x) { return x.Location === 'Equip.Boosters.' + bi; });
-        if (!used) slot = 'Equip.Boosters.' + bi;
+        var taken = storageItems(u).some(function (x) { return x.Location === 'Equip.Boosters.' + bi && x !== same; });
+        if (!taken) slot = 'Equip.Boosters.' + bi;
       }
-      var have = findItem(u, itemId);
-      if (have) {
-        have.Count = (have.Count || 0) + 1;
-        have.IsNew = true;
-        if (slot) have.Location = slot;
+      if (same) {
+        var prev = (Date.parse(String(same.EndTime || '').replace(/-/g, '/') + ' GMT' +
+          (TZ_OFFSET >= 0 ? '+' : '-') + Math.abs(TZ_OFFSET)) || 0) - TZ_OFFSET * 3600 * 1000;
+        same.EndTime = fmtEndTime(Math.max(prev, nowMs) + secs * 1000);
+        same.IsNew = true;
+        if (slot) same.Location = slot;
       } else {
-        storageItems(u).push({ ItemID: itemId, Count: 1, Rank: 1, Location: slot || 'Inventory', IsNew: true });
+        storageItems(u).push({ ItemID: itemId, Count: 1, Rank: 1, Location: slot || 'Inventory',
+          EndTime: fmtEndTime(endMs), IsNew: true });
       }
-      // Also record the running buff in the profile: the HUD timer next to the money is
-      // driven by this, not by the item itself.
-      var kind = (itemId.split('.')[1] || '').split('-')[0];
-      var dur = /-24h$/.test(itemId) ? 86400e3 : /-7d$/.test(itemId) ? 604800e3
-        : /Permanent$/.test(itemId) ? 10 * 365 * 86400e3 : 3600e3;
-      var ud = u.user.Data.UserData = u.user.Data.UserData || {};
-      ud.Boosters = ud.Boosters || {};
-      ud.Boosters[kind] = { Start: Date.now(), End: Date.now() + dur, ItemID: itemId };
       var bentry = blueprintEntry(u, bpId);
       if (bentry) bentry.Count = Math.max(bentry.Count || 0, cfg.parts || 1);
       return hideoutReply(u);
     }
+    pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
 
     // A blueprint is bought as "parts": the entry exists from the start with Count 0, buying
     // fills it up. Buying something else still drops the finished item on a pallet.
