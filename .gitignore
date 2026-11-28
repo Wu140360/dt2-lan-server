@@ -1,4 +1,17 @@
+# runtime data (saves, accounts, chat history, logs) — never committed
 data/
 node_modules/
 game-dir.txt
 *.log
+
+# build artifacts
+*.tar
+*.zip
+*.bak
+dist/
+
+# local editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

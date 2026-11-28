@@ -149,6 +149,12 @@
       if (typeof data === 'string') data = enc.encode(data);
       else if (data && !(data instanceof Uint8Array)) data = enc.encode(JSON.stringify(data));
       data = data || new Uint8Array(0);
+      if (/mad-talk/.test(self._url)) {
+        try {
+          fetch('/api/client-log', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level: 'talk resp', msg: self._url + ' -> ' + String(res.body).slice(0, 400) }) });
+        } catch (e) {}
+      }
       self.status = res.status || 200; self.statusText = res.statusText || 'OK';
       self._respHeaders = res.headers || { 'Content-Type': 'application/json' };
       self.response = self.responseType === 'arraybuffer' ? data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) : dec.decode(data);

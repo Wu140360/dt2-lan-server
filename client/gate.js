@@ -20,6 +20,32 @@
   window.addEventListener('unhandledrejection', function (e) { report('PROMISE', (e.reason && e.reason.message) || e.reason); });
 
   var TOKEN_KEY = 'dt2_token';
+  // Forward client-side console errors to the server so chat/production problems can be
+  // diagnosed without asking the player to open devtools.
+  if (!window.__clientLogHooked) {
+    window.__clientLogHooked = true;
+    try {
+      fetch('/api/client-log', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ level: 'boot', msg: 'gate.js v' + (window.__gateVersion || '?') + ' ready' }) });
+    } catch (e) {}
+    var push = function (level) {
+      return function () {
+        try {
+          var parts = [].slice.call(arguments).map(function (a) {
+            if (a instanceof Error) return a.message + ' @ ' + (a.stack || '').split('\n')[1];
+            try { return typeof a === 'object' ? JSON.stringify(a).slice(0, 300) : String(a); } catch (e) { return String(a); }
+          });
+          fetch('/api/client-log', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level: level, msg: parts.join(' ') }) });
+        } catch (e) {}
+      };
+    };
+    var ce = console.error, cw = console.warn;
+    console.error = function () { push('error').apply(null, arguments); ce.apply(console, arguments); };
+    console.warn = function () { push('warn').apply(console, arguments); cw.apply(console, arguments); };
+    window.addEventListener('error', function (e) { push('uncaught')(e.message + ' @ ' + (e.filename || '') + ':' + e.lineno); });
+  }
+
   // 支持 ?token=xxx 直接进入（token 本身仍要有效，只是省去手输账号）
   try {
     var urlToken = new URLSearchParams(location.search).get('token');
