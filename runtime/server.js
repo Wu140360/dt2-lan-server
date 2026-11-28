@@ -599,7 +599,7 @@
 
   function profileDelta(u, changes) {
     var p = fullProfile(u, changes);
-    return { Data: { Money: p.Data.Money, Gold: p.Data.Gold, World: p.Data.World }, Storage: p.Storage, Hideout: p.Hideout, Statistics: p.Statistics, Quests: p.Quests };
+    return { Data: { Money: p.Data.Money, Gold: p.Data.Gold, World: p.Data.World, UserData: p.Data.UserData }, Storage: p.Storage, Hideout: p.Hideout, Statistics: p.Statistics, Quests: p.Quests };
   }
 
   H.questDownload = function () { return ok({ quests: questDefs }); };
@@ -630,9 +630,13 @@
   // Prices and times come from the game's own settings (tools/read_settings.py). The client
   // queues an order and waits for the server to start it: it only shows progress for products
   // whose StartTime the server has set. Dates use the client JSON library's invariant format.
-  var econ = null;
-  fetch('data/cloud/hideout_economy.json').then(function (r) { return r.json(); }).then(function (d) { econ = d; })
-    .catch(function (e) { console.error('[server] hideout economy missing', e); });
+  // The host hands the economy table over synchronously: loading it through fetch left a
+  // window right after a restart where every purchase/upgrade answered "unknown blueprint".
+  var econ = window.__dt2Econ || null;
+  if (!econ) {
+    fetch('data/cloud/hideout_economy.json').then(function (r) { return r.json(); }).then(function (d) { econ = d; })
+      .catch(function (e) { console.error('[server] hideout economy missing', e); });
+  }
 
   var ZERO_DATE = '01/01/0001 00:00:00';
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -916,9 +920,29 @@
     // "complete" so the shop keeps listing it.
     if (/^Blueprint\.Booster\./.test(bpId)) {
       var itemId = bpId.replace(/^Blueprint\./, '');
+      // Boosters are consumed from an equipment slot, so put the purchase straight into a
+      // free booster slot: that is what makes the timer show up next to the money counter.
+      var slot = null;
+      for (var bi = 0; bi < 3 && !slot; bi++) {
+        var used = storageItems(u).some(function (x) { return x.Location === 'Equip.Boosters.' + bi; });
+        if (!used) slot = 'Equip.Boosters.' + bi;
+      }
       var have = findItem(u, itemId);
-      if (have) { have.Count = (have.Count || 0) + 1; have.IsNew = true; }
-      else storageItems(u).push({ ItemID: itemId, Count: 1, Rank: 1, Location: 'Inventory', IsNew: true });
+      if (have) {
+        have.Count = (have.Count || 0) + 1;
+        have.IsNew = true;
+        if (slot) have.Location = slot;
+      } else {
+        storageItems(u).push({ ItemID: itemId, Count: 1, Rank: 1, Location: slot || 'Inventory', IsNew: true });
+      }
+      // Also record the running buff in the profile: the HUD timer next to the money is
+      // driven by this, not by the item itself.
+      var kind = (itemId.split('.')[1] || '').split('-')[0];
+      var dur = /-24h$/.test(itemId) ? 86400e3 : /-7d$/.test(itemId) ? 604800e3
+        : /Permanent$/.test(itemId) ? 10 * 365 * 86400e3 : 3600e3;
+      var ud = u.user.Data.UserData = u.user.Data.UserData || {};
+      ud.Boosters = ud.Boosters || {};
+      ud.Boosters[kind] = { Start: Date.now(), End: Date.now() + dur, ItemID: itemId };
       var bentry = blueprintEntry(u, bpId);
       if (bentry) bentry.Count = Math.max(bentry.Count || 0, cfg.parts || 1);
       return hideoutReply(u);

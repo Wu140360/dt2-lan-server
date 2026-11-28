@@ -21,6 +21,19 @@ if (!fs.existsSync(SHIM_FILE)) {
   process.exit(1);
 }
 const shimCode = fs.readFileSync(SHIM_FILE, 'utf8');
+
+// Parsed once, injected into every sandbox so the shim never has to wait for it.
+let econCache = null;
+function economy() {
+  if (econCache) return econCache;
+  try {
+    econCache = JSON.parse(fs.readFileSync(path.join(RUNTIME_DIR, 'data', 'cloud', 'hideout_economy.json'), 'utf8'));
+  } catch (e) {
+    console.error('[shim] hideout_economy.json missing', e.message);
+    econCache = {};
+  }
+  return econCache;
+}
 const STORE_KEY = 'dt2_offline_server_v1';   // key game/server.js uses in localStorage
 const CODES = path.join(DATA, 'codes.json');
 const ROUTE_LOG = path.join(DATA, 'route.log');
@@ -82,6 +95,7 @@ function createInstance(account) {
     fetch: localFetch,
     DT2Net: { log() {} },
     __RealGetRandomValues: webcrypto.getRandomValues.bind(webcrypto),
+    __dt2Econ: economy(),
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
@@ -184,6 +198,21 @@ function writeCodes(codes) {
   codesMtime = 0;
 }
 
+// ---- Ring buffer of the last production/transactions calls, for the admin debug view ----
+const recent = [];
+function noteRecent(account, payload, res) {
+  const j = payload && payload.json;
+  if (!j || !/^(production|trans|storage)/.test(String(j.cmd || ''))) return;
+  let code = null, desc = null;
+  try {
+    const b = JSON.parse(String(res.body));
+    code = b.httpResult && b.httpResult.code;
+    desc = b.httpResult && b.httpResult.desc;
+  } catch (e) {}
+  recent.push({ t: new Date().toISOString(), account, cmd: j.cmd, param: j.param, param2: j.param2, data: j.data, code, desc });
+  if (recent.length > 400) recent.shift();
+}
+
 // ---- One line per distinct url+status, so nothing the client asks for stays invisible ----
 const routeSeen = new Set();
 function noteRoute(account, req, res) {
@@ -233,6 +262,7 @@ function route(account, payload) {
   // Second chance: createUser may have just added the user.
   bindToNewest(db, forced);
 
+  noteRecent(account, payload, res);
   noteRoute(account, req, res);
 
   return { status: res.status || 200, body: res.body == null ? '' : String(res.body) };
@@ -296,4 +326,4 @@ function addGold(account, amount) {
   return { ok: true, user: u.username, gold: u.user.Data.Gold, money: u.user.Data.Money || 0 };
 }
 
-module.exports = { route, readSave, writeSave, resetSave, stats, flushAll, addGold, readCodes, writeCodes, RUNTIME_DIR };
+module.exports = { recent, route, readSave, writeSave, resetSave, stats, flushAll, addGold, readCodes, writeCodes, RUNTIME_DIR };
