@@ -911,6 +911,19 @@
     var smuggler = ((u.user.Hideout || {}).Smuggler || {}).RankInfo || {};
     var price = Math.round(cfg.price * (1 - Math.min(Math.max(rankCfg(smuggler.Rank || 1).discount, 0), 1)));
     pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
+    // Smuggler goods (boosters) are finished items: buying one hands over the item itself,
+    // which is what puts the timer next to the money counter. The blueprint entry is kept
+    // "complete" so the shop keeps listing it.
+    if (/^Blueprint\.Booster\./.test(bpId)) {
+      var itemId = bpId.replace(/^Blueprint\./, '');
+      var have = findItem(u, itemId);
+      if (have) { have.Count = (have.Count || 0) + 1; have.IsNew = true; }
+      else storageItems(u).push({ ItemID: itemId, Count: 1, Rank: 1, Location: 'Inventory', IsNew: true });
+      var bentry = blueprintEntry(u, bpId);
+      if (bentry) bentry.Count = Math.max(bentry.Count || 0, cfg.parts || 1);
+      return hideoutReply(u);
+    }
+
     // A blueprint is bought as "parts": the entry exists from the start with Count 0, buying
     // fills it up. Buying something else still drops the finished item on a pallet.
     if (/^Blueprint\./.test(bpId)) {
