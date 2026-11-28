@@ -72,4 +72,8 @@ function serveFile(req, res, file, extraHeaders) {
   return true;
 }
 
-module.exports = { MIME, cors, json, html, readBody, readJson, tokenOf, serveFile };
+// Routes reply with `return reply(...)`: the helper writes the response and returns true so
+// the dispatcher knows the request was handled (returning undefined caused double replies).
+function reply(res, code, body, req) { json(res, code, body, req); return true; }
+
+module.exports = { MIME, cors, json, html, readBody, readJson, tokenOf, serveFile, reply };
