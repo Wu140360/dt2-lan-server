@@ -22,6 +22,25 @@ if (!fs.existsSync(SHIM_FILE)) {
 }
 const shimCode = fs.readFileSync(SHIM_FILE, 'utf8');
 
+// ---- Shared chat store (MadTalk) -------------------------------------------
+// Chat has to be the same for every player, so it lives in a file next to the saves,
+// not in a per-account sandbox.
+const CHAT_DIR = path.join(DATA, 'chat');
+function chatPath(room) {
+  return path.join(CHAT_DIR, String(room || 'dt2').replace(/[^A-Za-z0-9_-]/g, '_') + '.json');
+}
+function chatRead(room) {
+  try { return JSON.parse(fs.readFileSync(chatPath(room), 'utf8')) || []; } catch (e) { return []; }
+}
+function chatAppend(room, msg) {
+  ensure(CHAT_DIR);
+  const list = chatRead(room);
+  list.push(msg);
+  while (list.length > 200) list.shift();
+  fs.writeFileSync(chatPath(room), JSON.stringify(list));
+  return list.length;
+}
+
 // Parsed once, injected into every sandbox so the shim never has to wait for it.
 let econCache = null;
 function economy() {
@@ -96,6 +115,7 @@ function createInstance(account) {
     DT2Net: { log() {} },
     __RealGetRandomValues: webcrypto.getRandomValues.bind(webcrypto),
     __dt2Econ: economy(),
+    __dt2Chat: { read: chatRead, append: chatAppend },
     __dt2TzOffset: process.env.DT2_TZ_OFFSET || '8',
   };
   sandbox.window = sandbox;

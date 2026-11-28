@@ -1300,6 +1300,58 @@
     return ok({ Gold: money(u).Gold || 0, Money: money(u).Money || 0, Code: code });
   }
 
+  // ---- MadTalk (in-game chat, https://mad-talk.appspot.com) ----
+  // Measured on the wire:
+  //   auth   {cmd:'auth',   userid, pw, param:<nickname>}            -> { auth: token }
+  //   update {cmd:'update', userid:<token>, prodId:<room>, param:<last index>}
+  //                                                              -> { new:[msg], last, reset }
+  //   post   {cmd:'post',   userid:<token>, prodId:<room>, data:{messageType,text,rank,primaryKey}}
+  // Messages look like {message:{messageType,text,rank,primaryKey}, nickname, username, date}.
+  // The token carries pk|nickname so no server state is needed to resolve the author.
+  function chatStore() { return window.__dt2Chat || null; }
+  function chatRead(room) {
+    var s = chatStore();
+    if (s) return s.read(room);
+    try { return JSON.parse(localStorage.getItem('dt2.chat.' + room) || '[]'); } catch (e) { return []; }
+  }
+  function chatAppend(room, msg) {
+    var s = chatStore();
+    if (s) { s.append(room, msg); return; }
+    var list = chatRead(room); list.push(msg);
+    try { localStorage.setItem('dt2.chat.' + room, JSON.stringify(list.slice(-200))); } catch (e) {}
+  }
+  function chatToken(pk, nick) {
+    // encodeURIComponent keeps it ASCII-safe and survives non-latin nicknames.
+    return 'tk' + encodeURIComponent(String(pk) + '|' + String(nick));
+  }
+  function chatWho(token) {
+    var t = String(token || '').replace(/^tk/, '');
+    try {
+      var parts = decodeURIComponent(t).split('|');
+      return { pk: parts[0] || '', nick: parts[1] || 'Survivor' };
+    } catch (e) { return { pk: t, nick: 'Survivor' }; }
+  }
+  function madTalk(req) {
+    var body = req.json || {}, path = String(req.url || '').replace(/^https?:\/\/[^/]+/, '');
+    console.log('[talk] ' + path + ' ' + JSON.stringify(body).slice(0, 300));
+    var out = { ok: true };
+    if (/\/talk\/auth/.test(path)) {
+      out = { auth: chatToken(body.userid || 'anon', body.param || 'Survivor') };
+    } else if (/\/talk\/post/.test(path)) {
+      var c = body.data || {}, who = chatWho(body.userid);
+      chatAppend(body.prodId || 'dt2', {
+        message: { messageType: c.messageType || 0, text: String(c.text || ''), rank: c.rank || 0,
+                   primaryKey: c.primaryKey || ('p' + Date.now()) },
+        nickname: who.nick, username: who.pk, date: fmtEndTime(Date.now())
+      });
+    } else if (/\/talk\/update/.test(path)) {
+      var all = chatRead(body.prodId || 'dt2'), from = parseInt(body.param || '0', 10) || 0;
+      if (from > all.length) from = 0;
+      out = { new: all.slice(from), last: all.length, reset: from === 0 };
+    }
+    return { status: 200, body: JSON.stringify(out), headers: { 'Content-Type': 'application/json' } };
+  }
+
   function route(req) {
     if (window.__dt2Experiment) {
       var exp = window.__dt2Experiment(req);
@@ -1310,6 +1362,7 @@
       log('CMD', req.json.cmd, '->', res.code);
       return { status: 200, body: encode(res), headers: { 'Content-Type': 'application/json' } };
     }
+    if (/^mad-talk\.appspot\.com$/.test(req.host)) return madTalk(req);
     if (req.host === 'graph.facebook.com') return facebookGraph(req);
     if (/cloud\.unity3d\.com$/.test(req.host)) return { status: 200, body: '{}' };
     if (/\/iap\/products\//.test(req.url || '')) return productPage(req.url);
