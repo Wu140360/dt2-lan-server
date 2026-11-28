@@ -887,7 +887,10 @@
     return hideoutReply(u);
   };
   H.transCompleteBlueprint = function (r) {
-    var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId], bp = blueprintItem(u, bpId);
+    var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId];
+    // Buying the missing parts is exactly what you do with an *incomplete* blueprint, so look
+    // it up without the "all parts found" requirement that producing/upgrading needs.
+    var bp = blueprintEntry(u, bpId) || blueprintItem(u, bpId);
     if (!cfg || !bp) return fail(400, 'unknown blueprint');
     var missing = Math.max(0, (cfg.parts || 1) - (bp.Count || 0)), price = Math.round(cfg.price * missing / (cfg.parts || 1));
     pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
