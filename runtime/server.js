@@ -116,10 +116,12 @@
   function syncWeaponRanks(u) {
     var items = storageItems(u), craft = {}, changed = 0;
     items.forEach(function (it) {
-      if (/^Blueprint\.Weapon\./.test(it.ItemID)) craft[it.ItemID.replace(/^Blueprint\./, '')] = it.Rank || 1;
+      if (/^Blueprint\.(Weapon|Gadget|Booster)\./.test(it.ItemID)) craft[it.ItemID.replace(/^Blueprint\./, '')] = it.Rank || 1;
     });
     items.forEach(function (it) {
-      if (!/^Weapon\./.test(it.ItemID)) return;
+      // weapons and consumables both carry the craft level of their blueprint: upgrading
+      // the blueprint must show up in the inventory right away, without crafting again.
+      if (!/^(Weapon|Gadget|Booster)\./.test(it.ItemID)) return;
       var rank = craft[baseId(it.ItemID)];
       if (rank && (it.Rank || 1) < rank) { it.Rank = rank; it.IsNew = true; changed++; }
     });
