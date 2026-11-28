@@ -736,8 +736,15 @@
       if (it) { it.Rank = (it.Rank || 1) + 1; it.Location = p.TargetStorage || 'Scientist'; it.IsNew = true; }
     } else if (it) {
       var cfg = econ.blueprints[p.bp] || {}, counts = cfg.produceCounts || [];
-      it.Location = placeAt(u, p.TargetStorage);
-      it.Count = counts[Math.min(it.Rank || 1, counts.length) - 1] || 1;
+      var add = p.amount || counts[Math.min(it.Rank || 1, counts.length) - 1] || 1;
+      if (p.merge) {
+        it.Count = (it.Count || 0) + add;          // same stack, just more of them
+        it.Rank = Math.max(it.Rank || 1, p.rank || 1);
+      } else {
+        it.Location = placeAt(u, p.TargetStorage);
+        it.Count = add;
+        it.Rank = p.rank || it.Rank || 1;
+      }
       it.IsNew = true;
     }
   }
@@ -793,11 +800,27 @@
     var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId], bp = blueprintItem(u, bpId);
     if (!cfg || !bp) return fail(400, 'unknown blueprint');
     var npc = npcName(cfg.worker), cost = workCost(bpId, bp.Rank || 1, false);
+    var rank = bp.Rank || 1, counts = cfg.produceCounts || [];
+    var amount = counts[Math.min(rank, counts.length) - 1] || 1;
     pay(u, cost.cash, 0);
-    var name = freeName(u, bpId.replace(/^Blueprint\./, ''));
-    storageItems(u).push({ ItemID: name, Count: 1, Rank: bp.Rank || 1, Location: 'Factory', IsNew: false });
+
+    // Weapons are separate instances; consumables are one stack, so producing more of a
+    // gadget you already own must top that stack up (and raise it to the new craft level)
+    // instead of creating "Grenade.1" that the client merges and shows at the old rank.
+    var base = bpId.replace(/^Blueprint\./, ''), merge = false, name;
+    var existing = /^Weapon\./.test(base) ? null : findItem(u, base);
+    if (existing) {
+      name = existing.ItemID;
+      merge = true;
+      existing.Rank = Math.max(existing.Rank || 1, rank);
+      existing.IsNew = true;
+    } else {
+      name = freeName(u, base);
+      storageItems(u).push({ ItemID: name, Count: 1, Rank: rank, Location: 'Factory', IsNew: false });
+    }
+
     var q = queueOf(u, npc);
-    q.push({ ItemID: name, TargetStorage: 'Pallet', start: queueEnd(q), dur: cost.time, cost: cost.cash, bp: bpId });
+    q.push({ ItemID: name, TargetStorage: 'Pallet', start: queueEnd(q), dur: cost.time, cost: cost.cash, bp: bpId, merge: merge, amount: amount, rank: rank });
     (u.productionStarted = u.productionStarted || {})[bpId] = true;
     return hideoutReply(u);
   };
