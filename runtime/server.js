@@ -942,9 +942,14 @@
       var itemId = bpId.replace(/^Blueprint\./, '');
       var secs = boosterSeconds(itemId);
       var nowMs = Date.now(), endMs = nowMs + secs * 1000;
-      var same = findItem(u, itemId);
+      // One slot per effect (Money / Damage / Speed / BaseHealth): buying another duration of
+      // the same effect extends the running one instead of adding a second icon.
+      var kind = (itemId.split('.')[1] || '').split('-')[0];
+      var same = storageItems(u).filter(function (x) {
+        return /^Booster\./.test(x.ItemID) && (x.ItemID.split('.')[1] || '').split('-')[0] === kind;
+      })[0];
       var slot = null;
-      for (var bi = 0; bi < 3 && !slot; bi++) {
+      for (var bi = 0; bi < 10 && !slot; bi++) {
         var taken = storageItems(u).some(function (x) { return x.Location === 'Equip.Boosters.' + bi && x !== same; });
         if (!taken) slot = 'Equip.Boosters.' + bi;
       }
