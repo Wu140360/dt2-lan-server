@@ -558,29 +558,6 @@
   }
   function questsBlock(u, changes) { return { State: questStateTree(u), Changes: changes || [] }; }
 
-  // Blueprint parts drop from kills. The client decides its own money/ammo drops, so the
-  // roll happens here: one chance per kill, only for blueprints that are unlocked at the
-  // station that owns them and still missing parts.
-  function dropFragments(u, kills) {
-    var got = [], rate = 0.025;
-    for (var i = 0; i < kills && got.length < 2; i++) {
-      if (Math.random() >= rate) continue;
-      var pool = storageItems(u).filter(function (it) {
-        if (!/^Blueprint\./.test(it.ItemID)) return false;
-        var cfg = econ && econ.blueprints[baseId(it.ItemID)];
-        if (!cfg || (it.Count || 0) >= (cfg.parts || 1)) return false;
-        var st = ((u.user.Hideout || {})[npcName(cfg.worker)] || {}).RankInfo || {};
-        return (st.Rank || 1) >= (cfg.minRank || 1);
-      });
-      if (!pool.length) break;
-      var pick = pool[Math.floor(Math.random() * pool.length)];
-      pick.Count = (pick.Count || 0) + 1;
-      pick.IsNew = true;
-      got.push(pick.ItemID);
-    }
-    return got;
-  }
-
   function profileDelta(u, changes) {
     var p = fullProfile(u, changes);
     return { Data: { Money: p.Data.Money, Gold: p.Data.Gold, World: p.Data.World }, Storage: p.Storage, Hideout: p.Hideout, Statistics: p.Statistics, Quests: p.Quests };
@@ -1044,6 +1021,9 @@
     for (var i = mine.length - 1; i >= 0; i--) {
       var it = mine[i], rep = byId[it.ItemID];
       if (rep) {
+        if (/^Blueprint\./.test(it.ItemID) && typeof rep.Count === 'number' && rep.Count !== it.Count) {
+          console.log('[loot] ' + u.username + ' ' + it.ItemID + ' ' + it.Count + ' -> ' + rep.Count);
+        }
         ['Count', 'Kills', 'UseCount'].forEach(function (k) { if (typeof rep[k] === 'number') it[k] = rep[k]; });
         if (it.Count <= 0 && /^(Gadget|Booster)\./.test(it.ItemID)) mine.splice(i, 1);
       } else if (/^Equip\.(Gadgets|Boosters)\./.test(it.Location)) {
@@ -1060,8 +1040,6 @@
     d.Money = (d.Money || 0) + Math.max(0, Math.round(stats.TotalMoney || 0));
     ud.PlayerExperience = (ud.PlayerExperience || 0) + Math.max(0, Math.round(stats.TotalXp || 0));
     var success = /SUCCESS/i.test(String(report.Result));
-    var fragments = dropFragments(u, Math.max(0, Math.round(stats.Kills || 0)));
-    if (fragments.length) console.log('[fragments] ' + u.username + ' <- ' + fragments.join(', '));
     addCareer(u, report, success);
     syncEquipment(u, report.Items);
     if (success) {
