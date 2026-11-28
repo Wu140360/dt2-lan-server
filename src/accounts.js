@@ -68,6 +68,16 @@ function login(rawName, password, needRole) {
   return { token, user: name, role: u.role };
 }
 
+// Admin-only: mint a token for an existing account (used by the debug entry).
+function issueToken(name) {
+  const u = accounts.users[name];
+  if (!u) return null;
+  const token = crypto.randomBytes(32).toString('hex');
+  sessions[token] = { user: name, role: u.role || 'player', created: Date.now(), expires: Date.now() + SESSION_DAYS * 86400000 };
+  persistSessions();
+  return { token, user: name, role: u.role || 'player' };
+}
+
 function session(token) {
   const s = token && sessions[token];
   if (!s) return null;
@@ -99,4 +109,4 @@ function listPlayers() {
     .sort((a, b) => String(b.lastLogin || b.created).localeCompare(String(a.lastLogin || a.created)));
 }
 
-module.exports = { register, login, verify, verifyAdmin, logout, publicUser, listPlayers, normalize };
+module.exports = { issueToken, register, login, verify, verifyAdmin, logout, publicUser, listPlayers, normalize };

@@ -639,6 +639,13 @@
     })[0];
   }
   // Cash and seconds for building (or upgrading to the next rank) a blueprint at `rank`.
+  function maxRank() {
+    var keys = econ && econ.ranks ? Object.keys(econ.ranks) : [];
+    var max = 1;
+    keys.forEach(function (k) { var n = parseInt(k, 10); if (n > max) max = n; });
+    return max;
+  }
+
   function workCost(bpId, rank, upgrade) {
     var cfg = econ.blueprints[bpId], weapon = npcName(cfg.worker) === 'Gunsmith';
     var set = upgrade ? rankCfg(rank + 1)[weapon ? 'weapons' : 'consUpgrade'] : rankCfg(rank)[weapon ? 'weapons' : 'consProduction'];
@@ -743,7 +750,7 @@
 
     var item = findItem(u, bare) || findItem(u, cfgId) || blueprintItem(u, cfgId) || blueprintItem(u, bare);
     if (!item) return fail(400, 'unknown item');
-    if ((item.Rank || 1) >= 5) return fail(400, 'max rank');
+    if ((item.Rank || 1) >= maxRank()) return fail(400, 'max rank');
 
     // The upgrade belongs to the station that owns the recipe - the same station whose
     // production screen the player clicked (Gui.Production.<Station>.Selected in the

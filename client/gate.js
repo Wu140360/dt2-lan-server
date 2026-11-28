@@ -20,6 +20,11 @@
   window.addEventListener('unhandledrejection', function (e) { report('PROMISE', (e.reason && e.reason.message) || e.reason); });
 
   var TOKEN_KEY = 'dt2_token';
+  // 支持 ?token=xxx 直接进入（token 本身仍要有效，只是省去手输账号）
+  try {
+    var urlToken = new URLSearchParams(location.search).get('token');
+    if (urlToken) localStorage.setItem(TOKEN_KEY, urlToken);
+  } catch (e) {}
   var box = null;
 
   function token() {

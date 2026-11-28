@@ -222,6 +222,21 @@ const server = http.createServer(async (req, res) => {
       }
 
       // ------------------------------------------------------------ admin API
+      if (p === '/api/admin/impersonate' && req.method === 'POST') {
+        if (!admin(req, res)) return;
+        const body = await readJson(req);
+        if (!body || !body.user) return json(res, 400, { error: '缺少账号' }, req);
+        const out = accounts.issueToken(accounts.normalize(body.user));
+        if (!out) return json(res, 404, { error: '账号不存在' }, req);
+        return json(res, 200, out, req);
+      }
+
+      if (p === '/api/admin/debug/requests') {
+        if (!admin(req, res)) return;
+        const n = Math.min(200, parseInt(url.searchParams.get('n'), 10) || 40);
+        return json(res, 200, { requests: shim.recent.slice(-n) }, req);
+      }
+
       if (p === '/api/admin/overview') {
         if (!admin(req, res)) return;
         const list = accounts.listPlayers().map((u) => ({ ...u, save: shim.stats(u.user) }));
