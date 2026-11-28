@@ -110,7 +110,24 @@
     var st = ((u.user.Hideout || {})[npcName(worker)] || {}).RankInfo || {};
     return st.Rank || 1;
   }
+  // In this game the weapon's MK level follows the craft level of its blueprint - the
+  // gunsmith card literally says "升级至制作 N" on the weapon. So upgrading the blueprint
+  // must raise every copy of that weapon too, otherwise the inventory keeps showing MK1.
+  function syncWeaponRanks(u) {
+    var items = storageItems(u), craft = {}, changed = 0;
+    items.forEach(function (it) {
+      if (/^Blueprint\.Weapon\./.test(it.ItemID)) craft[it.ItemID.replace(/^Blueprint\./, '')] = it.Rank || 1;
+    });
+    items.forEach(function (it) {
+      if (!/^Weapon\./.test(it.ItemID)) return;
+      var rank = craft[baseId(it.ItemID)];
+      if (rank && (it.Rank || 1) < rank) { it.Rank = rank; it.IsNew = true; changed++; }
+    });
+    if (changed) console.log('[weapons] ' + u.username + ' rank synced for ' + changed + ' item(s)');
+  }
+
   function syncCatalogue(u) {
+    syncWeaponRanks(u);          // independent of the economy table, always safe to run
     if (!econ) return 0;
     var items = storageItems(u), have = {}, added = 0;
     items.forEach(function (it) { have[baseId(it.ItemID)] = true; });
