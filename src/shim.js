@@ -347,4 +347,49 @@ function addGold(account, amount) {
   return { ok: true, user: u.username, gold: u.user.Data.Gold, money: u.user.Data.Money || 0 };
 }
 
-module.exports = { recent, route, readSave, writeSave, resetSave, stats, flushAll, addGold, readCodes, writeCodes, RUNTIME_DIR };
+// ---- Admin helpers ---------------------------------------------------------
+// Mutating a save without booting the sandbox: read the wrapped store, hand the player
+// record to the callback, write it back.
+function mutateSave(account, fn) {
+  const text = readSave(account);
+  if (!text) return { error: '没有存档' };
+  let wrapped, db;
+  try {
+    wrapped = JSON.parse(text);
+    db = JSON.parse(wrapped[STORE_KEY] || '{}');
+  } catch (e) { return { error: '存档损坏' }; }
+  const pks = Object.keys(db.users || {});
+  if (!pks.length) return { error: '存档里没有角色' };
+  const pk = pks.find((k) => (db.users[k].username || '') === account) || pks[pks.length - 1];
+  const u = db.users[pk];
+  const out = fn(u, db) || {};
+  if (out.error) return out;
+  wrapped[STORE_KEY] = JSON.stringify(db);
+  writeSave(account, JSON.stringify(wrapped));
+  return out;
+}
+
+function chatList(room) { return chatRead(room); }
+function chatClear(room) {
+  const file = chatPath(room);
+  try { fs.unlinkSync(file); } catch (e) {}
+  return true;
+}
+
+let chatAlways = false;
+function trace(on) {
+  if (on === undefined) return !!process.env.DT2_VERBOSE || chatAlways;
+  chatAlways = !!on;
+  return chatAlways;
+}
+
+function logTail(file, n) {
+  const p = path.join(DATA, file === 'route' ? 'route.log' : 'client.log');
+  try {
+    const lines = String(fs.readFileSync(p, 'utf8')).trim().split(/\r?\n/);
+    return lines.slice(-Math.max(1, Math.min(500, n || 80)));
+  } catch (e) { return []; }
+}
+
+module.exports = { instances, route, addGold, readCodes, writeCodes, readSave, writeSave, resetSave, stats,
+  recent, flushAll, RUNTIME_DIR, DATA, mutateSave, chatList, chatClear, trace, logTail };

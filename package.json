@@ -2,9 +2,10 @@
   "name": "dt2-lan-server",
   "version": "0.1.0",
   "private": true,
-  "description": "Local server for the Dead Trigger 2 offline WebGL build: accounts, saves, game API",
+  "description": "Local server for the Dead Trigger 2 offline WebGL build: accounts, saves, game API, chat",
   "main": "src/server.js",
   "scripts": {
+    "build": "node tools/build-runtime.js",
     "start": "node src/server.js"
   },
   "engines": {

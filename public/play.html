@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>死亡扳机2 · 玩家入口</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 20%, #1b1d1f, #07080a 70%);
+    color: #e7e2d3; font: 14px/1.6 "Microsoft YaHei", system-ui, sans-serif; display: flex;
+    align-items: center; justify-content: center; padding: 40px 16px; }
+  .card { width: min(560px, 100%); background: linear-gradient(180deg, rgba(24,26,28,.98), rgba(10,11,12,.98));
+    border: 1px solid rgba(214,178,92,.45); border-radius: 6px; padding: 30px 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: 3px; color: #e6c97e; }
+  .sub { color: #8d949a; font-size: 12px; margin-bottom: 22px; }
+  label { display: block; font-size: 12px; color: #8d949a; margin: 14px 0 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.35); color: #f0e6cd; font: 14px inherit; }
+  input:focus { outline: none; border-color: rgba(214,178,92,.6); }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  button { flex: 1; padding: 10px 14px; border-radius: 4px; border: 1px solid rgba(214,178,92,.55);
+    background: rgba(214,178,92,.16); color: #f0e0b4; font: 13px inherit; cursor: pointer; }
+  button.ghost { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: #cfc7b4; }
+  button:hover { background: rgba(214,178,92,.28); }
+  .err { color: #e2746b; min-height: 18px; font-size: 12px; margin-top: 10px; }
+  a.game { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
+    margin-bottom: 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.04); color: #e9dfc6; text-decoration: none; }
+  a.game:hover { background: rgba(214,178,92,.16); border-color: rgba(214,178,92,.5); }
+  .meta { color: #8d949a; font-size: 12px; }
+  .foot { margin-top: 20px; font-size: 12px; color: #6f767c; display: flex; gap: 14px; }
+  .foot a { color: #c8a24a; text-decoration: none; }
+  .hide { display: none !important; }
+  .who { font-size: 13px; color: #cfc7b4; margin-bottom: 16px; }
+  .who b { color: #e6c97e; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>DEAD TRIGGER 2</h1>
+  <div class="sub">本地服务器 · 玩家入口</div>
+
+  <div id="login">
+    <label>账号</label>
+    <input id="user" autocomplete="username" placeholder="3-16 位字母数字">
+    <label>密码</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="至少 4 位">
+    <div class="row">
+      <button id="btnLogin">登录</button>
+      <button id="btnRegister" class="ghost">注册</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="home" class="hide">
+    <div class="who">已登录：<b id="who">-</b></div>
+    <div id="games"></div>
+    <div class="row">
+      <a class="btn" href="/account" style="flex:1;text-align:center;padding:10px;border-radius:4px;text-decoration:none;border:1px solid rgba(255,255,255,.16);color:#cfc7b4">账号与存档</a>
+      <button id="btnLogout" class="ghost">退出登录</button>
+    </div>
+  </div>
+
+  <div class="foot"><a href="/admin">管理后台</a></div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'dt2_player_token';
+  var token = localStorage.getItem(KEY) || '';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ 'Content-Type': 'application/json', 'X-DT2-Token': token }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) {
+        if (!r.ok) throw new Error(b.error || ('HTTP ' + r.status));
+        return b;
+      });
+    });
+  }
+
+  function showHome(me) {
+    $('login').classList.add('hide');
+    $('home').classList.remove('hide');
+    $('who').textContent = me.user || '玩家';
+    api('/api/packages').then(function (r) {
+      var box = $('games');
+      box.innerHTML = '';
+      if (!r.packages.length) {
+        box.innerHTML = '<div class="sub">还没有挂载游戏包</div>';
+        return;
+      }
+      r.packages.forEach(function (p) {
+        var a = document.createElement('a');
+        a.className = 'game';
+        a.href = '/play/' + p.id + '/?skiptutorial&token=' + encodeURIComponent(token);
+        a.innerHTML = '<span>' + p.name + '</span><span class="meta">进入游戏 →</span>';
+        box.appendChild(a);
+      });
+    }).catch(function (e) { $('games').textContent = e.message; });
+  }
+
+  function showLogin() {
+    $('home').classList.add('hide');
+    $('login').classList.remove('hide');
+  }
+
+  function submit(kind) {
+    $('err').textContent = '';
+    var user = $('user').value.trim(), pass = $('pass').value;
+    if (!user || !pass) { $('err').textContent = '请填写账号和密码'; return; }
+    api('/api/' + kind, { method: 'POST', body: JSON.stringify({ user: user, pass: pass }) })
+      .then(function (r) { token = r.token; localStorage.setItem(KEY, token); return api('/api/me'); })
+      .then(showHome)
+      .catch(function (e) { $('err').textContent = e.message; });
+  }
+
+  $('btnLogin').onclick = function () { submit('login'); };
+  $('btnRegister').onclick = function () { submit('register'); };
+  $('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') submit('login'); });
+  $('btnLogout').onclick = function () {
+    api('/api/logout', { method: 'POST' }).finally(function () {
+      token = ''; localStorage.removeItem(KEY); showLogin();
+    });
+  };
+
+  if (token) api('/api/me').then(showHome).catch(function () { token = ''; localStorage.removeItem(KEY); showLogin(); });
+  else showLogin();
+})();
+</script>
+</body>
+</html>

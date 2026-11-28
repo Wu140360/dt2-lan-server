@@ -103,6 +103,52 @@
       <tbody></tbody>
     </table>
     <div class="muted" style="margin-top:10px">金币只能在这里发放，客户端不再提供加金币入口。</div>
+  <div class="card">
+    <h2>调试工具</h2>
+    <div class="err" id="dbgErr"></div>
+
+    <div class="muted" style="margin:8px 0 6px">聊天记录</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <select id="dbgRoom" style="padding:8px;border-radius:4px;background:rgba(0,0,0,.35);color:#f0e6cd;border:1px solid rgba(255,255,255,.14)">
+        <option value="dt2">世界 dt2</option>
+        <option value="dt2Chinese">中文 dt2Chinese</option>
+      </select>
+      <button id="dbgChatLoad">读取</button>
+      <button id="dbgChatClear" class="danger">清空该频道</button>
+      <span class="muted" id="dbgChatCount"></span>
+    </div>
+    <pre id="dbgChat" style="max-height:180px;overflow:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:10px;font-size:12px"></pre>
+
+    <div class="muted" style="margin:14px 0 6px">发放道具 / 设置工位等级</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="dbgUser" placeholder="账号" style="flex:1 1 110px">
+      <input id="dbgItem" placeholder="ItemID，如 Weapon.MP5" style="flex:2 1 200px">
+      <input id="dbgCount" placeholder="数量" value="1" style="flex:0 1 70px">
+      <input id="dbgRank" placeholder="等级" value="1" style="flex:0 1 70px">
+      <button id="dbgGive">发放</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <input id="dbgStUser" placeholder="账号" style="flex:1 1 110px">
+      <select id="dbgStation" style="flex:1 1 130px;padding:8px;border-radius:4px;background:rgba(0,0,0,.35);color:#f0e6cd;border:1px solid rgba(255,255,255,.14)">
+        <option>Gunsmith</option><option>Medic</option><option>Engineer</option><option>Smuggler</option><option>Tech</option>
+      </select>
+      <input id="dbgStRank" placeholder="等级" value="1" style="flex:0 1 70px">
+      <button id="dbgStationSet">设置</button>
+    </div>
+
+    <div class="muted" style="margin:14px 0 6px">日志</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <select id="dbgLogFile" style="padding:8px;border-radius:4px;background:rgba(0,0,0,.35);color:#f0e6cd;border:1px solid rgba(255,255,255,.14)">
+        <option value="client">client.log</option>
+        <option value="route">route.log</option>
+      </select>
+      <button id="dbgLogLoad">刷新</button>
+      <label class="muted" style="display:flex;gap:6px;align-items:center">
+        <input type="checkbox" id="dbgTrace"> 输出每条游戏命令到控制台
+      </label>
+    </div>
+    <pre id="dbgLog" style="max-height:200px;overflow:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:10px;font-size:11px"></pre>
+  </div>
   </div>
 </div>
 
@@ -302,6 +348,52 @@
     };
     xhr.onerror = function () { $('#upload').disabled = false; $('#pkgErr').textContent = '上传中断'; };
     xhr.send(file);
+  };
+
+
+  // ---- debug console ------------------------------------------------------
+  function dbgMsg(t) { $('#dbgErr').textContent = t || ''; }
+  $('#dbgChatLoad').onclick = function () {
+    var room = $('#dbgRoom').value;
+    api('/api/admin/chat?room=' + encodeURIComponent(room)).then(function (r) {
+      $('#dbgChatCount').textContent = r.messages.length + ' 条';
+      $('#dbgChat').textContent = r.messages.map(function (m) {
+        var c = m.message || {};
+        return [m.date, m.nickname, '#' + (c.rank || 0), c.text].join('  ');
+      }).join('\n') || '(空)';
+    }).catch(function (e) { dbgMsg(e.message); });
+  };
+  $('#dbgChatClear').onclick = function () {
+    if (!confirm('清空该频道的全部聊天记录？')) return;
+    var room = $('#dbgRoom').value;
+    api('/api/admin/chat?room=' + encodeURIComponent(room), { method: 'DELETE' })
+      .then(function () { $('#dbgChatLoad').onclick(); }).catch(function (e) { dbgMsg(e.message); });
+  };
+  $('#dbgGive').onclick = function () {
+    var body = { user: $('#dbgUser').value.trim(), item: $('#dbgItem').value.trim(),
+      count: parseInt($('#dbgCount').value, 10) || 1, rank: parseInt($('#dbgRank').value, 10) || 1 };
+    if (!body.user || !body.item) { dbgMsg('需要账号和 ItemID'); return; }
+    api('/api/admin/player/give', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function () { dbgMsg('已发放 ' + body.item + ' x' + body.count); })
+      .catch(function (e) { dbgMsg(e.message); });
+  };
+  $('#dbgStationSet').onclick = function () {
+    var body = { user: $('#dbgStUser').value.trim(), station: $('#dbgStation').value,
+      rank: parseInt($('#dbgStRank').value, 10) || 1 };
+    if (!body.user) { dbgMsg('需要账号'); return; }
+    api('/api/admin/player/station', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { dbgMsg(r.station + ' -> ' + r.rank + ' 级'); })
+      .catch(function (e) { dbgMsg(e.message); });
+  };
+  $('#dbgLogLoad').onclick = function () {
+    api('/api/admin/logs?file=' + $('#dbgLogFile').value + '&n=80').then(function (r) {
+      $('#dbgLog').textContent = r.lines.join('\n') || '(空)';
+      $('#dbgLog').scrollTop = $('#dbgLog').scrollHeight;
+    }).catch(function (e) { dbgMsg(e.message); });
+  };
+  $('#dbgTrace').onchange = function () {
+    api('/api/admin/trace', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ on: this.checked }) });
   };
 
   if (token) { showApp(); } else { showLogin(); }

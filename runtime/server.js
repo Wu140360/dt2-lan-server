@@ -4,7 +4,6 @@
   'use strict';
   var log = window.DT2Net.log;
   var STORE_KEY = 'dt2_offline_server_v1';
-
   // ---- Persistent state ----
   function emptyDb() { return { users: {}, usernames: {}, links: {}, sessions: {} }; }
   var db;
@@ -31,7 +30,6 @@
     if (typeof s !== 'string') return s == null ? fallback : s;
     try { return JSON.parse(s); } catch (e) { return fallback; }
   }
-
   // ---- Replies ----
   function ok(data) { return { code: 200, data: data === undefined ? {} : data }; }
   function fail(code, desc) { return { code: code, desc: desc || '' }; }
@@ -45,7 +43,6 @@
     if (res.data !== undefined) body.data = res.data;
     return JSON.stringify(body);
   }
-
   // ---- Profiles ----
   function item(id, count, location) { return { ItemID: id, Count: count, Rank: 1, Location: location, IsNew: false }; }
   // Same starting inventory the client uses in UserStorage.SetDefault().
@@ -74,7 +71,6 @@
   function equippedItems(u) {
     return storageItems(u).filter(function (it) { return /^Equip\./.test(it.Location); });
   }
-
   // ---- Users ----
   function userBySession(r) { var pk = db.sessions[r.sid]; return pk ? db.users[pk] : null; }
   function userByIdent(id) {
@@ -160,7 +156,6 @@
     lastUser = u;
     return u;
   }
-
   // ---- Command handlers: (request json) -> reply ----
   var H = {};
 
@@ -303,7 +298,6 @@
   // Mailboxes (news, world events, personal): nothing is ever posted offline.
   H.fetchInboxMsgs = function (r) { return ok({ messages: [], lastMsgIdx: Math.max(0, parseInt(r.param, 10) || 0) }); };
   H.inboxRemoveMsgs = function () { return ok({}); };
-
   // ---- Quests ----
   // A small server-side quest engine. The quest files ship with the game; the original server
   // activated quests, evaluated server-side conditions and confirmed the client's proposals.
@@ -625,7 +619,6 @@
     save();
     return ok({ User: profileDelta(u, changes) });
   };
-
   // ---- Hideout: production, upgrades, shop, storage ----
   // Prices and times come from the game's own settings (tools/read_settings.py). The client
   // queues an order and waits for the server to start it: it only shows progress for products
@@ -1056,7 +1049,6 @@
     save();
     return ok({});
   };
-
   // ---- World map ----
   // Warfare / arena events: definitions ship with the game (GlobalEvents) but without missions;
   // the original server picked levels for them from LevelSets + MissionDescriptor.
@@ -1124,7 +1116,6 @@
     var u = needSession(r);
     return ok({ World: JSON.stringify({ locations: {}, events: worldEvents(u), updated: now() }) });
   };
-
   // ---- Gameplay ----
   // The client waits for a "User" block in the reply before it lets the mission start.
   H.missionStart = function (r) {
@@ -1243,7 +1234,6 @@
     });
     return { code: 200, raw: JSON.stringify(out) };
   };
-
   // ---- Other hosts ----
   function facebookGraph(req) {
     var token = req.query.get('access_token') || '';
@@ -1256,7 +1246,6 @@
       })
     };
   }
-
   // ---- All other official endpoints -------------------------------------
   // The client still asks the real CDN for store pages and friends. Instead of 404ing we
   // answer with something usable, so every screen in the game opens.
@@ -1299,7 +1288,6 @@
     save();
     return ok({ Gold: money(u).Gold || 0, Money: money(u).Money || 0, Code: code });
   }
-
   // ---- MadTalk (in-game chat, https://mad-talk.appspot.com) ----
   // Measured on the wire:
   //   auth   {cmd:'auth',   userid, pw, param:<nickname>}            -> { auth: token }
@@ -1310,6 +1298,12 @@
   // The token carries pk|nickname so no server state is needed to resolve the author.
   var chatSeen = {};        // token -> 已下发的条数，避免每次轮询都全量重绘
   function chatStore() { return window.__dt2Chat || null; }
+  function fmtChatDate(ms) {
+    var d = new Date(ms);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' +
+      p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds());
+  }
   function chatRead(room) {
     var s = chatStore();
     if (s) return s.read(room);
@@ -1347,7 +1341,7 @@
       chatAppend(body.prodId || 'dt2', {
         message: { messageType: c.messageType || 0, text: String(c.text || ''), rank: c.rank || 0,
                    primaryKey: c.primaryKey || ('p' + Date.now()) },
-        nickname: who.nick, username: who.pk, date: fmtEndTime(Date.now())
+        nickname: who.nick, username: who.pk, date: fmtChatDate(Date.now())
       });
     } else if (/\/talk\/update/.test(path)) {
       // The client sends how many messages it already has. After a page reload that counter
@@ -1372,7 +1366,7 @@
                  headers: { 'Content-Type': 'application/json' } };
       }
       chatSeen[body.userid] = all.length;
-      var wire = all.slice(-30).map(function (m) {
+      var wire = all.slice(-20).map(function (m) {
         var c = m.message || {};
         return { message: JSON.stringify({ messageType: c.messageType || 0, text: c.text || '',
                    rank: c.rank || 0, primaryKey: c.primaryKey || '' }),
@@ -1416,7 +1410,6 @@
   }
 
   window.DT2Offline = { route: route, db: function () { return db; }, reset: function () { db = emptyDb(); save(); } };
-
   // ---- Hook used by the settings panel (game/cheats.js) ----
   // Credits gold to the signed-in player and returns the new balance, or null when nobody
   // has signed in yet. The client picks the change up on its next synchronise.
