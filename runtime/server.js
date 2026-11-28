@@ -94,9 +94,25 @@
     return out;
   }
   var lastUser = null;
+  // The gunsmith lists every weapon of the game: ones you have not found yet show up with
+  // "0 of N parts". That only works if the save carries an entry for each blueprint, which
+  // is what this does once per user.
+  function seedCatalogue(u) {
+    if (u.catalogued || !econ) return;
+    var items = storageItems(u), have = {};
+    items.forEach(function (it) { have[baseId(it.ItemID)] = true; });
+    Object.keys(econ.blueprints).forEach(function (bp) {
+      if (have[bp]) return;
+      items.push({ ItemID: bp, Count: 0, Rank: 1, Location: 'Library', IsNew: false });
+    });
+    u.catalogued = true;
+    save();
+  }
+
   function needSession(r) {
     var u = userBySession(r);
     if (!u) throw fail(401, 'invalid session');
+    seedCatalogue(u);
     lastUser = u;
     return u;
   }
@@ -634,9 +650,14 @@
     return 1000;
   }
   function blueprintItem(u, bpId) {
+    var cfg = econ && econ.blueprints[bpId], need = (cfg && cfg.parts) || 1;
     return storageItems(u).filter(function (it) {
-      return baseId(it.ItemID) === bpId && /^(Library|Inventory|Scientist)$/.test(it.Location);
+      return baseId(it.ItemID) === bpId && /^(Library|Inventory|Scientist)$/.test(it.Location) &&
+        (it.Count || 0) >= need;
     })[0];
+  }
+  function blueprintEntry(u, bpId) {
+    return storageItems(u).filter(function (it) { return baseId(it.ItemID) === bpId; })[0];
   }
   // Cash and seconds for building (or upgrading to the next rank) a blueprint at `rank`.
   function maxRank() {
@@ -822,6 +843,19 @@
     var smuggler = ((u.user.Hideout || {}).Smuggler || {}).RankInfo || {};
     var price = Math.round(cfg.price * (1 - Math.min(Math.max(rankCfg(smuggler.Rank || 1).discount, 0), 1)));
     pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
+    // A blueprint is bought as "parts": the entry exists from the start with Count 0, buying
+    // fills it up. Buying something else still drops the finished item on a pallet.
+    if (/^Blueprint\./.test(bpId)) {
+      var entry = blueprintEntry(u, bpId);
+      if (!entry) {
+        entry = { ItemID: bpId, Count: 0, Rank: 1, Location: 'Library', IsNew: true };
+        storageItems(u).push(entry);
+      }
+      entry.Count = Math.max(entry.Count || 0, cfg.parts || 1);
+      entry.IsNew = true;
+      if (!/^(Library|Inventory|Scientist)$/.test(entry.Location)) entry.Location = 'Library';
+      return hideoutReply(u);
+    }
     var counts = cfg.produceCounts || [];
     storageItems(u).push({ ItemID: freeName(u, bpId.replace(/^Blueprint\./, '')), Count: counts[0] || 1, Rank: 1, Location: freePalletPos(u), IsNew: true });
     return hideoutReply(u);
