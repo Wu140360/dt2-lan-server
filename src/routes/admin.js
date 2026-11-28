@@ -111,6 +111,13 @@ async function handleAdmin(req, res, url) {
   }
 
   // ---- debug: chat ---------------------------------------------------------
+  if (p === '/api/admin/chat/config') {
+    if (!admin(req, res)) return true;
+    if (req.method === 'GET') return json(res, 200, shim.chatConfig(), req);
+    const b = await readJson(req);
+    return json(res, 200, shim.chatConfigSave(b || {}), req);
+  }
+
   if (p === '/api/admin/chat') {
     if (!admin(req, res)) return true;
     const room = url.searchParams.get('room') || 'dt2';

@@ -119,6 +119,15 @@
     </div>
     <pre id="dbgChat" style="max-height:180px;overflow:auto;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:10px;font-size:12px"></pre>
 
+    <div class="muted" style="margin:10px 0 6px">存储上限</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <label class="muted">最多保留 <input id="dbgMaxCount" style="width:70px;margin-left:4px"> 条</label>
+      <label class="muted">仅保留最近 <input id="dbgMaxDays" style="width:60px;margin-left:4px"> 天（0=不限）</label>
+      <label class="muted">每次下发 <input id="dbgPageSize" style="width:60px;margin-left:4px"> 条</label>
+      <button id="dbgChatCfgSave">保存设置</button>
+      <span class="muted" id="dbgChatCfgTip"></span>
+    </div>
+
     <div class="muted" style="margin:14px 0 6px">发放道具 / 设置工位等级</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <input id="dbgUser" placeholder="账号" style="flex:1 1 110px">
@@ -353,6 +362,24 @@
 
   // ---- debug console ------------------------------------------------------
   function dbgMsg(t) { $('#dbgErr').textContent = t || ''; }
+
+  function loadChatCfg() {
+    api('/api/admin/chat/config').then(function (c) {
+      $('#dbgMaxCount').value = c.maxCount;
+      $('#dbgMaxDays').value = c.maxDays;
+      $('#dbgPageSize').value = c.pageSize;
+    }).catch(function (e) { dbgMsg(e.message); });
+  }
+  $('#dbgChatCfgSave').onclick = function () {
+    api('/api/admin/chat/config', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ maxCount: $('#dbgMaxCount').value, maxDays: $('#dbgMaxDays').value, pageSize: $('#dbgPageSize').value }) })
+      .then(function (c) {
+        $('#dbgMaxCount').value = c.maxCount; $('#dbgMaxDays').value = c.maxDays; $('#dbgPageSize').value = c.pageSize;
+        $('#dbgChatCfgTip').textContent = '已保存';
+        setTimeout(function () { $('#dbgChatCfgTip').textContent = ''; }, 1500);
+      }).catch(function (e) { dbgMsg(e.message); });
+  };
+  loadChatCfg();
   $('#dbgChatLoad').onclick = function () {
     var room = $('#dbgRoom').value;
     api('/api/admin/chat?room=' + encodeURIComponent(room)).then(function (r) {

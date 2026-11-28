@@ -29,16 +29,52 @@ const CHAT_DIR = path.join(DATA, 'chat');
 function chatPath(room) {
   return path.join(CHAT_DIR, String(room || 'dt2').replace(/[^A-Za-z0-9_-]/g, '_') + '.json');
 }
+// Retention policy, editable from the admin console (data/chat/config.json).
+const CHAT_CONFIG = path.join(CHAT_DIR, 'config.json');
+const CHAT_DEFAULTS = { maxCount: 200, maxDays: 7, pageSize: 20 };
+
+function chatConfig() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(CHAT_CONFIG, 'utf8')) || {};
+    return { ...CHAT_DEFAULTS, ...raw };
+  } catch (e) { return { ...CHAT_DEFAULTS }; }
+}
+function chatConfigSave(patch) {
+  const next = { ...chatConfig(), ...(patch || {}) };
+  next.maxCount = Math.max(1, Math.min(5000, parseInt(next.maxCount, 10) || CHAT_DEFAULTS.maxCount));
+  next.maxDays = Math.max(0, Math.min(3650, parseInt(next.maxDays, 10) || 0));   // 0 = 不限
+  next.pageSize = Math.max(1, Math.min(200, parseInt(next.pageSize, 10) || CHAT_DEFAULTS.pageSize));
+  ensure(CHAT_DIR);
+  fs.writeFileSync(CHAT_CONFIG, JSON.stringify(next, null, 2));
+  return next;
+}
+
+// Message dates are stamped as UTC "yyyy-MM-dd HH:mm:ss".
+function chatStamp(msg) {
+  const t = Date.parse(String((msg && msg.date) || '').replace(' ', 'T') + 'Z');
+  return isNaN(t) ? 0 : t;
+}
+function chatTrim(list) {
+  const cfg = chatConfig();
+  let out = list;
+  if (cfg.maxDays > 0) {
+    const cut = Date.now() - cfg.maxDays * 86400000;
+    out = out.filter((m) => chatStamp(m) >= cut);
+  }
+  if (out.length > cfg.maxCount) out = out.slice(-cfg.maxCount);
+  return out;
+}
+
 function chatRead(room) {
-  try { return JSON.parse(fs.readFileSync(chatPath(room), 'utf8')) || []; } catch (e) { return []; }
+  try { return chatTrim(JSON.parse(fs.readFileSync(chatPath(room), 'utf8')) || []); } catch (e) { return []; }
 }
 function chatAppend(room, msg) {
   ensure(CHAT_DIR);
   const list = chatRead(room);
   list.push(msg);
-  while (list.length > 200) list.shift();
-  fs.writeFileSync(chatPath(room), JSON.stringify(list));
-  return list.length;
+  const trimmed = chatTrim(list);
+  fs.writeFileSync(chatPath(room), JSON.stringify(trimmed));
+  return trimmed.length;
 }
 
 // Parsed once, injected into every sandbox so the shim never has to wait for it.
@@ -115,7 +151,7 @@ function createInstance(account) {
     DT2Net: { log() {} },
     __RealGetRandomValues: webcrypto.getRandomValues.bind(webcrypto),
     __dt2Econ: economy(),
-    __dt2Chat: { read: chatRead, append: chatAppend },
+    __dt2Chat: { read: chatRead, append: chatAppend, config: chatConfig },
     __dt2TzOffset: process.env.DT2_TZ_OFFSET || '8',
   };
   sandbox.window = sandbox;
@@ -392,4 +428,5 @@ function logTail(file, n) {
 }
 
 module.exports = { instances, route, addGold, readCodes, writeCodes, readSave, writeSave, resetSave, stats,
-  recent, flushAll, RUNTIME_DIR, DATA, mutateSave, chatList, chatClear, trace, logTail };
+  recent, flushAll, RUNTIME_DIR, DATA, mutateSave, chatList, chatClear, trace, logTail,
+  chatConfig, chatConfigSave };

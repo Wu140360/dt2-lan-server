@@ -76,15 +76,19 @@
                  headers: { 'Content-Type': 'application/json' } };
       }
       chatSeen[body.userid] = all.length;
-      var wire = all.slice(-20).map(function (m) {
+      var cfg = (window.__dt2Chat && window.__dt2Chat.config) ? window.__dt2Chat.config() : {};
+      var pageSize = Math.max(1, parseInt(cfg.pageSize, 10) || 20);
+      var wire = all.slice(-pageSize).map(function (m) {
         var c = m.message || {};
         return { message: JSON.stringify({ messageType: c.messageType || 0, text: c.text || '',
                    rank: c.rank || 0, primaryKey: c.primaryKey || '' }),
                  nickname: m.nickname || 'Survivor', username: m.username || '', date: m.date };
       });
+      // Empty room: still reset, otherwise a client that already had messages keeps showing
+      // them after the history was cleared.
       var payload = all.length
         ? { new: wire, last: String(all.length), reset: 'true' }
-        : { new: [], last: String(all.length), reset: 'false' };
+        : { new: [], last: '0', reset: 'true' };
       // The cloud layer may hand the action either the whole body or just its "data"
       // part, so publish the same payload in both places (and keep httpResult for
       // whatever reads the standard envelope).
