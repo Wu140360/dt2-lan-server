@@ -1308,6 +1308,7 @@
   //   post   {cmd:'post',   userid:<token>, prodId:<room>, data:{messageType,text,rank,primaryKey}}
   // Messages look like {message:{messageType,text,rank,primaryKey}, nickname, username, date}.
   // The token carries pk|nickname so no server state is needed to resolve the author.
+  var chatSeen = {};        // token -> 已下发的条数，避免每次轮询都全量重绘
   function chatStore() { return window.__dt2Chat || null; }
   function chatRead(room) {
     var s = chatStore();
@@ -1336,7 +1337,11 @@
     console.log('[talk] ' + path + ' ' + JSON.stringify(body).slice(0, 300));
     var out = { ok: true };
     if (/\/talk\/auth/.test(path)) {
-      out = { auth: chatToken(body.userid || 'anon', body.param || 'Survivor') };
+      // A fresh page load always starts with auth: forget what we had sent that token so the
+      // first update brings the history back instead of "nothing new".
+      var tk = chatToken(body.userid || 'anon', body.param || 'Survivor');
+      delete chatSeen[tk];
+      out = { auth: tk };
     } else if (/\/talk\/post/.test(path)) {
       var c = body.data || {}, who = chatWho(body.userid);
       chatAppend(body.prodId || 'dt2', {
@@ -1345,9 +1350,43 @@
         nickname: who.nick, username: who.pk, date: fmtEndTime(Date.now())
       });
     } else if (/\/talk\/update/.test(path)) {
+      // The client sends how many messages it already has. After a page reload that counter
+      // can still be stale (it kept "1" while the room had 2), so anything the client has not
+      // seen is answered with the whole recent history plus reset: that makes it re-render
+      // instead of silently appending to an empty room.
       var all = chatRead(body.prodId || 'dt2'), from = parseInt(body.param || '0', 10) || 0;
-      if (from > all.length) from = 0;
-      out = { new: all.slice(from), last: all.length, reset: from === 0 };
+      // Always hand back the recent history with reset: the view may not be bound yet when
+      // the first poll answers, and an "empty" answer would leave the room blank forever.
+      // UpdateRoom compares reset with the literal string "true" and parses last through
+      // ToDouble(string), so both are sent as strings.
+      // MadTalk answers are NOT wrapped in the httpResult envelope: CloudAction.Base would
+      // take "data" and re-stringify it (JsonData.ToString() -> "JsonData"), which is what
+      // produced "JsonException: Invalid character 'J'". Bare payload only, numbers as
+      // strings because OnSuccess compares reset against "true".
+      // "Invalid character 'J'" is JsonData.ToString() leaking into the parser: the client
+      // re-parses the "message" node from its own string form, so it has to travel as a
+      // JSON string (double encoded), not as a nested object.
+      var seen = chatSeen[body.userid];
+      if (seen === all.length) {
+        return { status: 200, body: JSON.stringify({ new: [], last: String(all.length), reset: 'false' }),
+                 headers: { 'Content-Type': 'application/json' } };
+      }
+      chatSeen[body.userid] = all.length;
+      var wire = all.slice(-30).map(function (m) {
+        var c = m.message || {};
+        return { message: JSON.stringify({ messageType: c.messageType || 0, text: c.text || '',
+                   rank: c.rank || 0, primaryKey: c.primaryKey || '' }),
+                 nickname: m.nickname || 'Survivor', username: m.username || '', date: m.date };
+      });
+      var payload = all.length
+        ? { new: wire, last: String(all.length), reset: 'true' }
+        : { new: [], last: String(all.length), reset: 'false' };
+      // The cloud layer may hand the action either the whole body or just its "data"
+      // part, so publish the same payload in both places (and keep httpResult for
+      // whatever reads the standard envelope).
+      // UpdateRoom.OnSuccess does JsonData.ToObject(body) and then reads "new"/"last"/"reset"
+      // straight off the top level, so the body must be the bare payload.
+      out = payload;
     }
     return { status: 200, body: JSON.stringify(out), headers: { 'Content-Type': 'application/json' } };
   }
