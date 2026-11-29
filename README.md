@@ -90,3 +90,18 @@ git checkout main && git merge --ff-only dev && git push origin main
 - **改了 `runtime/parts` 没生效**：忘了 `npm run build`（Docker 构建会自动跑）
 - **游戏里某功能没反应**：先看后台「调试工具 → 日志」，客户端报错会进 `client.log`
 - **存档异常**：后台可下载存档 JSON 直接核对，或「重置存档」重新开始
+
+## 一键部署
+
+Release 里挂着 `dt2-lan-server.tar.gz`（源码 + Dockerfile + compose），解压即用：
+
+```bash
+tar xzf dt2-lan-server.tar.gz
+cd dt2-lan-server
+docker compose up -d --build      # 或 ./install.sh
+```
+
+数据都在 `./data`（存档、聊天记录、上传的游戏包），备份这个目录就够了。
+
+发版：推 `v*` 标签，或手动 Run workflow（`.github/workflows/release.yml`），
+构建时会先 `npm run build` 生成 `runtime/server.js`，再打包上传 Release。

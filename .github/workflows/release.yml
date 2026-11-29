@@ -1,0 +1,52 @@
+name: release
+
+# 打一个"一键部署包"：解压即用，docker compose up -d 就能起。
+# 触发：推送 v* 标签，或手动 Run workflow。
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 生成运行时
+        run: npm run build
+
+      - name: 组装部署包
+        run: |
+          NAME="dt2-lan-server"
+          rm -rf dist && mkdir -p dist/$NAME
+          cp -r src public runtime tools package.json Dockerfile docker-compose.yml README.md .dockerignore dist/$NAME/
+          cp deploy/install.sh dist/$NAME/ 2>/dev/null || true
+          cd dist && tar czf ../$NAME.tar.gz $NAME
+          cd .. && sha256sum $NAME.tar.gz > $NAME.tar.gz.sha256
+          ls -lh $NAME.tar.gz
+
+      - name: 上传到 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dt2-lan-server.tar.gz
+            dt2-lan-server.tar.gz.sha256
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
+          name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
+          body: |
+            一键部署包（源码 + Dockerfile + compose）。
+
+            ```bash
+            tar xzf dt2-lan-server.tar.gz && cd dt2-lan-server
+            docker compose up -d --build
+            ```
+
+            打开 http://<本机IP>:8650/ ，管理员默认 admin / admin123（首次启动生成，务必修改）。
