@@ -64,7 +64,9 @@ function serveFile(req, res, file, extraHeaders) {
   if (!st.isFile()) return false;
   const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
   res.writeHead(200, {
-    'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'no-cache',
+    // no-store: package scripts are patched in place, and a stale copy silently keeps the
+  // old game logic running (that is what broke login once already).
+  'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'no-store',
     ...(extraHeaders || {}),
   });
   if (req.method === 'HEAD') { res.end(); return true; }

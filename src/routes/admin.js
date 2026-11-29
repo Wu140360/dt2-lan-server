@@ -202,7 +202,8 @@ async function handleAdmin(req, res, url) {
     if (!admin(req, res)) return true;
     const body = await readJson(req);
     if (!body || !body.id) return reply(res, 400, { error: '缺少 id' }, req);
-    const pkg = packages.setMounted(body.id, p.endsWith('mount'));
+    // 注意：'unmount' 也以 'mount' 结尾，直接 endsWith('mount') 会把卸载当成挂载
+    const pkg = packages.setMounted(body.id, !p.endsWith('/unmount'));
     if (!pkg) return reply(res, 404, { error: '包不存在' }, req);
     return reply(res, 200, { ok: true, package: pkg }, req);
   }
