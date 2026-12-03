@@ -28,7 +28,7 @@ async function handleGame(req, res, url) {
     return reply(res, 200, { inMission: shim.inMission(user) }, req);
   }
 
-  // Client-side diagnostics: the browser posts console errors here (see client/gate.js).
+  // 浏览器把控制台错误发到这里（见客户端补丁 patch/game/gate.js）
   if (p === '/api/client-log' && req.method === 'POST') {
     const body = await readJson(req);
     fs.appendFileSync(path.join(DATA, 'client.log'),
