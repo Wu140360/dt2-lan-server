@@ -22,6 +22,12 @@ async function handleGame(req, res, url) {
     return reply(res, 200, out, req);
   }
 
+  // 战斗状态：触屏操控和设置面板要靠它判断"关卡内/关卡外"
+  if (p === '/api/game/state' && req.method === 'GET') {
+    const user = player(req, res); if (!user) return true;
+    return reply(res, 200, { inMission: shim.inMission(user) }, req);
+  }
+
   // Client-side diagnostics: the browser posts console errors here (see client/gate.js).
   if (p === '/api/client-log' && req.method === 'POST') {
     const body = await readJson(req);

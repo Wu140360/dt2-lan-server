@@ -163,6 +163,18 @@ function createInstance(account) {
 }
 
 const instances = new Map();
+
+// 当前账号是不是在关卡里（面板/触屏操控要靠它区分"战斗"和"关卡外"）
+function inMission(account) {
+  const inst = instances.get(account);
+  if (!inst || !inst.sandbox) return false;
+  try {
+    const c = inst.sandbox.DT2Cheat;
+    return !!(c && typeof c.inMission === 'function' && c.inMission());
+  } catch (e) { return false; }
+}
+
+
 function instanceFor(account) {
   let inst = instances.get(account);
   if (!inst) {
@@ -429,4 +441,4 @@ function logTail(file, n) {
 
 module.exports = { instances, route, addGold, readCodes, writeCodes, readSave, writeSave, resetSave, stats,
   recent, flushAll, RUNTIME_DIR, DATA, mutateSave, chatList, chatClear, trace, logTail,
-  chatConfig, chatConfigSave };
+  chatConfig, chatConfigSave, inMission };
