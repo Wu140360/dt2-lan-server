@@ -314,6 +314,7 @@ function route(account, payload) {
     const original = json.sid;
     if (!db.sessions[forced] && original && db.sessions[original]) db.sessions[forced] = db.sessions[original];
     json.sid = forced;
+    json.__acct = account;              // 登录本服的账号，聊天记录据此归属
   }
 
   inst.sandbox.__dt2Codes = readCodes();

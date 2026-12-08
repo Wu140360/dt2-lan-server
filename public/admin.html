@@ -453,7 +453,8 @@
       $('#dbgChatCount').textContent = r.messages.length + ' 条';
       $('#dbgChat').textContent = r.messages.map(function (m) {
         var c = m.message || {};
-        return [localTime(m.date), (m.nickname || m.username || '?'), '#' + (c.rank || 0), c.text].join('  ');
+        var who = (m.username || '?') + (m.nickname ? ' (' + m.nickname + ')' : '');
+        return [localTime(m.date), who, '#' + (c.rank || 0), c.text].join('  ');
       }).join('\n') || '(空)';
     }).catch(function (e) { dbgMsg(e.message); });
   };

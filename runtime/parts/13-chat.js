@@ -60,8 +60,9 @@
     } else if (/\/talk\/post/.test(path)) {
       var c = body.data || {}, who = chatWho(body.userid);
       // 消息归属用"登录本服的账号"，而不是游戏给的外部 id
-      var au = null, acct = who.pk;
-      try { au = userByIdent(who.pk); if (au && au.username) acct = au.username; } catch (e) {}
+      var au = null;
+      try { au = userByIdent(who.pk); } catch (e) {}
+      var acct = String(body.__acct || (au && au.username) || who.pk);   // 登录账号优先
       // 等级按账号记住（发消息时客户端最清楚自己的等级）
       try {
         if (au && c.rank) { au.fields = au.fields || {}; au.fields.PlayerRank = c.rank; }
@@ -69,7 +70,7 @@
       chatAppend(body.prodId || 'dt2', {
         message: { messageType: c.messageType || 0, text: String(c.text || ''),
                    primaryKey: c.primaryKey || ('p' + Date.now()) },
-        username: acct, date: fmtChatDate(Date.now())
+        username: acct, pk: who.pk, date: fmtChatDate(Date.now())
       });
     } else if (/\/talk\/update/.test(path)) {
       // The client sends how many messages it already has. After a page reload that counter
@@ -97,7 +98,7 @@
       var cfg = (window.__dt2Chat && window.__dt2Chat.config) ? window.__dt2Chat.config() : {};
       var pageSize = Math.max(1, parseInt(cfg.pageSize, 10) || 20);
       var wire = all.slice(-pageSize).map(function (m) {
-        var c = m.message || {}, id = chatIdentity(m.username);
+        var c = m.message || {}, id = chatIdentity(m.pk || m.username);
         return { message: JSON.stringify({ messageType: c.messageType || 0, text: c.text || '',
                    rank: id.rank, primaryKey: c.primaryKey || '' }),
                  nickname: id.nickname, username: m.username || '', date: m.date };
