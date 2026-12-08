@@ -50,9 +50,13 @@
   H.getRegionInfo = function () { return ok({ country: 'US' }); };
   H.getUsrDataList = function (r) { return ok(pickFields(needSession(r), r.param)); };
   H.setUsrDataList = function (r) {
-    var u = needSession(r), kv = parseJson(r.param, {});
-    if (Array.isArray(kv)) kv.forEach(function (p) { if (p && p.Key !== undefined) u.fields[p.Key] = p.Value; });
-    else Object.keys(kv || {}).forEach(function (k) { u.fields[k] = kv[k]; });
+    var u = needSession(r), kv = parseJson(r.param, {}), wrote = {};
+    if (Array.isArray(kv)) kv.forEach(function (p) { if (p && p.Key !== undefined) { u.fields[p.Key] = p.Value; wrote[p.Key] = p.Value; } });
+    else Object.keys(kv || {}).forEach(function (k) { u.fields[k] = kv[k]; wrote[k] = kv[k]; });
+    // 昵称改成账号级的字段，聊天等地方按账号解析昵称时才拿得到最新值
+    if (wrote.hasOwnProperty('NickName') && String(wrote.NickName).trim()) {
+      u.nickname = String(wrote.NickName).trim();
+    }
     save();
     return ok({});
   };

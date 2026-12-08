@@ -29,6 +29,17 @@
     // encodeURIComponent keeps it ASCII-safe and survives non-latin nicknames.
     return 'tk' + encodeURIComponent(String(pk) + '|' + String(nick));
   }
+  // 消息只记录账号（pk），昵称与等级在下发时按账号的当前资料解析，
+  // 这样玩家改了昵称/升了级，历史记录的显示也会跟着变。
+  function chatIdentity(pk) {
+    var u = null;
+    try { u = userByIdent(pk); } catch (e) { u = null; }
+    if (!u) return { nickname: 'Survivor', rank: 0 };
+    var nick = (u.fields && u.fields.NickName) || u.nickname || u.username || 'Survivor';
+    var rank = parseInt((u.fields && u.fields.PlayerRank) || 0, 10) || 0;
+    return { nickname: String(nick), rank: rank };
+  }
+
   function chatWho(token) {
     var t = String(token || '').replace(/^tk/, '');
     try {
@@ -48,10 +59,15 @@
       out = { auth: tk };
     } else if (/\/talk\/post/.test(path)) {
       var c = body.data || {}, who = chatWho(body.userid);
+      // 等级按账号记住（发消息时客户端最清楚自己的等级）
+      try {
+        var au = userByIdent(who.pk);
+        if (au && c.rank) { au.fields = au.fields || {}; au.fields.PlayerRank = c.rank; }
+      } catch (e) {}
       chatAppend(body.prodId || 'dt2', {
-        message: { messageType: c.messageType || 0, text: String(c.text || ''), rank: c.rank || 0,
+        message: { messageType: c.messageType || 0, text: String(c.text || ''),
                    primaryKey: c.primaryKey || ('p' + Date.now()) },
-        nickname: who.nick, username: who.pk, date: fmtChatDate(Date.now())
+        username: who.pk, date: fmtChatDate(Date.now())
       });
     } else if (/\/talk\/update/.test(path)) {
       // The client sends how many messages it already has. After a page reload that counter
@@ -79,10 +95,10 @@
       var cfg = (window.__dt2Chat && window.__dt2Chat.config) ? window.__dt2Chat.config() : {};
       var pageSize = Math.max(1, parseInt(cfg.pageSize, 10) || 20);
       var wire = all.slice(-pageSize).map(function (m) {
-        var c = m.message || {};
+        var c = m.message || {}, id = chatIdentity(m.username);
         return { message: JSON.stringify({ messageType: c.messageType || 0, text: c.text || '',
-                   rank: c.rank || 0, primaryKey: c.primaryKey || '' }),
-                 nickname: m.nickname || 'Survivor', username: m.username || '', date: m.date };
+                   rank: id.rank, primaryKey: c.primaryKey || '' }),
+                 nickname: id.nickname, username: m.username || '', date: m.date };
       });
       // Empty room: still reset, otherwise a client that already had messages keeps showing
       // them after the history was cleared.
