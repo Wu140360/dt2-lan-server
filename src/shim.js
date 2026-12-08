@@ -369,7 +369,15 @@ function stats(account) {
     const users = db.users || {};
     const pk = Object.keys(users)[0];
     const u = pk ? users[pk] : null;
-    if (u && u.user && u.user.Data) summary = { money: u.user.Data.Money, gold: u.user.Data.Gold };
+    if (u) {
+      const d = (u.user && u.user.Data) || {}, ud = d.UserData || {};
+      summary = {
+        money: d.Money, gold: d.Gold,
+        xp: ud.PlayerExperience || 0,
+        nickname: (u.fields && u.fields.NickName) || u.nickname || '',
+        level: parseInt((u.fields && u.fields.PlayerRank) || 0, 10) || 0,
+      };
+    }
   } catch (e) {}
   return { exists: true, bytes: Buffer.byteLength(text), ...summary };
 }

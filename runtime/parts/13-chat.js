@@ -59,15 +59,17 @@
       out = { auth: tk };
     } else if (/\/talk\/post/.test(path)) {
       var c = body.data || {}, who = chatWho(body.userid);
+      // 消息归属用"登录本服的账号"，而不是游戏给的外部 id
+      var au = null, acct = who.pk;
+      try { au = userByIdent(who.pk); if (au && au.username) acct = au.username; } catch (e) {}
       // 等级按账号记住（发消息时客户端最清楚自己的等级）
       try {
-        var au = userByIdent(who.pk);
         if (au && c.rank) { au.fields = au.fields || {}; au.fields.PlayerRank = c.rank; }
       } catch (e) {}
       chatAppend(body.prodId || 'dt2', {
         message: { messageType: c.messageType || 0, text: String(c.text || ''),
                    primaryKey: c.primaryKey || ('p' + Date.now()) },
-        username: who.pk, date: fmtChatDate(Date.now())
+        username: acct, date: fmtChatDate(Date.now())
       });
     } else if (/\/talk\/update/.test(path)) {
       // The client sends how many messages it already has. After a page reload that counter

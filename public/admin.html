@@ -99,7 +99,7 @@
     <h2>玩家</h2>
     <div class="err" id="playerErr"></div>
     <table id="playerTable">
-      <thead><tr><th>账号</th><th>注册</th><th>最近登录</th><th>金钱</th><th>金币</th><th>存档</th><th></th></tr></thead>
+      <thead><tr><th>账号</th><th>昵称</th><th>等级</th><th>注册</th><th>最近登录</th><th>金钱</th><th>金币</th><th>存档</th><th></th></tr></thead>
       <tbody></tbody>
     </table>
     <div class="muted" style="margin-top:10px">金币只能在这里发放，客户端不再提供加金币入口。</div>
@@ -279,10 +279,13 @@
   function renderPlayers(list) {
     var tb = $('#playerTable tbody');
     tb.innerHTML = '';
-    if (!list.length) { tb.innerHTML = '<tr><td colspan="7" class="muted">还没有玩家</td></tr>'; return; }
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="9" class="muted">还没有玩家</td></tr>'; return; }
     list.forEach(function (u) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + u.user + '</td><td>' + when(u.created) + '</td><td>' + when(u.lastLogin) + '</td>' +
+      tr.innerHTML = '<td>' + u.user + '</td>' +
+        '<td>' + (u.save.nickname || '—') + '</td>' +
+        '<td class="num">' + (u.save.level ? 'Lv.' + u.save.level : '—') + '</td>' +
+        '<td>' + when(u.created) + '</td><td>' + when(u.lastLogin) + '</td>' +
         '<td class="num">' + fmt(u.save.money) + '</td><td class="num">' + fmt(u.save.gold) + '</td>' +
         '<td>' + (u.save.exists ? kb(u.save.bytes) : '空') + '</td><td></td>';
       var ops = tr.lastElementChild;
