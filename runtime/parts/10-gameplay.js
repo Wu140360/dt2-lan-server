@@ -21,6 +21,13 @@
         if (/^Blueprint\./.test(it.ItemID) && typeof rep.Count === 'number' && rep.Count !== it.Count) {
           console.log('[loot] ' + u.username + ' ' + it.ItemID + ' ' + it.Count + ' -> ' + rep.Count);
         }
+        // 战场上捡齐碎片也算"集齐"，同样要把制作等级钉成当时的工位等级
+        if (/^Blueprint\./.test(it.ItemID) && typeof rep.Count === 'number') {
+          var cfgBp = econ && econ.blueprints[baseId(it.ItemID)];
+          var wasDone = Boolean(cfgBp && (it.Count || 0) >= (cfgBp.parts || 1));
+          var nowDone = Boolean(cfgBp && rep.Count >= (cfgBp.parts || 1));
+          if (cfgBp && nowDone && !wasDone) stampCraftLevel(u, it, cfgBp);
+        }
         ['Count', 'Kills', 'UseCount'].forEach(function (k) { if (typeof rep[k] === 'number') it[k] = rep[k]; });
         if (it.Count <= 0 && /^(Gadget|Booster)\./.test(it.ItemID)) mine.splice(i, 1);
       } else if (/^Equip\.(Gadgets|Boosters)\./.test(it.Location)) {
@@ -36,6 +43,11 @@
     var stats = report.Statistics || {}, d = u.user.Data = u.user.Data || {}, ud = d.UserData = d.UserData || {};
     d.Money = (d.Money || 0) + Math.max(0, Math.round(stats.TotalMoney || 0));
     ud.PlayerExperience = (ud.PlayerExperience || 0) + Math.max(0, Math.round(stats.TotalXp || 0));
+    // 每局结算后按经验值刷新等级（客户端不主动上报，只能我们按采样表估算）
+    try {
+      var lv = estimatedLevel(u);
+      if (lv) { u.fields = u.fields || {}; u.fields.PlayerRank = lv; }
+    } catch (e) {}
     var success = /SUCCESS/i.test(String(report.Result));
     addCareer(u, report, success);
     syncEquipment(u, report.Items);

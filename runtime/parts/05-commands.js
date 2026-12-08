@@ -57,6 +57,7 @@
     if (wrote.hasOwnProperty('NickName') && String(wrote.NickName).trim()) {
       u.nickname = String(wrote.NickName).trim();
     }
+    if (wrote.hasOwnProperty('PlayerRank')) recordRankSample(u, wrote.PlayerRank);
     save();
     return ok({});
   };

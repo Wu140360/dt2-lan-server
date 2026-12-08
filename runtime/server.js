@@ -79,6 +79,47 @@
     var pk = db.usernames[String(id).toLowerCase()];
     return pk ? db.users[pk] : null;
   }
+
+  // ---- 玩家等级 ----
+  // 客户端不主动上报等级（结算只发 _UserDataClient），等级由它按经验值查表算出。
+  // 这里记录"客户端亲口告诉我们"的 (xp, level) 采样，用来在结算后估算新等级。
+  function xpOf(u) {
+    var ud = ((u.user || {}).Data || {}).UserData || {};
+    return Math.max(0, Math.round(ud.PlayerExperience || 0));
+  }
+  function rankSamples(u) {
+    u.fields = u.fields || {};
+    var raw = u.fields.RankSamples;
+    var list = [];
+    try { list = typeof raw === 'string' ? JSON.parse(raw) : (raw || []); } catch (e) { list = []; }
+    return Array.isArray(list) ? list : [];
+  }
+  function recordRankSample(u, level) {
+    level = parseInt(level, 10) || 0;
+    if (!level) return;
+    var xp = xpOf(u), list = rankSamples(u).filter(function (p) { return p && p.l !== level; });
+    list.push({ xp: xp, l: level });
+    list.sort(function (a, b) { return a.l - b.l; });
+    u.fields = u.fields || {};
+    u.fields.PlayerRank = level;
+    u.fields.RankSamples = JSON.stringify(list.slice(-40));
+  }
+  // 用采样点估算当前等级：落在区间内就插值，超出最高点按最后一段的步长外推
+  function estimatedLevel(u) {
+    var list = rankSamples(u), xp = xpOf(u);
+    if (!list.length) return parseInt((u.fields && u.fields.PlayerRank) || 0, 10) || 0;
+    var last = list[list.length - 1];
+    if (xp <= last.xp) {
+      for (var i = list.length - 1; i >= 0; i--) if (xp >= list[i].xp) return list[i].l;
+      return list[0].l;
+    }
+    if (list.length < 2) return last.l;
+    var prev = list[list.length - 2];
+    var per = (last.xp - prev.xp) / Math.max(1, last.l - prev.l);
+    if (!(per > 0)) return last.l;
+    return last.l + Math.floor((xp - last.xp) / per);
+  }
+
   function fieldValue(u, name) {
     if (u.fields.hasOwnProperty(name)) return u.fields[name];
     switch (name) {
@@ -215,6 +256,7 @@
     if (wrote.hasOwnProperty('NickName') && String(wrote.NickName).trim()) {
       u.nickname = String(wrote.NickName).trim();
     }
+    if (wrote.hasOwnProperty('PlayerRank')) recordRankSample(u, wrote.PlayerRank);
     save();
     return ok({});
   };
@@ -1209,6 +1251,11 @@
     var stats = report.Statistics || {}, d = u.user.Data = u.user.Data || {}, ud = d.UserData = d.UserData || {};
     d.Money = (d.Money || 0) + Math.max(0, Math.round(stats.TotalMoney || 0));
     ud.PlayerExperience = (ud.PlayerExperience || 0) + Math.max(0, Math.round(stats.TotalXp || 0));
+    // 每局结算后按经验值刷新等级（客户端不主动上报，只能我们按采样表估算）
+    try {
+      var lv = estimatedLevel(u);
+      if (lv) { u.fields = u.fields || {}; u.fields.PlayerRank = lv; }
+    } catch (e) {}
     var success = /SUCCESS/i.test(String(report.Result));
     addCareer(u, report, success);
     syncEquipment(u, report.Items);
