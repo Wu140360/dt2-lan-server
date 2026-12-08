@@ -738,6 +738,9 @@
     return moved;
   }
 
+  // 供 tools/booster-test.js 离线验证（浏览器里也保留，便于排查）
+  try { window.__dt2SweepBoosters = sweepBoosters; } catch (e) {}
+
   function boosterSeconds(itemId) {
     if (/-Permanent$/.test(itemId)) return 10 * 365 * 86400;
     var m = /-(\d+)([hd])$/.exec(itemId);
