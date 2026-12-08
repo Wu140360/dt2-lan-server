@@ -74,6 +74,14 @@ async function handleGame(req, res, url) {
       }
     } catch (e) {}
     if (/missionend/i.test(hay)) { try { recordMission(user, body.json || {}); } catch (e) {} }
+    // 资料类请求常开记录（等级/昵称可能就藏在这些里）
+    if (/setUsrDataList|setUsrPerProductData|playerSynchro|updateUser|setNick/i.test(hay)) {
+      try {
+        fs.appendFileSync(path.join(DATA, 'profile.log'),
+          new Date().toISOString() + ' ' + user + ' ' + cmd + ' ' +
+          JSON.stringify(body.json || {}).slice(0, 600) + '\n');
+      } catch (e) {}
+    }
     const out = shim.route(user, body);
     // 未实现的云命令记一份，便于逆向"客户端想要什么"
     if (out && (out.status === 404 || /unknown api/i.test(String(out.body || '')))) {
