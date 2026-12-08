@@ -347,6 +347,17 @@
       .catch(function (e) { $('#cdErr').textContent = e.message; });
   };
 
+  // 聊天记录按 UTC 存，显示时转本地时间
+  function localTime(str) {
+    if (!str) return '';
+    var t = Date.parse(String(str).replace(' ', 'T') + 'Z');
+    if (isNaN(t)) return str;
+    var d = new Date(t);
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' +
+      p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  }
+
   // ---- 竞技场成绩 ---------------------------------------------------------
   function fmtDur(sec) {
     sec = Math.max(0, Math.round(sec || 0));
@@ -439,7 +450,7 @@
       $('#dbgChatCount').textContent = r.messages.length + ' 条';
       $('#dbgChat').textContent = r.messages.map(function (m) {
         var c = m.message || {};
-        return [m.date, m.nickname, '#' + (c.rank || 0), c.text].join('  ');
+        return [localTime(m.date), m.nickname, '#' + (c.rank || 0), c.text].join('  ');
       }).join('\n') || '(空)';
     }).catch(function (e) { dbgMsg(e.message); });
   };

@@ -709,16 +709,16 @@
     return isNaN(v) ? 8 : v;          // player's timezone, hours east of UTC
   })();
   function fmtEndTime(ms) {
-    var d = new Date(ms + TZ_OFFSET * 3600 * 1000);
+    var d = new Date(ms);          // 客户端按 UTC 解析，这里直接写 UTC 墙上时间
     function p2(n) { return (n < 10 ? '0' : '') + n; }
     return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' +
       p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds());
   }
-  // "YYYY-MM-DD HH:MM:SS" 是玩家本地时间（= UTC + TZ_OFFSET 小时）
+  // EndTime 统一按 UTC 的 "YYYY-MM-DD HH:MM:SS" 存（客户端就是这么解析的）
   function parseEndTime(t) {
     var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(t || ''));
     if (!m) return 0;
-    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - TZ_OFFSET * 3600 * 1000;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
   }
 
   // 到期助剂：HUD 靠 EndTime 判断是否显示，但加成效果只要还挂在 Equip.Boosters.* 上就会生效，
@@ -989,8 +989,7 @@
         if (!taken) slot = 'Equip.Boosters.' + bi;
       }
       if (same) {
-        var prev = (Date.parse(String(same.EndTime || '').replace(/-/g, '/') + ' GMT' +
-          (TZ_OFFSET >= 0 ? '+' : '-') + Math.abs(TZ_OFFSET)) || 0) - TZ_OFFSET * 3600 * 1000;
+        var prev = parseEndTime(same.EndTime);
         same.EndTime = fmtEndTime(Math.max(prev, nowMs) + secs * 1000);
         same.IsNew = true;
         if (slot) same.Location = slot;
