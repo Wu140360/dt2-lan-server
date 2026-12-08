@@ -105,6 +105,7 @@
     if (changed) { u.product._UserGeneralData = JSON.stringify(gd); save(); }
   }
   function fullProfile(u, changes) {
+    sweepBoosters(u);                        // 下发档案前先收回过期助剂
     var p = JSON.parse(JSON.stringify(u.user));
     var d = p.Data = p.Data || {};
     ensureGuiFlags(u);

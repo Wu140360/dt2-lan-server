@@ -104,6 +104,21 @@
     </table>
     <div class="muted" style="margin-top:10px">金币只能在这里发放，客户端不再提供加金币入口。</div>
   <div class="card">
+    <h2>竞技场成绩</h2>
+    <div class="row" style="align-items:center;margin-bottom:10px">
+      <button id="arRefresh" style="flex:0 0 auto">刷新</button>
+      <button id="arClear" class="danger" style="flex:0 0 auto">清空全部</button>
+      <span class="muted" id="arInfo" style="flex:1"></span>
+    </div>
+    <div class="err" id="arErr"></div>
+    <table id="arTable">
+      <thead><tr><th>#</th><th>账号</th><th>分数</th><th>用时</th><th>击杀</th><th>波数</th><th>结果</th><th>关卡</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="muted" style="margin-top:8px">每个账号只显示最好一局；删除后该账号会回退到下一局。</div>
+  </div>
+
+  <div class="card">
     <h2>调试工具</h2>
     <div class="err" id="dbgErr"></div>
 
@@ -222,6 +237,7 @@
       renderPackages(data.packages);
       renderPlayers(data.players);
       loadCodes();
+      loadArena();
     }).catch(function (e) {
       if (/管理员|401|403/.test(e.message)) { localStorage.removeItem(KEY); token = ''; showLogin('登录已过期'); }
       else $('#playerErr').textContent = e.message;
@@ -329,6 +345,43 @@
       })
     }).then(function () { $('#cdErr').textContent = ''; $('#cdCode').value = ''; loadCodes(); })
       .catch(function (e) { $('#cdErr').textContent = e.message; });
+  };
+
+  // ---- 竞技场成绩 ---------------------------------------------------------
+  function fmtDur(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), sec2 = sec % 60;
+    return m + ':' + (sec2 < 10 ? '0' : '') + sec2;
+  }
+  function loadArena() {
+    api('/api/admin/arena').then(function (d) {
+      $('#arErr').textContent = '';
+      $('#arInfo').textContent = '原始记录 ' + d.total + ' 条，展示 ' + d.rows.length + ' 个账号的最佳成绩';
+      var tb = $('#arTable tbody');
+      tb.innerHTML = '';
+      if (!d.rows.length) { tb.innerHTML = '<tr><td colspan="9" class="muted">还没有成绩</td></tr>'; return; }
+      d.rows.forEach(function (r, i) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + r.user + '</td>' +
+          '<td class="num">' + fmt(r.score) + '</td><td class="num">' + fmtDur(r.time) + '</td>' +
+          '<td class="num">' + fmt(r.kills) + '</td><td class="num">' + (r.waves || 0) + '</td>' +
+          '<td>' + (r.result || '') + '</td><td>' + (r.mission || '') + '</td><td></td>';
+        var del = document.createElement('button');
+        del.textContent = '删除'; del.className = 'danger';
+        del.onclick = function () {
+          api('/api/admin/arena?user=' + encodeURIComponent(r.user), { method: 'DELETE' })
+            .then(loadArena).catch(function (e) { $('#arErr').textContent = e.message; });
+        };
+        tr.lastElementChild.appendChild(del);
+        tb.appendChild(tr);
+      });
+    }).catch(function (e) { $('#arErr').textContent = e.message; });
+  }
+  $('#arRefresh').onclick = loadArena;
+  $('#arClear').onclick = function () {
+    if (!confirm('清空全部竞技场成绩？')) return;
+    api('/api/admin/arena', { method: 'DELETE' }).then(loadArena)
+      .catch(function (e) { $('#arErr').textContent = e.message; });
   };
 
   // ---- upload (XHR: fetch cannot report upload progress)

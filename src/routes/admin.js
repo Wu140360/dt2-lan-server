@@ -6,6 +6,7 @@ const accounts = require('../accounts');
 const shim = require('../shim');
 const packages = require('../packages');
 const { reply, readJson } = require('../http-util');
+const { DATA } = require('../store');
 const { admin } = require('../guards');
 
 async function handleAdmin(req, res, url) {
@@ -142,6 +143,35 @@ async function handleAdmin(req, res, url) {
   }
 
   // ---- redeem codes -------------------------------------------------------
+  // ---- 竞技场成绩（调试用）----
+  if (p === '/api/admin/arena' && req.method === 'GET') {
+    if (!admin(req, res)) return true;
+    let rows = [];
+    try { rows = JSON.parse(fs.readFileSync(path.join(DATA, 'arena.json'), 'utf8')) || []; } catch (e) { rows = []; }
+    // 每个账号只返回最好一局，和玩家面板保持一致
+    const best = new Map();
+    rows.forEach((r) => {
+      const c = best.get(r.user);
+      if (!c || r.score > c.score || (r.score === c.score && r.time < c.time)) best.set(r.user, r);
+    });
+    return reply(res, 200, {
+      total: rows.length,
+      rows: Array.from(best.values()).map((r) => ({
+        user: r.user, mission: r.mission, at: r.at, result: r.result,
+        score: r.score, kills: r.kills, waves: r.waves, time: r.time,
+      })).sort((a, b) => (b.score - a.score) || (a.time - b.time)),
+    }, req);
+  }
+  if (p === '/api/admin/arena' && req.method === 'DELETE') {
+    if (!admin(req, res)) return true;
+    const who = url.searchParams.get('user');
+    let rows = [];
+    try { rows = JSON.parse(fs.readFileSync(path.join(DATA, 'arena.json'), 'utf8')) || []; } catch (e) { rows = []; }
+    const kept = who ? rows.filter((r) => r.user !== who) : [];
+    fs.writeFileSync(path.join(DATA, 'arena.json'), JSON.stringify(kept));
+    return reply(res, 200, { ok: true, removed: rows.length - kept.length, kept: kept.length }, req);
+  }
+
   if (p === '/api/admin/codes') {
     if (!admin(req, res)) return true;
     if (req.method === 'GET') return reply(res, 200, { codes: shim.readCodes() }, req);

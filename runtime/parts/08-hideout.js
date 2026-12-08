@@ -92,6 +92,30 @@
     return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' +
       p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds());
   }
+  // "YYYY-MM-DD HH:MM:SS" 是玩家本地时间（= UTC + TZ_OFFSET 小时）
+  function parseEndTime(t) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(t || ''));
+    if (!m) return 0;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) - TZ_OFFSET * 3600 * 1000;
+  }
+
+  // 到期助剂：HUD 靠 EndTime 判断是否显示，但加成效果只要还挂在 Equip.Boosters.* 上就会生效，
+  // 客户端不会自己摘下来，所以由这里收回。
+  function sweepBoosters(u) {
+    var now = Date.now(), moved = [];
+    storageItems(u).forEach(function (it) {
+      if (!/^Equip\.Boosters\./.test(String(it.Location || ''))) return;
+      var end = parseEndTime(it.EndTime);
+      if (end && end <= now) {
+        it.Location = 'Inventory';
+        delete it.EndTime;
+        if (!(it.Count > 0)) it.Count = 0;
+        moved.push(baseId(it.ItemID));
+      }
+    });
+    return moved;
+  }
+
   function boosterSeconds(itemId) {
     if (/-Permanent$/.test(itemId)) return 10 * 365 * 86400;
     var m = /-(\d+)([hd])$/.exec(itemId);
@@ -110,6 +134,14 @@
     var cfg = econ.blueprints[bpId], weapon = npcName(cfg.worker) === 'Gunsmith';
     var set = upgrade ? rankCfg(rank + 1)[weapon ? 'weapons' : 'consUpgrade'] : rankCfg(rank)[weapon ? 'weapons' : 'consProduction'];
     return { cash: Math.round(set.cash * cfg.coef), time: Math.round(set.time * cfg.coef) };
+  }
+
+  // 蓝图"集齐"的那一刻，把它的制作等级钉成当前工位等级（3 级枪械师买撬棒 → 制作 3）。
+  // 之后工位再怎么升，这张图纸都不跟着变，只能靠 productionUpgrade 往上练。
+  function stampCraftLevel(u, entry, cfg) {
+    if (!entry || !cfg) return;
+    var cap = Math.max(1, stationRank(u, cfg.worker));
+    if ((entry.Rank || 1) < cap) { entry.Rank = cap; entry.IsNew = true; }
   }
 
   function queues(u) { return (u.queues = u.queues || {}); }
@@ -160,6 +192,7 @@
   // The client asks about a second before a timer runs out and does not ask again, so allow a margin.
   var TIMER_GRACE_MS = 3000;
   function processTimers(u) {
+    sweepBoosters(u);
     var now = Date.now() + TIMER_GRACE_MS;
     Object.keys(queues(u)).forEach(function (npc) {
       var q = queueOf(u, npc);
@@ -196,8 +229,13 @@
   H.productionNewOrder = function (r) {
     var u = needSession(r), bpId = baseId(r.param), cfg = econ && econ.blueprints[bpId], bp = blueprintItem(u, bpId);
     if (!cfg || !bp) return fail(400, 'unknown blueprint');
-    var npc = npcName(cfg.worker), cost = workCost(bpId, bp.Rank || 1, false);
-    var rank = bp.Rank || 1, counts = cfg.produceCounts || [];
+    var npc = npcName(cfg.worker), counts = cfg.produceCounts || [];
+    // 生产只决定“初始等级”：新武器直接以工位等级出厂（3 级枪械师出 MK3），
+    // 之后仍可以继续升级（productionUpgrade 从这一级往上练）。
+    // 图纸等级同步到这个出厂等级，否则商店卡片会一直显示“升级至制作 2”。
+    // 出厂等级 = 图纸的制作等级（集齐那一刻已经钉好，之后工位升级不影响它）
+    var rank = Math.max(1, bp.Rank || 1);
+    var cost = workCost(bpId, rank, false);
     var amount = counts[Math.min(rank, counts.length) - 1] || 1;
     pay(u, cost.cash, 0);
 
@@ -349,8 +387,10 @@
         entry = { ItemID: bpId, Count: 0, Rank: 1, Location: 'Library', IsNew: true };
         storageItems(u).push(entry);
       }
+      var wasComplete = (entry.Count || 0) >= (cfg.parts || 1);
       entry.Count = Math.max(entry.Count || 0, cfg.parts || 1);
       entry.IsNew = true;
+      if (!wasComplete) stampCraftLevel(u, entry, cfg);
       if (!/^(Library|Inventory|Scientist)$/.test(entry.Location)) entry.Location = 'Library';
       return hideoutReply(u);
     }
@@ -366,6 +406,7 @@
     if (!cfg || !bp) return fail(400, 'unknown blueprint');
     var missing = Math.max(0, (cfg.parts || 1) - (bp.Count || 0)), price = Math.round(cfg.price * missing / (cfg.parts || 1));
     pay(u, cfg.priceCurrency === 2 ? 0 : price, cfg.priceCurrency === 2 ? price : 0);
+    if ((bp.Count || 0) < (cfg.parts || 1)) stampCraftLevel(u, bp, cfg);
     bp.Count = cfg.parts || 1;
     return hideoutReply(u);
   };
